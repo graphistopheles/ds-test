@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "ajv": "^8.17.1",
-    "axe-core": "^4.10.2",
+    "axe-core": "^4.14.1",
     "jsdom": "^25.0.1",
     "style-dictionary": "^5.7.0"
   }
