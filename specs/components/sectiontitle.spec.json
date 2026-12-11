@@ -1,0 +1,127 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "SectionTitle",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Titula un bloque de la pantalla y ofrece, si existe, el enlace al detalle.",
+  "figma": {
+    "component": "SectionTitle",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "title": "text:Resumen del día",
+        "action": "text:Ver todo"
+      }
+    }
+  },
+  "props": {
+    "level": {
+      "type": "enum",
+      "values": [
+        "h2",
+        "h3"
+      ],
+      "default": "h2",
+      "description": "Nivel del encabezado según la jerarquía de la página. No cambia el aspecto."
+    },
+    "title": {
+      "type": "slot",
+      "required": true,
+      "description": "Sentence case, sin punto final."
+    },
+    "actionLabel": {
+      "type": "string",
+      "description": "Texto del enlace. Requiere actionHref."
+    },
+    "actionHref": {
+      "type": "string",
+      "description": "Destino del enlace. Requiere actionLabel."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Fila",
+      "element": "div"
+    },
+    "title": {
+      "description": "Encabezado",
+      "element": "h2 | h3"
+    },
+    "action": {
+      "description": "Enlace al detalle",
+      "element": "a",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "gap": "space.inline.md",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "justify": "between",
+        "width": "full"
+      }
+    },
+    "title": {
+      "typography": "typography.heading-h6",
+      "color": "color.text.primary"
+    },
+    "action": {
+      "min-height": "size.interactive.md",
+      "typography": "typography.label-2",
+      "color": "color.text.link",
+      "radius": "radius.tag",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "whitespace": "nowrap",
+        "cursor": "pointer",
+        "transition": "colors"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "action": {
+        "color": "color.text.link-hover"
+      }
+    },
+    "focus-visible": {
+      "action": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "Con enlace",
+      "props": {
+        "level": "h3",
+        "actionLabel": "Ver todo",
+        "actionHref": "#resumen"
+      },
+      "content": {
+        "title": "Resumen del día"
+      }
+    },
+    {
+      "name": "Solo título",
+      "props": {
+        "level": "h3"
+      },
+      "content": {
+        "title": "Próximas tareas"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/sectiontitle.a11y.md"
+  ]
+}

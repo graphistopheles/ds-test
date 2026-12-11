@@ -1,0 +1,20 @@
+---
+// Adaptador Astro sobre specs/components/stat.spec.json (specs/requirements/stat.a11y.md).
+import { stat, cx, type StatContract } from '@ds/core';
+
+interface Props extends StatContract {
+  class?: string;
+  label: string;
+  value: string;
+  total?: string;
+  caption?: string;
+}
+const { class: extensions, size, highlight, trend, label, value, total, caption } = Astro.props;
+const c = stat({ size, highlight, trend });
+---
+
+<div class={cx(c.root, extensions)}>
+  <p class={c.label}>{label}</p>
+  <p class={c.value}>{value}{total && <span class={c.total}>{total}</span>}</p>
+  {caption && <p class={c.caption}>{caption}</p>}
+</div>

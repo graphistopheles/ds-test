@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "TabBar",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "organism",
+  "purpose": "Navega entre las secciones principales de una app móvil desde el borde inferior.",
+  "figma": {
+    "component": "TabBar",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "item#1": "instance:TabBarItem",
+        "item#2": "instance:TabBarItem",
+        "item#3": "instance:TabBarItem",
+        "item#4": "instance:TabBarItem",
+        "item#5": "instance:TabBarItem"
+      }
+    },
+    "render": {
+      "rootWidth": 360
+    }
+  },
+  "props": {
+    "items": {
+      "type": "slot",
+      "required": true,
+      "description": "3 a 5 secciones: [{ label, href, icon, current }]. Exactamente una con current."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Navegación principal",
+      "element": "nav"
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-subtle",
+      "border-top-width": "border-width.default",
+      "border-color": "color.border.subtle",
+      "padding-inline": "space.inset.md",
+      "padding-block": "space.inset.xs",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "justify": "between",
+        "width": "full"
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "Producto secundario",
+      "props": {},
+      "content": {
+        "items": "Inicio*, Ingresos, Vehículo, Plan, Perfil"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/tabbar.a11y.md"
+  ]
+}

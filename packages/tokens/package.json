@@ -1,0 +1,35 @@
+{
+  "name": "@ds/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Tokens del design system (W3C DTCG → CSS, Sass, Tailwind v4, JS, React Native y Figma). Generado desde /specs/tokens.",
+  "license": "UNLICENSED",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./native": {
+      "types": "./dist/tokens.native.d.ts",
+      "default": "./dist/tokens.native.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.scss": "./dist/tokens.scss",
+    "./theme.css": "./dist/theme.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./figma-variables.json": "./dist/figma-variables.json"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

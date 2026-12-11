@@ -1,0 +1,182 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "TableHeaderCell",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "atom",
+  "purpose": "Nombra una columna y, si se puede ordenar, permite cambiar el orden y muestra el orden actual.",
+  "figma": {
+    "component": "TableHeaderCell",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "button": {
+          "label": "text:Total",
+          "indicator": "icon:sort"
+        }
+      }
+    },
+    "render": {
+      "rootWidth": 160,
+      "prune": "c.sort==='off'&&c.state&&c.state!=='default'"
+    }
+  },
+  "props": {
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "description": "end para montos y cifras."
+    },
+    "sort": {
+      "type": "enum",
+      "values": [
+        "off",
+        "none",
+        "ascending",
+        "descending"
+      ],
+      "default": "off",
+      "description": "off: no ordenable. none: ordenable sin orden activo."
+    },
+    "label": {
+      "type": "slot",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Celda de cabecera",
+      "element": "th"
+    },
+    "button": {
+      "description": "Botón de orden (solo si es ordenable)",
+      "element": "button",
+      "optional": true
+    },
+    "label": {
+      "description": "Nombre de la columna",
+      "element": "span"
+    },
+    "indicator": {
+      "description": "Indicador de orden (aria-hidden)",
+      "element": "span",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "padding-inline": "space.inset.compact",
+      "padding-block": "space.inset.compact",
+      "typography": "typography.label-3",
+      "color": "color.text.secondary",
+      "border-color": "color.border.subtle",
+      "border-bottom-width": "border-width.default",
+      "layout": {
+        "textAlign": "start",
+        "whitespace": "nowrap"
+      }
+    },
+    "button": {
+      "gap": "space.inline.xs",
+      "radius": "radius.tag",
+      "color": "color.text.secondary",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "cursor": "pointer",
+        "transition": "colors"
+      }
+    },
+    "label": {},
+    "indicator": {
+      "size": "size.icon.sm",
+      "color": "color.icon.default",
+      "layout": {
+        "display": "inline-flex"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "button": {
+        "color": "color.text.primary"
+      }
+    },
+    "focus-visible": {
+      "button": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "variants": {
+    "align": {
+      "start": {
+        "root": {}
+      },
+      "end": {
+        "root": {
+          "layout": {
+            "textAlign": "end"
+          }
+        }
+      }
+    },
+    "sort": {
+      "off": {
+        "root": {}
+      },
+      "none": {
+        "root": {}
+      },
+      "ascending": {
+        "button": {
+          "color": "color.text.primary"
+        },
+        "indicator": {
+          "color": "color.icon.brand"
+        }
+      },
+      "descending": {
+        "button": {
+          "color": "color.text.primary"
+        },
+        "indicator": {
+          "color": "color.icon.brand"
+        }
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/table.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Ordenable",
+      "props": {
+        "sort": "none"
+      },
+      "content": {
+        "label": "Cliente"
+      }
+    },
+    {
+      "name": "Monto en orden descendente",
+      "props": {
+        "align": "end",
+        "sort": "descending"
+      },
+      "content": {
+        "label": "Líquido a pagar"
+      }
+    }
+  ]
+}

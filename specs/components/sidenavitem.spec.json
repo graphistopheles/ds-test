@@ -1,0 +1,129 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "SideNavItem",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "atom",
+  "purpose": "Enlace a una sección principal del producto dentro de la navegación lateral, que marca la sección actual.",
+  "figma": {
+    "component": "SideNavItem",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Finanzas"
+      }
+    },
+    "render": {
+      "rootWidth": 188
+    }
+  },
+  "props": {
+    "current": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es la sección actual (aria-current=\"page\")."
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "1 a 3 palabras, sentence case: el nombre de la sección."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Enlace",
+      "element": "a"
+    }
+  },
+  "base": {
+    "root": {
+      "height": "size.interactive.sm",
+      "padding-inline": "space.inset.sm",
+      "radius": "radius.interactive",
+      "typography": "typography.body-4",
+      "color": "color.text.secondary",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "width": "full",
+        "whitespace": "nowrap",
+        "cursor": "pointer",
+        "transition": "colors"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "root": {
+        "background": "color.bg.surface-secondary",
+        "color": "color.text.primary"
+      }
+    },
+    "focus-visible": {
+      "root": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "variants": {
+    "current": {
+      "true": {
+        "root": {
+          "background": "color.bg.brand-subtle",
+          "color": "color.text.brand",
+          "typography": "typography.label-2"
+        },
+        "states": {
+          "hover": {
+            "root": {
+              "background": "color.bg.brand-subtle",
+              "color": "color.text.brand"
+            }
+          }
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.secondary",
+      "bg": "color.bg.surface-secondary"
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/sidenav.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Actual",
+      "props": {
+        "current": true,
+        "href": "#finanzas"
+      },
+      "content": {
+        "label": "Finanzas"
+      }
+    },
+    {
+      "name": "Otra sección",
+      "props": {
+        "href": "#clientes"
+      },
+      "content": {
+        "label": "Clientes"
+      }
+    }
+  ]
+}

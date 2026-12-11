@@ -1,0 +1,133 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Breadcrumb",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "molecule",
+  "purpose": "Muestra dónde está la vista dentro de la jerarquía y permite volver a cualquier nivel anterior.",
+  "figma": {
+    "component": "Breadcrumb",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "list": {
+          "item": {
+            "link": "text:Finanzas",
+            "separator": "text:/"
+          },
+          "item#2": {
+            "current": "text:Resumen"
+          }
+        }
+      }
+    },
+    "render": {
+      "slotLayers": {
+        "items": "list"
+      }
+    }
+  },
+  "props": {
+    "items": {
+      "type": "slot",
+      "required": true,
+      "description": "Niveles de la ruta, del más general al actual: [{ label, href }]. El último es la vista actual y no lleva enlace."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Navegación de la ruta",
+      "element": "nav"
+    },
+    "list": {
+      "description": "Lista ordenada de niveles",
+      "element": "ol"
+    },
+    "item": {
+      "description": "Nivel",
+      "element": "li"
+    },
+    "link": {
+      "description": "Enlace a un nivel anterior",
+      "element": "a"
+    },
+    "separator": {
+      "description": "Separador decorativo (aria-hidden)",
+      "element": "span"
+    },
+    "current": {
+      "description": "Vista actual (aria-current=\"page\")",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {},
+    "list": {
+      "gap": "space.inline.xs",
+      "typography": "typography.overline-1",
+      "color": "color.text.secondary",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "wrap": true
+      }
+    },
+    "item": {
+      "gap": "space.inline.xs",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center"
+      }
+    },
+    "link": {
+      "color": "color.text.secondary",
+      "radius": "radius.tag",
+      "layout": {
+        "transition": "colors",
+        "cursor": "pointer"
+      }
+    },
+    "separator": {
+      "color": "color.text.tertiary"
+    },
+    "current": {
+      "color": "color.text.secondary"
+    }
+  },
+  "states": {
+    "hover": {
+      "link": {
+        "color": "color.text.primary"
+      }
+    },
+    "focus-visible": {
+      "link": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/breadcrumb.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Dos niveles",
+      "props": {},
+      "content": {
+        "items": "Finanzas, Resumen"
+      }
+    },
+    {
+      "name": "Tres niveles",
+      "props": {},
+      "content": {
+        "items": "Finanzas, Facturas y pagos, Detalle de factura"
+      }
+    }
+  ]
+}

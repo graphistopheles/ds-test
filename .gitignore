@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.angular/
+.expo/
+.next/
+out/
+next-env.d.ts
+.astro/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Respuestas del asistente de inicio (son de cada persona)
+.ds-inicio.json
+
+# Salidas de los agentes y del CI (se regeneran)
+spec-diff.md
+coherence-report.md
+scripts/figma/.roundtrip-input.json
+scripts/figma/.roundtrip-tokens.json
+scripts/figma/.roundtrip-digest.json
+scripts/figma/.payload/

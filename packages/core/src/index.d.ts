@@ -1,0 +1,41 @@
+// GENERADO desde specs/components por scripts/generate.mjs. No editar a mano:
+// cambia el spec y ejecuta `npm run generate`.
+export { cx, safeHref, dataPercent, devWarn } from './_runtime';
+export { icons, iconNames, iconPath, type IconName } from './_icons';
+export { logoSrc } from './_logo';
+export type { Example } from './_runtime';
+export * from './avatar';
+export * from './badge';
+export * from './breadcrumb';
+export * from './button';
+export * from './card';
+export * from './checkbox';
+export * from './icon';
+export * from './input';
+export * from './listRow';
+export * from './logo';
+export * from './note';
+export * from './notice';
+export * from './progressBar';
+export * from './progressRing';
+export * from './screenHeader';
+export * from './sectionTitle';
+export * from './segmentedControl';
+export * from './segmentOption';
+export * from './select';
+export * from './sideNav';
+export * from './sideNavItem';
+export * from './stat';
+export * from './step';
+export * from './stepper';
+export * from './tab';
+export * from './tabBar';
+export * from './tabBarItem';
+export * from './table';
+export * from './tableCell';
+export * from './tableHeaderCell';
+export * from './tabs';
+export * from './textarea';
+import type { Example } from './_runtime';
+export interface ComponentEntry { meta: { name: string; version: string; status: string; level: string; block: string; spec: string; requirements: string[]; figma: string }; defaults: Record<string, unknown>; parts: readonly string[]; modifiers: readonly string[]; slots: Record<string, { required: boolean; description: string }>; examples: readonly Example[]; classes: (props?: any) => Record<string, string> }
+export declare const components: Record<'Avatar' | 'Badge' | 'Breadcrumb' | 'Button' | 'Card' | 'Checkbox' | 'Icon' | 'Input' | 'ListRow' | 'Logo' | 'Note' | 'Notice' | 'ProgressBar' | 'ProgressRing' | 'ScreenHeader' | 'SectionTitle' | 'SegmentedControl' | 'SegmentOption' | 'Select' | 'SideNav' | 'SideNavItem' | 'Stat' | 'Step' | 'Stepper' | 'Tab' | 'TabBar' | 'TabBarItem' | 'Table' | 'TableCell' | 'TableHeaderCell' | 'Tabs' | 'Textarea', ComponentEntry>;

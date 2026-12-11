@@ -1,0 +1,457 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Badge",
+  "version": "1.2.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Etiqueta breve y no interactiva que comunica estado (feedback) o clasificación (categoría).",
+  "figma": {
+    "component": "Badge",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "indicator": "icon:dot",
+        "label": "text:Nuevo"
+      }
+    },
+    "render": {
+      "extra": {
+        "category": [
+          "none"
+        ]
+      },
+      "prune": "(c.tone==='category')!==(c.category!=='none') || (['warning','info'].includes(c.tone) && c.emphasis==='solid')"
+    }
+  },
+  "props": {
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "info",
+        "error",
+        "category",
+        "brand"
+      ],
+      "default": "neutral",
+      "description": "success/error significan correcto/incorrecto; warning, que algo requiere atención; info, un proceso en curso o rehecho. Para clasificar usa category: nunca el rojo de error para decorar. brand destaca algo propio de la marca, sin significado de estado."
+    },
+    "category": {
+      "type": "enum",
+      "values": [
+        "orange",
+        "cyan",
+        "yellow",
+        "blue",
+        "teal",
+        "amber",
+        "pink"
+      ],
+      "default": "orange",
+      "description": "Solo aplica con tone=category."
+    },
+    "emphasis": {
+      "type": "enum",
+      "values": [
+        "subtle",
+        "solid"
+      ],
+      "default": "subtle",
+      "description": "warning e info solo existen en subtle: con solid se muestran igual que subtle (ADR-0006, ADR-0009)."
+    },
+    "dot": {
+      "type": "boolean",
+      "default": false,
+      "description": "Punto de estado delante del texto. Decorativo: el texto sigue siendo autoexplicativo."
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "1 a 3 palabras, sentence case."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor",
+      "element": "span"
+    },
+    "indicator": {
+      "description": "Punto de estado decorativo (aria-hidden)",
+      "element": "span",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "padding-inline": "space.inset.sm",
+      "padding-block": "space.inset.xs",
+      "radius": "radius.tag",
+      "typography": "typography.label-3",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "whitespace": "nowrap"
+      },
+      "gap": "space.inline.xs"
+    },
+    "indicator": {
+      "size": "size.icon.sm",
+      "color": "color.icon.default",
+      "layout": {
+        "display": "inline-flex"
+      }
+    }
+  },
+  "compounds": [
+    {
+      "when": {
+        "tone": "neutral"
+      },
+      "root": {
+        "background": "color.bg.fill-muted",
+        "color": "color.text.secondary"
+      }
+    },
+    {
+      "when": {
+        "tone": "success",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.success",
+        "color": "color.text.success"
+      },
+      "indicator": {
+        "color": "color.icon.success"
+      }
+    },
+    {
+      "when": {
+        "tone": "success",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.success-solid",
+        "color": "color.text.on-brand"
+      },
+      "indicator": {
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "warning",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.warning",
+        "color": "color.text.warning"
+      },
+      "indicator": {
+        "color": "color.icon.warning"
+      }
+    },
+    {
+      "when": {
+        "tone": "warning",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.warning",
+        "color": "color.text.warning"
+      },
+      "indicator": {
+        "color": "color.icon.warning"
+      }
+    },
+    {
+      "when": {
+        "tone": "info",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.info",
+        "color": "color.text.info"
+      },
+      "indicator": {
+        "color": "color.icon.info"
+      }
+    },
+    {
+      "when": {
+        "tone": "info",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.info",
+        "color": "color.text.info"
+      },
+      "indicator": {
+        "color": "color.icon.info"
+      }
+    },
+    {
+      "when": {
+        "tone": "error",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.error",
+        "color": "color.text.error"
+      },
+      "indicator": {
+        "color": "color.icon.error"
+      }
+    },
+    {
+      "when": {
+        "tone": "error",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.error-solid",
+        "color": "color.text.on-brand"
+      },
+      "indicator": {
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "brand",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.brand-subtle",
+        "color": "color.text.brand"
+      },
+      "indicator": {
+        "color": "color.icon.brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "brand",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.brand",
+        "color": "color.text.on-brand"
+      },
+      "indicator": {
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "orange",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-orange",
+        "color": "color.text.category-orange"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "orange",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-orange-solid",
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "cyan",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-cyan",
+        "color": "color.text.category-cyan"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "cyan",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-cyan-solid",
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "yellow",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-yellow",
+        "color": "color.text.category-yellow"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "yellow",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-yellow-solid",
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "blue",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-blue",
+        "color": "color.text.category-blue"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "blue",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-blue-solid",
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "teal",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-teal",
+        "color": "color.text.category-teal"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "teal",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-teal-solid",
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "amber",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-amber",
+        "color": "color.text.category-amber"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "amber",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-amber-solid",
+        "color": "color.text.on-brand"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "pink",
+        "emphasis": "subtle"
+      },
+      "root": {
+        "background": "color.bg.category-pink",
+        "color": "color.text.category-pink"
+      }
+    },
+    {
+      "when": {
+        "tone": "category",
+        "category": "pink",
+        "emphasis": "solid"
+      },
+      "root": {
+        "background": "color.bg.category-pink-solid",
+        "color": "color.text.on-brand"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/badge.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Categoría",
+      "props": {
+        "tone": "category",
+        "category": "blue"
+      },
+      "content": {
+        "label": "Investigación"
+      }
+    },
+    {
+      "name": "Estado correcto",
+      "props": {
+        "tone": "success",
+        "emphasis": "solid"
+      },
+      "content": {
+        "label": "Publicado"
+      }
+    },
+    {
+      "name": "Estado en revisión",
+      "props": {
+        "tone": "warning",
+        "dot": true
+      },
+      "content": {
+        "label": "Por revisar"
+      }
+    },
+    {
+      "name": "Proceso en curso",
+      "props": {
+        "tone": "info",
+        "dot": true
+      },
+      "content": {
+        "label": "Calculando"
+      }
+    },
+    {
+      "name": "Marca",
+      "props": {
+        "tone": "brand"
+      },
+      "content": {
+        "label": "Nuevo"
+      }
+    }
+  ]
+}

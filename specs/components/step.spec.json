@@ -1,0 +1,256 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Step",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Muestra un paso de un proceso y si está hecho, en curso o pendiente.",
+  "figma": {
+    "component": "Step",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "track": {
+          "lineStart": "shape",
+          "marker": {
+            "icon": "icon:check"
+          },
+          "lineEnd": "shape"
+        },
+        "label": "text:Solicitado"
+      }
+    }
+  },
+  "props": {
+    "state": {
+      "type": "enum",
+      "values": [
+        "done",
+        "current",
+        "todo"
+      ],
+      "default": "todo"
+    },
+    "first": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es el primero: no tiene línea antes."
+    },
+    "last": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es el último: no tiene línea después."
+    },
+    "statusText": {
+      "type": "string",
+      "description": "Estado para lectores de pantalla. Por defecto: Completado, En curso o Pendiente."
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "Una o dos palabras."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Paso",
+      "element": "li"
+    },
+    "track": {
+      "description": "Marca con sus líneas (aria-hidden)",
+      "element": "span"
+    },
+    "lineStart": {
+      "description": "Línea desde el paso anterior",
+      "element": "span"
+    },
+    "marker": {
+      "description": "Círculo",
+      "element": "span"
+    },
+    "icon": {
+      "description": "Marca de hecho",
+      "element": "span"
+    },
+    "lineEnd": {
+      "description": "Línea hacia el paso siguiente",
+      "element": "span"
+    },
+    "label": {
+      "description": "Nombre del paso",
+      "element": "span"
+    },
+    "status": {
+      "description": "Estado, solo para lectores de pantalla",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {
+      "gap": "space.stack.sm",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "align": "center",
+        "width": "full",
+        "position": "relative"
+      }
+    },
+    "track": {
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "width": "full"
+      }
+    },
+    "lineStart": {
+      "border-top-width": "border-width.indicator",
+      "border-color": "color.border.subtle",
+      "layout": {
+        "display": "block",
+        "width": "full"
+      }
+    },
+    "marker": {
+      "size": "size.icon.lg",
+      "padding": "space.inset.xs",
+      "radius": "radius.pill",
+      "background": "color.bg.fill-muted",
+      "border-color": "color.border.field",
+      "border-width": "border-width.indicator",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "justify": "center"
+      }
+    },
+    "icon": {
+      "size": "size.icon.sm",
+      "color": "color.icon.on-brand",
+      "opacity": "opacity.hidden",
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "lineEnd": {
+      "border-top-width": "border-width.indicator",
+      "border-color": "color.border.subtle",
+      "layout": {
+        "display": "block",
+        "width": "full"
+      }
+    },
+    "label": {
+      "color": "color.text.primary",
+      "typography": "typography.body-5",
+      "layout": {
+        "textAlign": "center"
+      }
+    },
+    "status": {
+      "layout": {
+        "visuallyHidden": true
+      }
+    }
+  },
+  "variants": {
+    "state": {
+      "done": {
+        "lineStart": {
+          "border-color": "color.border.brand"
+        },
+        "lineEnd": {
+          "border-color": "color.border.brand"
+        },
+        "marker": {
+          "background": "color.bg.brand",
+          "border-color": "color.border.brand"
+        },
+        "icon": {
+          "opacity": "opacity.visible"
+        }
+      },
+      "current": {
+        "lineStart": {
+          "border-color": "color.border.brand"
+        },
+        "marker": {
+          "background": "color.bg.surface-subtle",
+          "border-color": "color.border.brand"
+        },
+        "label": {
+          "typography": "typography.label-3"
+        }
+      },
+      "todo": {
+        "root": {}
+      }
+    },
+    "first": {
+      "true": {
+        "lineStart": {
+          "opacity": "opacity.hidden"
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    },
+    "last": {
+      "true": {
+        "lineEnd": {
+          "opacity": "opacity.hidden"
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.border.field",
+      "bg": "color.bg.surface-subtle",
+      "min": 3
+    },
+    {
+      "fg": "color.border.brand",
+      "bg": "color.bg.surface-subtle",
+      "min": 3
+    },
+    {
+      "fg": "color.icon.on-brand",
+      "bg": "color.bg.brand",
+      "min": 3
+    },
+    {
+      "fg": "color.text.primary",
+      "bg": "color.bg.surface-subtle"
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/stepper.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Hecho",
+      "props": {
+        "state": "done",
+        "first": true
+      },
+      "content": {
+        "label": "Solicitado"
+      }
+    },
+    {
+      "name": "En curso",
+      "props": {
+        "state": "current"
+      },
+      "content": {
+        "label": "En revisión"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "50": {
+    "$value": "#FFF5EA"
+  },
+  "100": {
+    "$value": "#FFEEDB"
+  },
+  "150": {
+    "$value": "#FDE6CD"
+  },
+  "200": {
+    "$value": "#FDDDB9"
+  },
+  "300": {
+    "$value": "#FECC93"
+  },
+  "400": {
+    "$value": "#FBBA6C"
+  },
+  "500": {
+    "$value": "#F59E0B"
+  },
+  "600": {
+    "$value": "#C7821A"
+  },
+  "700": {
+    "$value": "#9D6618"
+  },
+  "800": {
+    "$value": "#734A0D"
+  },
+  "900": {
+    "$value": "#492E08"
+  },
+  "950": {
+    "$value": "#321C01"
+  },
+  "$type": "color",
+  "$description": "Rampa del producto de prueba (fixture de tests/gates.test.mjs). No forma parte del sistema."
+}

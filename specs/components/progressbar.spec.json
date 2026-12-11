@@ -1,0 +1,157 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "ProgressBar",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Muestra en una barra cuánto de un total representa un dato.",
+  "figma": {
+    "component": "ProgressBar",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "track": {
+          "fill": "shape"
+        },
+        "labels": {
+          "startText": "text:#340",
+          "endText": "text:#12 · #1"
+        }
+      }
+    }
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "required": true,
+      "description": "Dato como número en texto (\"320\")."
+    },
+    "max": {
+      "type": "string",
+      "default": "100",
+      "description": "Valor que llena el dibujo. Debe ser mayor que 0."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Nombre accesible del dibujo: dice el valor completo (\"Puesto 12 de 340\")."
+    },
+    "startText": {
+      "type": "slot",
+      "required": true,
+      "description": "Texto visible con el dato (\"Puesto 12\"). Si el dato no está completo aquí, se completa en endText."
+    },
+    "endText": {
+      "type": "slot",
+      "description": "Texto visible del final, por ejemplo la meta."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor",
+      "element": "div"
+    },
+    "track": {
+      "description": "Pista; es la imagen con nombre",
+      "element": "div",
+      "drawing": true
+    },
+    "fill": {
+      "description": "Relleno; su ancho es el dato en porcentaje",
+      "element": "div",
+      "drawing": true
+    },
+    "labels": {
+      "description": "Fila de textos",
+      "element": "div"
+    },
+    "startText": {
+      "description": "Texto visible del dato",
+      "element": "span"
+    },
+    "endText": {
+      "description": "Texto del final",
+      "element": "span",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "gap": "space.stack.xs",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "width": "full"
+      }
+    },
+    "track": {
+      "background": "color.data.track",
+      "radius": "radius.pill",
+      "layout": {
+        "overflow": "hidden",
+        "width": "full"
+      }
+    },
+    "fill": {
+      "background": "color.data.accent",
+      "radius": "radius.pill",
+      "padding-block": "space.inset.xs"
+    },
+    "labels": {
+      "gap": "space.inline.sm",
+      "layout": {
+        "display": "flex",
+        "justify": "between"
+      }
+    },
+    "startText": {
+      "color": "color.text.primary",
+      "typography": "typography.caption-1"
+    },
+    "endText": {
+      "color": "color.text.secondary",
+      "typography": "typography.caption-1",
+      "layout": {
+        "textAlign": "end"
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.primary",
+      "bg": "color.bg.surface-subtle"
+    },
+    {
+      "fg": "color.text.secondary",
+      "bg": "color.bg.surface-subtle"
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/progressbar.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Con meta",
+      "props": {
+        "value": "328",
+        "max": "340",
+        "label": "Puesto 12 de 340"
+      },
+      "content": {
+        "startText": "Puesto 12",
+        "endText": "de 340"
+      }
+    },
+    {
+      "name": "Porcentaje",
+      "props": {
+        "value": "45",
+        "label": "45 % de la meta"
+      },
+      "content": {
+        "startText": "45 % de la meta"
+      }
+    }
+  ]
+}

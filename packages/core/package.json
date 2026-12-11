@@ -1,0 +1,20 @@
+{
+  "name": "@ds/core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Contratos de componente (tipos, defaults, ejemplos) y resolutor de clases BEM. Sin framework. GENERADO desde /specs/components.",
+  "license": "UNLICENSED",
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

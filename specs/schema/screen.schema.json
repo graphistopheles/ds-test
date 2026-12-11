@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato de pantalla (ADR-0007)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "status", "purpose", "title", "figma", "layout", "states", "requirements"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["proposed", "stable", "deprecated"] },
+    "product": { "type": "string" },
+    "purpose": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1, "description": "El único H1. Si la pantalla no lo muestra, queda solo para lectores de pantalla." },
+    "figma": {
+      "type": "object", "additionalProperties": false, "required": ["page", "frame", "nodeId"],
+      "properties": { "page": { "type": "string" }, "frame": { "type": "string" }, "nodeId": { "type": ["string", "null"] }, "states": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Marco de Figma de los demás estados" } }
+    },
+    "layout": {
+      "type": "object", "additionalProperties": false, "required": ["container", "padding-inline", "padding-block", "gap"],
+      "properties": {
+        "container": { "type": "string", "pattern": "^size\\.container\\." },
+        "padding-inline": { "type": "string", "pattern": "^space\\.inset\\." },
+        "padding-block": { "type": "string", "pattern": "^space\\.inset\\." },
+        "gap": { "type": "string", "pattern": "^space\\.stack\\." }
+      }
+    },
+    "states": {
+      "type": "object", "additionalProperties": false, "required": ["default", "empty", "loading", "error"],
+      "patternProperties": { "^(default|empty|loading|error)$": { "$ref": "#/$defs/regions" } }
+    },
+    "requirements": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "differences": { "type": "array", "items": { "type": "string" }, "description": "Diferencias conocidas con Figma, en palabras." }
+  },
+  "$defs": {
+    "regions": {
+      "type": "object", "additionalProperties": false, "required": ["main"],
+      "properties": { "header": { "$ref": "#/$defs/nodes" }, "main": { "$ref": "#/$defs/nodes" }, "nav": { "$ref": "#/$defs/nodes" } }
+    },
+    "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["component"],
+          "properties": { "component": { "type": "string" }, "props": { "type": "object" }, "content": { "type": "object" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["layout", "gap", "children"],
+          "properties": { "layout": { "enum": ["row", "stack"] }, "gap": { "type": "string", "pattern": "^space\\.(inline|stack)\\." }, "children": { "$ref": "#/$defs/nodes" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["app", "reason"],
+          "properties": { "app": { "type": "string", "description": "Pieza que arma la app" }, "reason": { "type": "string", "description": "Por qué no es un componente" } }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+---
+// Adaptador Astro sobre specs/components/progressbar.spec.json (specs/requirements/progressbar.a11y.md).
+import { progressBar, cx, dataPercent, type ProgressBarContract } from '@ds/core';
+
+interface Props extends ProgressBarContract {
+  class?: string;
+  startText: string;
+  endText?: string;
+}
+const { class: extensions, value, max, label, startText, endText } = Astro.props;
+const c = progressBar();
+---
+
+<div class={cx(c.root, extensions)}>
+  <div class={c.track} role="img" aria-label={label}><div class={c.fill} style={`width: ${dataPercent(value, max)}%`}></div></div>
+  <div class={c.labels}>
+    <span class={c.startText}>{startText}</span>
+    {endText && <span class={c.endText}>{endText}</span>}
+  </div>
+</div>

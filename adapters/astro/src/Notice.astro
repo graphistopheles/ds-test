@@ -1,0 +1,16 @@
+---
+// Adaptador Astro sobre specs/components/notice.spec.json (specs/requirements/notice.a11y.md).
+import { notice, cx } from '@ds/core';
+
+interface Props {
+  class?: string;
+  title: string;
+}
+const { class: extensions, title } = Astro.props;
+const c = notice();
+---
+
+<div class={cx(c.root, extensions)}>
+  <p class={c.title}>{title}</p>
+  <p class={c.body}><slot /></p>
+</div>

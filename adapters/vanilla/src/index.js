@@ -1,0 +1,33 @@
+// Adaptador HTML puro del design system: funciones que devuelven HTML (SSR, plantillas, sitios estáticos)
+// y toElement() para insertarlo en el DOM. Requiere @ds/css/dist/ds.css (tokens + base + componentes).
+export { renderBadge } from './badge.js';
+export { renderBreadcrumb } from './breadcrumb.js';
+export { renderButton } from './button.js';
+export { renderCard } from './card.js';
+export { renderCheckbox } from './checkbox.js';
+export { renderInput } from './input.js';
+export { renderNote } from './note.js';
+export { renderSelect } from './select.js';
+export { renderSideNav } from './side-nav.js';
+export { renderSideNavItem } from './side-nav-item.js';
+export { renderStat } from './stat.js';
+export { renderTab } from './tab.js';
+export { renderTable, renderTableHeaderCell, renderTableCell } from './table.js';
+export { renderTabs } from './tabs.js';
+export { esc, attrs, toElement } from './_html.js';
+export { renderSectionTitle } from './section-title.js';
+export { renderSegmentOption } from './segment-option.js';
+export { renderSegmentedControl } from './segmented-control.js';
+export { renderTabBar } from './tab-bar.js';
+export { renderTabBarItem } from './tab-bar-item.js';
+export { renderProgressBar } from './progress-bar.js';
+export { renderProgressRing } from './progress-ring.js';
+export { renderIcon } from './icon.js';
+export { renderLogo } from './logo.js';
+export { renderAvatar } from './avatar.js';
+export { renderListRow } from './list-row.js';
+export { renderScreenHeader } from './screen-header.js';
+export { renderTextarea } from './textarea.js';
+export { renderNotice } from './notice.js';
+export { renderStep } from './step.js';
+export { renderStepper } from './stepper.js';

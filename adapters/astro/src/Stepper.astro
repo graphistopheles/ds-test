@@ -1,0 +1,17 @@
+---
+// Adaptador Astro sobre specs/components/stepper.spec.json (specs/requirements/stepper.a11y.md).
+import { stepper, cx, type StepperContract } from '@ds/core';
+import Step from './Step.astro';
+
+interface Props extends StepperContract {
+  class?: string;
+  ariaLabel: string;
+  items: string[];
+}
+const { class: extensions, current, ariaLabel, items } = Astro.props;
+const n = Number(current) || 1;
+---
+
+<ol class={cx(stepper({ current }).root, extensions)} role="list" aria-label={ariaLabel}>
+  {items.map((label, i) => <Step state={i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo'} first={i === 0} last={i === items.length - 1}>{label}</Step>)}
+</ol>

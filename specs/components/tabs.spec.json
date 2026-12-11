@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Tabs",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "molecule",
+  "purpose": "Agrupa los enlaces a las vistas hermanas de una sección para cambiar entre ellas sin perder el contexto.",
+  "figma": {
+    "component": "Tabs",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "list": {
+          "tab#1": "instance:Tab",
+          "tab#2": "instance:Tab",
+          "tab#3": "instance:Tab",
+          "tab#4": "instance:Tab"
+        }
+      }
+    },
+    "render": {
+      "rootWidth": 640,
+      "slotLayers": {
+        "items": "list"
+      }
+    }
+  },
+  "props": {
+    "items": {
+      "type": "slot",
+      "required": true,
+      "description": "Vistas de la sección: [{ label, href, current }]. Exactamente una con current."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Navegación de la sección",
+      "element": "nav"
+    },
+    "list": {
+      "description": "Fila de enlaces",
+      "element": "div"
+    }
+  },
+  "base": {
+    "root": {
+      "border-bottom-width": "border-width.default",
+      "border-color": "color.border.subtle",
+      "layout": {
+        "width": "full"
+      }
+    },
+    "list": {
+      "gap": "space.inline.md",
+      "layout": {
+        "display": "flex",
+        "align": "end",
+        "wrap": true
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/tabs.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Finanzas",
+      "props": {},
+      "content": {
+        "items": "Resumen*, Facturas y pagos, Reembolsos, Bonos, Aprobaciones"
+      }
+    }
+  ]
+}

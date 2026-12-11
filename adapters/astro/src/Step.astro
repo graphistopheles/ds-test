@@ -1,0 +1,17 @@
+---
+// Adaptador Astro sobre specs/components/step.spec.json (specs/requirements/stepper.a11y.md).
+import { step, cx, icons, type StepContract } from '@ds/core';
+
+interface Props extends StepContract {
+  class?: string;
+}
+const { class: extensions, state = 'todo', first = false, last = false, statusText } = Astro.props;
+const status = { done: 'Completado', current: 'En curso', todo: 'Pendiente' };
+const c = step({ state, first, last });
+---
+
+<li class={cx(c.root, extensions)} aria-current={state === 'current' ? 'step' : undefined}>
+  <span class={c.track} aria-hidden="true"><span class={c.lineStart}></span><span class={c.marker}><span class={c.icon}><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" focusable="false"><path d={icons.check} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class={c.lineEnd}></span></span>
+  <span class={c.label}><slot /></span>
+  <span class={c.status}>{statusText ?? status[state]}</span>
+</li>

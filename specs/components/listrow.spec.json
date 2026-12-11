@@ -1,0 +1,143 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "ListRow",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Muestra un dato con su nombre en una fila y, si hay detalle, lleva a él.",
+  "figma": {
+    "component": "ListRow",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Licencia de conducir",
+        "value": "text:$48.200"
+      }
+    }
+  },
+  "props": {
+    "href": {
+      "type": "string",
+      "description": "Destino. Con href toda la fila es un enlace y muestra la flecha."
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "Qué es el dato, en sentence case."
+    },
+    "value": {
+      "type": "slot",
+      "description": "El dato en texto."
+    },
+    "trailing": {
+      "type": "slot",
+      "description": "Un Badge u otro elemento no interactivo, en vez de value."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Fila",
+      "element": "div | a"
+    },
+    "label": {
+      "description": "Nombre del dato",
+      "element": "span"
+    },
+    "value": {
+      "description": "Dato",
+      "element": "span",
+      "optional": true
+    },
+    "trailing": {
+      "description": "Elemento al final",
+      "element": "span",
+      "optional": true
+    },
+    "arrow": {
+      "description": "Flecha decorativa (aria-hidden)",
+      "element": "span",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "min-height": "size.interactive.md",
+      "padding-block": "space.inset.compact",
+      "gap": "space.inline.sm",
+      "radius": "radius.tag",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "justify": "between",
+        "width": "full"
+      }
+    },
+    "label": {
+      "color": "color.text.primary",
+      "typography": "typography.body-4",
+      "layout": {
+        "width": "full"
+      }
+    },
+    "value": {
+      "color": "color.text.primary",
+      "typography": "typography.label-2",
+      "layout": {
+        "whitespace": "nowrap"
+      }
+    },
+    "trailing": {
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "arrow": {
+      "size": "size.icon.lg",
+      "color": "color.icon.default",
+      "layout": {
+        "display": "inline-flex"
+      }
+    }
+  },
+  "states": {
+    "focus-visible": {
+      "root": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.primary",
+      "bg": "color.bg.surface-subtle"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Dato",
+      "props": {},
+      "content": {
+        "label": "Saldo de la semana",
+        "value": "$48.200"
+      }
+    },
+    {
+      "name": "Enlace",
+      "props": {
+        "href": "#licencia"
+      },
+      "content": {
+        "label": "Licencia de conducir",
+        "value": "Vigente"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/listrow.a11y.md"
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "$schema": "../schema/screen.schema.json",
+  "name": "Inicio",
+  "version": "1.1.0",
+  "status": "stable",
+  "title": "Inicio",
+  "purpose": "Muestra a la persona sus ventas del día, su puesto en el equipo y sus próximas tareas.",
+  "figma": {
+    "page": "Pantallas",
+    "frame": "Inicio",
+    "nodeId": null
+  },
+  "layout": {
+    "container": "size.container.narrow",
+    "padding-inline": "space.inset.lg",
+    "padding-block": "space.inset.md",
+    "gap": "space.stack.md"
+  },
+  "states": {
+    "default": {
+      "header": [
+        {
+          "app": "Barra superior",
+          "reason": "Decisión de diseño: Home Top Bar se arma en la app."
+        }
+      ],
+      "main": [
+        {
+          "component": "Notice",
+          "content": {
+            "title": "Actualización de datos",
+            "body": "Tus ventas se actualizan cada 24 horas."
+          }
+        },
+        {
+          "component": "Card",
+          "props": {
+            "padding": "md",
+            "width": "full",
+            "headingLevel": "h2"
+          },
+          "content": {
+            "title": "$286.500",
+            "description": "Ventas acumuladas · Hoy · Domingo 14 de julio",
+            "body": [
+              {
+                "component": "ListRow",
+                "content": {
+                  "label": "Meta diaria $60.000",
+                  "trailing": [
+                    {
+                      "component": "Badge",
+                      "props": {
+                        "tone": "success"
+                      },
+                      "content": {
+                        "label": "+18% vs ayer"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "component": "SegmentedControl",
+                "props": {
+                  "ariaLabel": "Período"
+                },
+                "content": {
+                  "items": "Hoy*, Semana, Mes"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "app": "Gráfico de ventas",
+          "reason": "ADR-0016: los gráficos de línea quedan en la app."
+        },
+        {
+          "component": "SegmentedControl",
+          "props": {
+            "ariaLabel": "Vista del gráfico"
+          },
+          "content": {
+            "items": "Día, Acumulado*"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "href": "#ventas",
+            "size": "lg"
+          },
+          "content": {
+            "label": "Ver detalle de ventas →"
+          }
+        },
+        {
+          "component": "SectionTitle",
+          "props": {
+            "actionLabel": "Ver todo",
+            "actionHref": "#equipo"
+          },
+          "content": {
+            "title": "Tú y tu equipo"
+          }
+        },
+        {
+          "component": "Card",
+          "props": {
+            "padding": "md",
+            "width": "full",
+            "headingLevel": "h3"
+          },
+          "content": {
+            "title": "#12 / 340",
+            "description": "Tu posición",
+            "body": [
+              {
+                "layout": "row",
+                "gap": "space.inline.sm",
+                "children": [
+                  {
+                    "component": "Badge",
+                    "props": {
+                      "tone": "brand"
+                    },
+                    "content": {
+                      "label": "Top 4%"
+                    }
+                  },
+                  {
+                    "component": "ProgressRing",
+                    "props": {
+                      "value": "328",
+                      "max": "340",
+                      "label": "Puesto 12 de 340"
+                    },
+                    "content": {
+                      "valueText": "12°"
+                    }
+                  }
+                ]
+              },
+              {
+                "component": "ProgressBar",
+                "props": {
+                  "value": "328",
+                  "max": "340",
+                  "label": "Puesto 12 de 340"
+                },
+                "content": {
+                  "startText": "#340",
+                  "endText": "#12 · #1"
+                }
+              },
+              {
+                "layout": "stack",
+                "gap": "space.stack.xs",
+                "children": [
+                  {
+                    "component": "ListRow",
+                    "content": {
+                      "label": "Promedio del equipo",
+                      "value": "$31.400"
+                    }
+                  },
+                  {
+                    "component": "ListRow",
+                    "content": {
+                      "label": "Tú",
+                      "value": "$48.200"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "SectionTitle",
+          "props": {
+            "actionLabel": "Ver todo",
+            "actionHref": "#agenda"
+          },
+          "content": {
+            "title": "Próximas tareas"
+          }
+        },
+        {
+          "component": "Card",
+          "props": {
+            "padding": "md",
+            "width": "full",
+            "headingLevel": "h3"
+          },
+          "content": {
+            "title": "Reunión de equipo · en 3h 20m",
+            "body": [
+              {
+                "component": "ListRow",
+                "content": {
+                  "label": "Tarea actual",
+                  "trailing": [
+                    {
+                      "component": "Badge",
+                      "props": {
+                        "tone": "success"
+                      },
+                      "content": {
+                        "label": "En curso"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "href": "#agenda",
+            "size": "lg"
+          },
+          "content": {
+            "label": "Ver agenda →"
+          }
+        }
+      ],
+      "nav": [
+        {
+          "component": "TabBar",
+          "content": {
+            "items": [
+              {
+                "label": "Inicio",
+                "icon": "home",
+                "href": "#inicio",
+                "current": true
+              },
+              {
+                "label": "Ventas",
+                "icon": "income",
+                "href": "#ventas"
+              },
+              {
+                "label": "Agenda",
+                "icon": "time",
+                "href": "#agenda"
+              },
+              {
+                "label": "Plan",
+                "icon": "plan",
+                "href": "#plan"
+              },
+              {
+                "label": "Perfil",
+                "icon": "profile",
+                "href": "#perfil"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "empty": {
+      "header": [
+        {
+          "app": "Barra superior",
+          "reason": "Decisión de diseño: Home Top Bar se arma en la app."
+        }
+      ],
+      "main": [
+        {
+          "component": "Notice",
+          "content": {
+            "title": "Aún no hay ventas",
+            "body": "Cuando registres tu primera venta, verás aquí el total."
+          }
+        }
+      ],
+      "nav": [
+        {
+          "component": "TabBar",
+          "content": {
+            "items": [
+              {
+                "label": "Inicio",
+                "icon": "home",
+                "href": "#inicio",
+                "current": true
+              },
+              {
+                "label": "Ventas",
+                "icon": "income",
+                "href": "#ventas"
+              },
+              {
+                "label": "Agenda",
+                "icon": "time",
+                "href": "#agenda"
+              },
+              {
+                "label": "Plan",
+                "icon": "plan",
+                "href": "#plan"
+              },
+              {
+                "label": "Perfil",
+                "icon": "profile",
+                "href": "#perfil"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "loading": {
+      "header": [
+        {
+          "app": "Barra superior",
+          "reason": "Decisión de diseño: Home Top Bar se arma en la app."
+        }
+      ],
+      "main": [
+        {
+          "component": "Notice",
+          "content": {
+            "title": "{copy.state.loading}",
+            "body": "Estamos buscando tus ventas."
+          }
+        }
+      ],
+      "nav": [
+        {
+          "component": "TabBar",
+          "content": {
+            "items": [
+              {
+                "label": "Inicio",
+                "icon": "home",
+                "href": "#inicio",
+                "current": true
+              },
+              {
+                "label": "Ventas",
+                "icon": "income",
+                "href": "#ventas"
+              },
+              {
+                "label": "Agenda",
+                "icon": "time",
+                "href": "#agenda"
+              },
+              {
+                "label": "Plan",
+                "icon": "plan",
+                "href": "#plan"
+              },
+              {
+                "label": "Perfil",
+                "icon": "profile",
+                "href": "#perfil"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "error": {
+      "header": [
+        {
+          "app": "Barra superior",
+          "reason": "Decisión de diseño: Home Top Bar se arma en la app."
+        }
+      ],
+      "main": [
+        {
+          "component": "Card",
+          "props": {
+            "padding": "md",
+            "width": "full",
+            "headingLevel": "h2"
+          },
+          "content": {
+            "eyebrow": [
+              {
+                "component": "Badge",
+                "props": {
+                  "tone": "error"
+                },
+                "content": {
+                  "label": "Error"
+                }
+              }
+            ],
+            "title": "{copy.state.error}",
+            "description": "Revisa tu conexión y vuelve a intentarlo."
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "size": "lg"
+          },
+          "content": {
+            "label": "Reintentar"
+          }
+        }
+      ],
+      "nav": [
+        {
+          "component": "TabBar",
+          "content": {
+            "items": [
+              {
+                "label": "Inicio",
+                "icon": "home",
+                "href": "#inicio",
+                "current": true
+              },
+              {
+                "label": "Ventas",
+                "icon": "income",
+                "href": "#ventas"
+              },
+              {
+                "label": "Agenda",
+                "icon": "time",
+                "href": "#agenda"
+              },
+              {
+                "label": "Plan",
+                "icon": "plan",
+                "href": "#plan"
+              },
+              {
+                "label": "Perfil",
+                "icon": "profile",
+                "href": "#perfil"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/inicio.screen.md"
+  ],
+  "differences": [
+    "La barra superior y el gráfico son un espacio marcado: los arma la app.",
+    "Ejemplo de la plantilla: reemplázalo por las pantallas de tu producto (skill ds-figma-intake)."
+  ]
+}

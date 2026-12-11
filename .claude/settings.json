@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run tokens)",
+      "Bash(npm run validate)",
+      "Bash(npm run generate)",
+      "Bash(npm run lint:consumption)",
+      "Bash(npm test)",
+      "Bash(npm run test)",
+      "Bash(npm run build)",
+      "Bash(npm run diff:*)",
+      "Bash(npm run coherence:*)",
+      "Bash(npm run roundtrip:*)",
+      "Bash(npm run figma:payload:*)",
+      "Bash(npm run doctor)",
+      "Bash(node scripts/generate.mjs --check)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git fetch:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)",
+      "mcp__figma-console__figma_get_status",
+      "mcp__figma-console__figma_take_screenshot",
+      "mcp__figma-console__figma_get_variables"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "enableAllProjectMcpServers": false
+}

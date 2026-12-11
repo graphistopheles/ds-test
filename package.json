@@ -1,0 +1,42 @@
+{
+  "name": "design-system",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Design System: design system spec-driven (contratos en /specs, Figma y código como superficies).",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "prepare": "node packages/tokens/build.mjs && node scripts/generate.mjs",
+    "inicio": "node scripts/inicio.mjs",
+    "init": "node scripts/init.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "tokens": "node packages/tokens/build.mjs",
+    "generate": "node scripts/generate.mjs",
+    "validate": "node scripts/validate-specs.mjs",
+    "lint:consumption": "node scripts/lint-consumption.mjs",
+    "check": "npm run tokens && npm run validate && npm run generate && npm run lint:consumption",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run check && node apps/playground/build.mjs",
+    "test": "npm run tokens && node scripts/generate.mjs --check && node --test \"tests/*.test.mjs\"",
+    "diff": "node scripts/spec-diff.mjs",
+    "coherence": "node scripts/coherence.mjs",
+    "roundtrip": "node scripts/figma-roundtrip.mjs",
+    "roundtrip:tokens": "node scripts/figma-roundtrip-tokens.mjs",
+    "figma:payload": "node scripts/figma-payload.mjs",
+    "add:app": "node scripts/add-app.mjs",
+    "github:setup": "node scripts/github-setup.mjs",
+    "verify:adapters": "node scripts/verify-adapters.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "axe-core": "^4.10.2",
+    "jsdom": "^25.0.1",
+    "style-dictionary": "^5.7.0"
+  }
+}

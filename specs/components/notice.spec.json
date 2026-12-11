@@ -1,0 +1,80 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Notice",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Explica algo importante de la pantalla con un título y una frase.",
+  "figma": {
+    "component": "Notice",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "title": "text:Actualización de ingresos",
+        "body": "text:Tus ingresos se actualizan cada 24 horas."
+      }
+    }
+  },
+  "props": {
+    "title": {
+      "type": "slot",
+      "required": true,
+      "description": "De qué trata, en sentence case."
+    },
+    "body": {
+      "type": "slot",
+      "required": true,
+      "description": "Una o dos frases."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Superficie",
+      "element": "div"
+    },
+    "title": {
+      "description": "Título",
+      "element": "p"
+    },
+    "body": {
+      "description": "Texto",
+      "element": "p"
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.brand-subtle",
+      "radius": "radius.surface",
+      "padding-block": "space.inset.md",
+      "padding-inline": "space.inset.lg",
+      "gap": "space.stack.xs",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "width": "full"
+      }
+    },
+    "title": {
+      "color": "color.text.primary",
+      "typography": "typography.heading-h6"
+    },
+    "body": {
+      "color": "color.text.secondary",
+      "typography": "typography.body-4"
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/notice.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Información",
+      "props": {},
+      "content": {
+        "title": "Actualización de ingresos",
+        "body": "Tus ingresos se actualizan cada 24 horas."
+      }
+    }
+  ]
+}

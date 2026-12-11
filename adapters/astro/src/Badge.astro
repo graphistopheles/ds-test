@@ -1,0 +1,19 @@
+---
+// Adaptador Astro sobre specs/components/badge.spec.json (specs/requirements/badge.a11y.md).
+import { badge, cx, type BadgeContract } from '@ds/core';
+
+interface Props extends BadgeContract {
+  class?: string;
+}
+const { class: extensions, tone, category, emphasis, dot = false } = Astro.props;
+const c = badge({ tone, category, emphasis, dot });
+---
+
+<span class={cx(c.root, extensions)}>
+  {dot && (
+    <span class={c.indicator} aria-hidden="true">
+      <svg viewBox="0 0 16 16" width="100%" height="100%" focusable="false"><circle cx="8" cy="8" r="3" fill="currentColor" /></svg>
+    </span>
+  )}
+  <slot />
+</span>

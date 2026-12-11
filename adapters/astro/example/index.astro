@@ -1,0 +1,45 @@
+---
+// Pantalla de ejemplo creada por `npm run add:app -- --framework astro`. Solo componentes del sistema + maquetación
+// con tokens (app.css). Todo se renderiza en el servidor; el único JS es el script del formulario.
+import '@ds/css/ds.css';
+import '../app.css';
+import { Badge, Button, Card, Input } from '../ds';
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design system · Astro</title>
+  </head>
+  <body>
+    <a class="app-skip" href="#contenido">Saltar al contenido</a>
+    <main id="contenido" class="app">
+      <header class="app-stack">
+        <Badge tone="category" category="orange">Astro</Badge>
+        <h1 class="app-title">Hola desde el design system</h1>
+        <p class="app-lead">Estos componentes salen del mismo contrato que Figma y el resto de frameworks.</p>
+      </header>
+      <div class="app-grid">
+        <Card headingLevel="h2" title="Tokens en 3 capas" description="Primitivos, semánticos y de componente.">
+          <Button slot="footer" variant="outline">Ver tokens</Button>
+        </Card>
+        <Card headingLevel="h2" title="Contratos como fuente" description="Figma y código son superficies del mismo spec.">
+          <Button slot="footer" variant="ghost">Ver contratos</Button>
+        </Card>
+      </div>
+      <form class="app-stack" id="form">
+        <Input label="Correo de trabajo" name="email" type="email" helper="Te escribiremos solo para esta demo." required />
+        <Button type="submit">Enviar</Button>
+        <div id="sent" hidden><Badge tone="success" emphasis="solid">Enviado</Badge></div>
+      </form>
+    </main>
+    <script>
+      const form = document.getElementById('form') as HTMLFormElement;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('sent')!.hidden = false;
+      });
+    </script>
+  </body>
+</html>

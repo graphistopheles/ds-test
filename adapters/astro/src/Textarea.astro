@@ -1,0 +1,33 @@
+---
+// Adaptador Astro sobre specs/components/textarea.spec.json (specs/requirements/textarea.a11y.md).
+import { textarea, cx, type TextareaContract } from '@ds/core';
+
+interface Props extends TextareaContract {
+  class?: string;
+  id?: string;
+  value?: string;
+  counter?: string;
+  rows?: number;
+}
+const { class: extensions, label, name, placeholder, helper, maxlength, counter, invalid = false, required = false, disabled = false, value, rows = 4 } = Astro.props;
+// Sin id explícito se numera por petición (Astro.locals): único en la página y estable entre builds.
+const locals = Astro.locals as Record<string, number>;
+locals.__dsFieldIds = (locals.__dsFieldIds ?? 0) + 1;
+const id = Astro.props.id ?? `area-${name}-${locals.__dsFieldIds}`;
+const helperId = helper ? `${id}-helper` : undefined;
+const counterId = counter ? `${id}-counter` : undefined;
+const c = textarea({ label, name, invalid, required, disabled });
+---
+
+<div class={cx(c.root, extensions)}>
+  <label class={c.label} for={id}>{label}</label>
+  <div class={c.field}>
+    <textarea class={c.control} id={id} name={name} rows={rows} placeholder={placeholder} maxlength={maxlength ? Number(maxlength) : undefined} required={required} disabled={disabled} aria-invalid={invalid ? 'true' : undefined} aria-describedby={[helperId, counterId].filter(Boolean).join(' ') || undefined} set:text={value ?? ''} />
+  </div>
+  {(helper || counter) && (
+    <div class={c.footer}>
+      {helper ? <p class={c.helper} id={helperId}>{helper}</p> : <span></span>}
+      {counter && <p class={c.counter} id={counterId}>{counter}</p>}
+    </div>
+  )}
+</div>

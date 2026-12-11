@@ -1,0 +1,279 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Card",
+  "version": "1.3.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Agrupa contenido relacionado sobre una superficie delimitada para escanearlo como una unidad.",
+  "figma": {
+    "component": "Card",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "eyebrow": {
+          "badge": "instance:Badge"
+        },
+        "title": "text:Contratos como fuente de verdad",
+        "description": "text:Un mismo contrato alimenta Figma y el código.",
+        "footer": {
+          "action": "instance:Button"
+        }
+      }
+    },
+    "render": {
+      "rootWidth": 360
+    }
+  },
+  "props": {
+    "padding": {
+      "type": "enum",
+      "values": [
+        "md",
+        "comfortable",
+        "lg"
+      ],
+      "default": "lg",
+      "description": "comfortable (20px): paneles de formulario y listas en back-office."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "sm: título de 16px para paneles dentro de una pantalla densa. md: título de 20px."
+    },
+    "width": {
+      "type": "enum",
+      "values": [
+        "auto",
+        "full"
+      ],
+      "default": "auto",
+      "description": "auto se ajusta al contenido; full ocupa todo el ancho de su contenedor (reemplaza a class=\"w-full\")."
+    },
+    "interactive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Toda la card es un enlace (requiere href)."
+    },
+    "href": {
+      "type": "string"
+    },
+    "selected": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es la card elegida o actual. Cambia el color y el grosor del borde."
+    },
+    "eyebrow": {
+      "type": "slot",
+      "description": "Badge o metadato superior."
+    },
+    "title": {
+      "type": "slot",
+      "required": true
+    },
+    "description": {
+      "type": "slot"
+    },
+    "body": {
+      "type": "slot",
+      "description": "Contenido libre del panel (formulario, lista, tabla). No se pinta en una card interactiva."
+    },
+    "footer": {
+      "type": "slot"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Superficie",
+      "element": "article | a"
+    },
+    "eyebrow": {
+      "description": "Zona superior",
+      "element": "div",
+      "optional": true
+    },
+    "title": {
+      "description": "Título de la card",
+      "element": "h3"
+    },
+    "description": {
+      "description": "Texto de apoyo",
+      "element": "p",
+      "optional": true
+    },
+    "footer": {
+      "description": "Acciones o metadatos",
+      "element": "div",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-subtle",
+      "border-color": "color.border.subtle",
+      "border-width": "border-width.default",
+      "radius": "radius.surface",
+      "gap": "space.stack.sm",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "transition": "shadow"
+      }
+    },
+    "title": {
+      "typography": "typography.heading-h5",
+      "color": "color.text.primary"
+    },
+    "description": {
+      "typography": "typography.body-4",
+      "color": "color.text.secondary"
+    },
+    "footer": {
+      "gap": "space.inline.sm",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "wrap": true
+      }
+    }
+  },
+  "variants": {
+    "padding": {
+      "md": {
+        "root": {
+          "padding": "space.inset.md"
+        }
+      },
+      "comfortable": {
+        "root": {
+          "padding": "space.inset.comfortable"
+        }
+      },
+      "lg": {
+        "root": {
+          "padding": "space.inset.lg"
+        }
+      }
+    },
+    "size": {
+      "sm": {
+        "title": {
+          "typography": "typography.label-1"
+        }
+      },
+      "md": {
+        "root": {}
+      }
+    },
+    "width": {
+      "auto": {
+        "root": {
+          "layout": {
+            "width": "auto"
+          }
+        }
+      },
+      "full": {
+        "root": {
+          "layout": {
+            "width": "full"
+          }
+        }
+      }
+    },
+    "interactive": {
+      "true": {
+        "root": {
+          "layout": {
+            "cursor": "pointer"
+          }
+        },
+        "states": {
+          "hover": {
+            "root": {
+              "shadow": "shadow.floating",
+              "border-color": "color.border.default"
+            }
+          },
+          "focus-visible": {
+            "root": {
+              "outline-color": "color.border.focus",
+              "outline-width": "border-width.focus",
+              "layout": {
+                "outline": "solid"
+              }
+            }
+          }
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    },
+    "selected": {
+      "true": {
+        "root": {
+          "border-color": "color.border.brand",
+          "border-width": "border-width.indicator"
+        },
+        "states": {
+          "hover": {
+            "root": {
+              "border-color": "color.border.brand"
+            }
+          }
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/card.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Feature",
+      "props": {
+        "padding": "lg"
+      },
+      "content": {
+        "title": "Tokens en 3 capas",
+        "description": "Primitivos, semánticos y de componente."
+      }
+    },
+    {
+      "name": "Panel",
+      "props": {
+        "padding": "comfortable",
+        "size": "sm"
+      },
+      "content": {
+        "title": "Fechas",
+        "description": "Se aplican a todas las cuotas."
+      }
+    },
+    {
+      "name": "Seleccionada",
+      "props": {
+        "selected": true
+      },
+      "content": {
+        "title": "Semana actual",
+        "description": "06 al 12 de mayo"
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "color.border.brand",
+      "bg": "color.bg.surface-subtle",
+      "min": 3
+    }
+  ]
+}

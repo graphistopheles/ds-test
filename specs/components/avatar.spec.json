@@ -1,0 +1,112 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Avatar",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Identifica a una persona con sus iniciales.",
+  "figma": {
+    "component": "Avatar",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "initials": "text:JS"
+      }
+    }
+  },
+  "props": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "sm",
+      "description": "sm 32px, md 40px, lg 56px."
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Nombre completo: es el nombre accesible."
+    },
+    "initials": {
+      "type": "slot",
+      "required": true,
+      "description": "Una o dos letras."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Círculo",
+      "element": "span"
+    },
+    "initials": {
+      "description": "Iniciales",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {
+      "size": "size.avatar.sm",
+      "radius": "radius.pill",
+      "background": "color.bg.brand-subtle",
+      "border-color": "color.border.subtle",
+      "border-width": "border-width.default",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "justify": "center"
+      }
+    },
+    "initials": {
+      "color": "color.text.brand",
+      "typography": "typography.label-3"
+    }
+  },
+  "variants": {
+    "size": {
+      "sm": {
+        "root": {}
+      },
+      "md": {
+        "root": {
+          "size": "size.avatar.md"
+        }
+      },
+      "lg": {
+        "root": {
+          "size": "size.avatar.lg"
+        },
+        "initials": {
+          "typography": "typography.heading-h6"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "Pequeño",
+      "props": {
+        "name": "Juan Soto"
+      },
+      "content": {
+        "initials": "JS"
+      }
+    },
+    {
+      "name": "Grande",
+      "props": {
+        "size": "lg",
+        "name": "Ana Rojas"
+      },
+      "content": {
+        "initials": "AR"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/avatar.a11y.md"
+  ]
+}

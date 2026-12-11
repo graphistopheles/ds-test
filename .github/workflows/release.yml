@@ -1,0 +1,68 @@
+# Publica los paquetes del sistema en GitHub Packages al crear un tag vX.Y.Z (los consumen repos externos).
+#   git tag v1.2.0 && git push origin v1.2.0
+# El scope npm debe ser el dueño del repo (@dueño): npm run init lo configura.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: El tag apunta a un commit de main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::El tag $GITHUB_REF_NAME no está en main"; exit 1; }
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+
+      - run: npm ci
+
+      # npm ci ejecuta "prepare" (tokens + generate): si lo versionado no coincide con lo que generan los specs, hay diff.
+      - name: Código generado versionado = código que generan los specs
+        run: |
+          changes="$(git status --porcelain -- packages/core/src packages/css/src packages/native/src)"
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "::error::El código generado no coincide con los specs: ejecuta npm run generate y haz commit (o se editó un archivo generado a mano)."
+            exit 1
+          fi
+
+      - name: Gates
+        run: npm run check && node --test "tests/*.test.mjs"
+
+      - name: Versión de los paquetes = tag
+        run: node scripts/set-version.mjs "${GITHUB_REF_NAME#v}"
+
+      - name: Publicar tokens, core, css y native
+        # Una versión con sufijo (1.2.0-beta.1) se publica con la etiqueta npm "next", no como "latest".
+        run: |
+          tag=latest; case "$GITHUB_REF_NAME" in *-*) tag=next;; esac
+          npm publish --tag "$tag" -w packages/tokens -w packages/core -w packages/css -w packages/native
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release con notas
+        run: |
+          pre=""; case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" --generate-notes $pre
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

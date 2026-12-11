@@ -1,0 +1,132 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Table",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "organism",
+  "purpose": "Presenta registros en filas y columnas para compararlos, ordenarlos y actuar sobre ellos.",
+  "figma": {
+    "component": "Table",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "table": {
+          "head": {
+            "row": {
+              "th#1": "instance:TableHeaderCell",
+              "th#2": "instance:TableHeaderCell",
+              "th#3": "instance:TableHeaderCell"
+            }
+          },
+          "body": {
+            "row#1": {
+              "td#1": "instance:TableCell",
+              "td#2": "instance:TableCell",
+              "td#3": "instance:TableCell"
+            },
+            "row#2": {
+              "td#1": "instance:TableCell",
+              "td#2": "instance:TableCell",
+              "td#3": "instance:TableCell"
+            }
+          }
+        }
+      }
+    },
+    "render": {
+      "rootWidth": 640,
+      "slotLayers": {
+        "columns": "head",
+        "rows": "body"
+      }
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Nombre de la tabla para lectores de pantalla (aria-label), o el id del título visible con labelledBy."
+    },
+    "columns": {
+      "type": "slot",
+      "required": true,
+      "description": "Fila de cabecera: TableHeaderCell."
+    },
+    "rows": {
+      "type": "slot",
+      "required": true,
+      "description": "Filas de datos: TableCell."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Caja con desplazamiento horizontal",
+      "element": "div"
+    },
+    "table": {
+      "description": "Tabla nativa",
+      "element": "table"
+    },
+    "head": {
+      "description": "Cabecera",
+      "element": "thead"
+    },
+    "body": {
+      "description": "Cuerpo",
+      "element": "tbody"
+    },
+    "row": {
+      "description": "Fila",
+      "element": "tr"
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-subtle",
+      "border-color": "color.border.subtle",
+      "border-width": "border-width.default",
+      "radius": "radius.surface",
+      "layout": {
+        "width": "full",
+        "overflow": "auto"
+      }
+    },
+    "table": {
+      "layout": {
+        "width": "full",
+        "direction": "column"
+      }
+    },
+    "head": {
+      "layout": {
+        "direction": "column"
+      }
+    },
+    "body": {
+      "layout": {
+        "direction": "column"
+      }
+    },
+    "row": {
+      "layout": {
+        "direction": "row"
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/table.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Facturas",
+      "props": {
+        "label": "Facturas por cliente"
+      },
+      "content": {
+        "columns": "Cliente, Total>, Estado",
+        "rows": "[Cliente A]; $ 000.000; Por revisar | [Cliente B]; $ 000.000; Aprobada"
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "SideNav",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "organism",
+  "purpose": "Reúne las secciones principales del producto en una columna fija para moverse entre ellas desde cualquier vista.",
+  "figma": {
+    "component": "SideNav",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "brand": "text:Mi empresa",
+        "list": {
+          "item#1": "instance:SideNavItem",
+          "item#2": "instance:SideNavItem",
+          "item#3": "instance:SideNavItem",
+          "item#4": "instance:SideNavItem"
+        }
+      }
+    },
+    "render": {
+      "rootWidth": 220,
+      "slotLayers": {
+        "items": "list"
+      }
+    }
+  },
+  "props": {
+    "brand": {
+      "type": "slot",
+      "required": true,
+      "description": "Nombre o logo del producto. Si es un logo, con texto alternativo."
+    },
+    "items": {
+      "type": "slot",
+      "required": true,
+      "description": "Secciones: [{ label, href, current }]. Exactamente una con current."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Navegación principal",
+      "element": "nav"
+    },
+    "brand": {
+      "description": "Marca del producto",
+      "element": "div"
+    },
+    "list": {
+      "description": "Lista de secciones",
+      "element": "div"
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-subtle",
+      "border-color": "color.border.subtle",
+      "border-right-width": "border-width.default",
+      "padding-inline": "space.inset.md",
+      "padding-block": "space.inset.lg",
+      "gap": "space.stack.md",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      }
+    },
+    "brand": {
+      "padding-inline": "space.inset.sm",
+      "typography": "typography.label-2",
+      "color": "color.text.primary"
+    },
+    "list": {
+      "gap": "space.stack.xs",
+      "layout": {
+        "display": "flex",
+        "direction": "column"
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/sidenav.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Mi empresa",
+      "props": {},
+      "content": {
+        "brand": "Mi empresa",
+        "items": "Resumen, Clientes, Productos, Finanzas*, Administración"
+      }
+    }
+  ]
+}

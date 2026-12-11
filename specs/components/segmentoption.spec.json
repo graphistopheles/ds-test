@@ -1,0 +1,115 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "SegmentOption",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Opción de un control segmentado que muestra si es la elegida.",
+  "figma": {
+    "component": "SegmentOption",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Semana"
+      }
+    }
+  },
+  "props": {
+    "selected": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es la opción elegida (aria-pressed)."
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "1 o 2 palabras, sentence case."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Botón",
+      "element": "button"
+    }
+  },
+  "base": {
+    "root": {
+      "min-height": "size.interactive.md",
+      "padding-inline": "space.inset.sm",
+      "radius": "radius.interactive",
+      "typography": "typography.body-5",
+      "color": "color.text.secondary",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "justify": "center",
+        "width": "full",
+        "cursor": "pointer",
+        "transition": "colors",
+        "whitespace": "nowrap"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "root": {
+        "color": "color.text.primary"
+      }
+    },
+    "focus-visible": {
+      "root": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "variants": {
+    "selected": {
+      "true": {
+        "root": {
+          "background": "color.bg.surface-strong",
+          "color": "color.text.primary",
+          "typography": "typography.label-3"
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.secondary",
+      "bg": "color.bg.fill-muted"
+    },
+    {
+      "fg": "color.text.primary",
+      "bg": "color.bg.fill-muted"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Elegida",
+      "props": {
+        "selected": true
+      },
+      "content": {
+        "label": "Semana"
+      }
+    },
+    {
+      "name": "Sin elegir",
+      "props": {},
+      "content": {
+        "label": "Mes"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/segmentedcontrol.a11y.md"
+  ]
+}

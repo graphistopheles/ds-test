@@ -1,0 +1,20 @@
+---
+// Adaptador Astro sobre specs/components/table.spec.json (specs/requirements/table.a11y.md).
+// Slots "head" (filas de cabecera) y default (filas de datos). Las filas usan la clase table().row.
+import { table, cx } from '@ds/core';
+
+interface Props {
+  class?: string;
+  label?: string;
+  labelledBy?: string;
+}
+const { class: extensions, label, labelledBy } = Astro.props;
+const c = table({ label: label ?? '' });
+---
+
+<div class={cx(c.root, extensions)}>
+  <table class={c.table} aria-label={labelledBy ? undefined : label} aria-labelledby={labelledBy}>
+    <thead class={c.head}><slot name="head" /></thead>
+    <tbody class={c.body}><slot /></tbody>
+  </table>
+</div>

@@ -1,0 +1,213 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Checkbox",
+  "version": "0.1.1",
+  "status": "proposed",
+  "level": "atom",
+  "purpose": "Permite activar o desactivar una opción independiente, o seleccionar filas, con una etiqueta que dice qué se marca.",
+  "figma": {
+    "component": "Checkbox",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "box": {
+          "control": {},
+          "mark": "icon:check"
+        },
+        "text": "text:Paga la primera cuota al día"
+      }
+    },
+    "render": {
+      "slotLayers": {
+        "label": "text"
+      }
+    }
+  },
+  "props": {
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "Qué se marca, en sentence case. Con hideLabel sigue siendo obligatorio: es el nombre accesible."
+    },
+    "checked": {
+      "type": "boolean",
+      "default": false
+    },
+    "indeterminate": {
+      "type": "boolean",
+      "default": false,
+      "description": "Selección parcial (\"seleccionar todo\" con algunas filas marcadas)."
+    },
+    "hideLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Oculta la etiqueta a la vista, no a los lectores de pantalla (selección de filas)."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Etiqueta que envuelve el control",
+      "element": "label"
+    },
+    "box": {
+      "description": "Caja dibujada",
+      "element": "span"
+    },
+    "control": {
+      "description": "Checkbox nativo, visualmente oculto",
+      "element": "input"
+    },
+    "mark": {
+      "description": "Check o guion (aria-hidden)",
+      "element": "span"
+    },
+    "text": {
+      "description": "Texto de la etiqueta",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {
+      "gap": "space.inline.sm",
+      "typography": "typography.body-4",
+      "color": "color.text.primary",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "cursor": "pointer"
+      }
+    },
+    "box": {
+      "size": "size.control.sm",
+      "radius": "radius.tag",
+      "background": "color.bg.field",
+      "border-color": "color.border.field",
+      "border-width": "border-width.default",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "justify": "center",
+        "position": "relative",
+        "transition": "colors"
+      }
+    },
+    "control": {
+      "layout": {
+        "visuallyHidden": true
+      }
+    },
+    "mark": {
+      "size": "size.control.sm",
+      "color": "color.icon.on-primary",
+      "opacity": "opacity.hidden",
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "text": {}
+  },
+  "states": {
+    "hover": {
+      "box": {
+        "border-color": "color.border.field-hover"
+      }
+    },
+    "checked": {
+      "box": {
+        "background": "color.bg.fill-primary",
+        "border-color": "color.border.brand"
+      },
+      "mark": {
+        "opacity": "opacity.visible"
+      }
+    },
+    "focus-visible": {
+      "box": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    },
+    "disabled": {
+      "box": {
+        "background": "color.bg.disabled",
+        "border-color": "color.border.subtle",
+        "layout": {
+          "cursor": "not-allowed"
+        }
+      }
+    }
+  },
+  "variants": {
+    "indeterminate": {
+      "true": {
+        "box": {
+          "background": "color.bg.fill-primary",
+          "border-color": "color.border.brand"
+        },
+        "mark": {
+          "opacity": "opacity.visible"
+        }
+      },
+      "false": {
+        "box": {}
+      }
+    },
+    "hideLabel": {
+      "true": {
+        "text": {
+          "layout": {
+            "visuallyHidden": true
+          }
+        }
+      },
+      "false": {
+        "text": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.border.field",
+      "bg": "color.bg.field",
+      "min": 3
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/checkbox.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Opción",
+      "props": {
+        "checked": true
+      },
+      "content": {
+        "label": "Paga la primera cuota al día"
+      }
+    },
+    {
+      "name": "Seleccionar todo (parcial)",
+      "props": {
+        "indeterminate": true,
+        "hideLabel": true
+      },
+      "content": {
+        "label": "Seleccionar todas las facturas"
+      }
+    }
+  ]
+}

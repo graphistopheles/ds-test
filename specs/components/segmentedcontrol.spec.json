@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "SegmentedControl",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Cambia entre 2 o 3 formas de ver los mismos datos sin salir de la vista.",
+  "figma": {
+    "component": "SegmentedControl",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "option#1": "instance:SegmentOption",
+        "option#2": "instance:SegmentOption",
+        "option#3": "instance:SegmentOption"
+      }
+    }
+  },
+  "props": {
+    "items": {
+      "type": "slot",
+      "required": true,
+      "description": "2 o 3 opciones: [{ label, value, selected }]. Exactamente una con selected."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Grupo de opciones",
+      "element": "div"
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.fill-muted",
+      "radius": "radius.surface",
+      "padding": "space.inset.xs",
+      "gap": "space.inline.xs",
+      "layout": {
+        "display": "flex",
+        "align": "stretch",
+        "width": "full"
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "Tres opciones",
+      "props": {},
+      "content": {
+        "items": "Hoy*, Semana, Mes"
+      }
+    },
+    {
+      "name": "Dos opciones",
+      "props": {},
+      "content": {
+        "items": "Día, Acumulado*"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/segmentedcontrol.a11y.md"
+  ]
+}

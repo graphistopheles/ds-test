@@ -1,0 +1,12 @@
+---
+// Adaptador Astro sobre specs/components/sidenavitem.spec.json (specs/requirements/sidenav.a11y.md).
+import { sideNavItem, cx, safeHref, type SideNavItemContract } from '@ds/core';
+
+interface Props extends SideNavItemContract {
+  class?: string;
+}
+const { class: extensions, current = false, href } = Astro.props;
+const c = sideNavItem({ current, href });
+---
+
+<a class={cx(c.root, extensions)} href={safeHref(href)} aria-current={current ? 'page' : undefined}><slot /></a>

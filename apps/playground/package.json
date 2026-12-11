@@ -1,0 +1,14 @@
+{
+  "name": "playground",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Guía viva en HTML puro generada desde los contratos. La publica GitHub Pages.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "ds": {
+    "framework": "vanilla",
+    "deployDir": "dist"
+  }
+}

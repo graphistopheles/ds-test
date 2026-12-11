@@ -1,0 +1,17 @@
+---
+// Adaptador Astro sobre specs/components/segmentedcontrol.spec.json (specs/requirements/segmentedcontrol.a11y.md).
+// Sin JS en el cliente: la app escucha el click y lee `value`.
+import { segmentedControl, cx } from '@ds/core';
+import SegmentOption from './SegmentOption.astro';
+
+interface Props {
+  class?: string;
+  ariaLabel: string;
+  items: { label: string; value: string; selected?: boolean }[];
+}
+const { class: extensions, ariaLabel, items } = Astro.props;
+---
+
+<div class={cx(segmentedControl().root, extensions)} role="group" aria-label={ariaLabel}>
+  {items.map((item) => <SegmentOption selected={item.selected} value={item.value}>{item.label}</SegmentOption>)}
+</div>

@@ -1,0 +1,63 @@
+{
+  "$description": "Producto de ejemplo \"secundario\" · tema claro. La rampa brand.* apunta a brand-secundario.*. El CTA es neutro oscuro y el ámbar queda como acento (ADR-0015).",
+  "color": {
+    "$type": "color",
+    "text": {
+      "brand": {
+        "$value": "{brand.800}",
+        "$description": "700 da 4,49:1 sobre brand-subtle"
+      },
+      "link": {
+        "$value": "{brand.700}"
+      },
+      "link-hover": {
+        "$value": "{brand.800}"
+      },
+      "on-fill-brand": {
+        "$value": "{neutral.950}"
+      }
+    },
+    "icon": {
+      "brand": {
+        "$value": "{brand.700}",
+        "$description": "Indicador de orden: se mide como texto (4,5:1)"
+      }
+    },
+    "bg": {
+      "brand": {
+        "$value": "{brand.700}"
+      },
+      "fill-primary": {
+        "$value": "{neutral.950}",
+        "$description": "CTA neutro: negro con texto blanco"
+      },
+      "fill-primary-hover": {
+        "$value": "{neutral.900}"
+      },
+      "fill-primary-active": {
+        "$value": "{neutral.800}"
+      },
+      "fill-brand": {
+        "$value": "{brand.500}",
+        "$description": "Botón de marca con texto oscuro"
+      },
+      "fill-brand-hover": {
+        "$value": "{brand.400}"
+      },
+      "fill-brand-active": {
+        "$value": "{brand.600}"
+      }
+    },
+    "border": {
+      "brand": {
+        "$value": "{brand.600}"
+      },
+      "focus": {
+        "$value": "{brand.600}"
+      },
+      "field-focus": {
+        "$value": "{brand.600}"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+name: Error en un componente
+description: Algo se ve o se comporta distinto a su contrato en algún framework o en Figma.
+labels: [adapter]
+body:
+  - type: dropdown
+    id: superficie
+    attributes:
+      label: Superficie
+      multiple: true
+      options: [Figma, React, Vue, Angular, React Native, HTML puro, Playground]
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Qué esperabas (según el contrato) y qué pasa
+    validations:
+      required: true

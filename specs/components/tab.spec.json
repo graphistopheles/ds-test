@@ -1,0 +1,111 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Tab",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "atom",
+  "purpose": "Enlace a una vista hermana dentro de una sección, que marca cuál es la vista actual.",
+  "figma": {
+    "component": "Tab",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Resumen"
+      }
+    }
+  },
+  "props": {
+    "current": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es la vista actual (aria-current=\"page\")."
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "1 a 3 palabras, sentence case: el nombre de la vista."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Enlace",
+      "element": "a"
+    }
+  },
+  "base": {
+    "root": {
+      "height": "size.interactive.md",
+      "padding-inline": "space.inset.xs",
+      "typography": "typography.body-4",
+      "color": "color.text.secondary",
+      "radius": "radius.tag",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "whitespace": "nowrap",
+        "cursor": "pointer",
+        "transition": "colors"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "root": {
+        "color": "color.text.primary"
+      }
+    },
+    "focus-visible": {
+      "root": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "variants": {
+    "current": {
+      "true": {
+        "root": {
+          "typography": "typography.label-2",
+          "color": "color.text.primary",
+          "border-bottom-width": "border-width.indicator",
+          "border-color": "color.border.brand"
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/tabs.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Actual",
+      "props": {
+        "current": true,
+        "href": "#resumen"
+      },
+      "content": {
+        "label": "Resumen"
+      }
+    },
+    {
+      "name": "Otra vista",
+      "props": {
+        "href": "#bonos"
+      },
+      "content": {
+        "label": "Bonos"
+      }
+    }
+  ]
+}

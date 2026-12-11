@@ -1,0 +1,37 @@
+{
+  "$description": "Producto de ejemplo \"secundario\" · tema oscuro: el CTA se invierte (blanco con texto oscuro) (ADR-0015).",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "fill-primary": {
+        "$value": "{neutral.50}"
+      },
+      "fill-primary-hover": {
+        "$value": "{neutral.150}"
+      },
+      "fill-primary-active": {
+        "$value": "{neutral.200}"
+      },
+      "fill-brand": {
+        "$value": "{brand.500}",
+        "$description": "Botón de marca con texto oscuro"
+      },
+      "fill-brand-hover": {
+        "$value": "{brand.400}"
+      },
+      "fill-brand-active": {
+        "$value": "{brand.600}"
+      }
+    },
+    "data": {
+      "accent": {
+        "$value": "{brand.500}"
+      }
+    },
+    "text": {
+      "on-fill-brand": {
+        "$value": "{neutral.950}"
+      }
+    }
+  }
+}

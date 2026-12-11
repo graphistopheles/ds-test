@@ -1,0 +1,25 @@
+{
+  "name": "@ds/css",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Estilos CSS de los componentes sobre variables de tokens. Sin framework ni preprocesador. GENERADO desde /specs/components.",
+  "license": "UNLICENSED",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./components.css": "./src/components.css",
+    "./base.css": "./src/base.css",
+    "./ds.css": "./dist/ds.css"
+  },
+  "dependencies": {
+    "@ds/tokens": "^0.1.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

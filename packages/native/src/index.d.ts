@@ -1,0 +1,36 @@
+// GENERADO desde specs/components por scripts/generate.mjs. No editar a mano:
+// cambia el spec y ejecuta `npm run generate`.
+export * from './_runtime';
+export { themes } from '@ds/tokens/native';
+export * from './avatar';
+export * from './badge';
+export * from './breadcrumb';
+export * from './button';
+export * from './card';
+export * from './checkbox';
+export * from './icon';
+export * from './input';
+export * from './listRow';
+export * from './logo';
+export * from './note';
+export * from './notice';
+export * from './progressBar';
+export * from './progressRing';
+export * from './screenHeader';
+export * from './sectionTitle';
+export * from './segmentedControl';
+export * from './segmentOption';
+export * from './select';
+export * from './sideNav';
+export * from './sideNavItem';
+export * from './stat';
+export * from './step';
+export * from './stepper';
+export * from './tab';
+export * from './tabBar';
+export * from './tabBarItem';
+export * from './table';
+export * from './tableCell';
+export * from './tableHeaderCell';
+export * from './tabs';
+export * from './textarea';

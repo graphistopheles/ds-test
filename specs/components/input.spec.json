@@ -1,0 +1,307 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Input",
+  "version": "1.2.1",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Permite escribir un valor de una línea con etiqueta visible y mensaje de ayuda o error.",
+  "figma": {
+    "component": "Input",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Correo electrónico",
+        "field": {
+          "icon": "icon:search",
+          "control": {
+            "placeholder": "text:nombre@dominio.com"
+          }
+        },
+        "helper": "text:Solo lo usaremos para responderte"
+      }
+    },
+    "render": {
+      "rootWidth": 320
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Siempre visible. El placeholder no reemplaza al label."
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enum",
+      "values": [
+        "text",
+        "email",
+        "url",
+        "search",
+        "date",
+        "number",
+        "password"
+      ],
+      "default": "text",
+      "description": "date y number son nativos: el navegador pone el calendario, el formato local y el teclado numérico. password oculta lo escrito; sin botón para mostrarlo por ahora."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "md cumple el mínimo táctil de 44px. sm (36px) solo en densidad alta de escritorio: filtros y formularios de back-office."
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "helper": {
+      "type": "string",
+      "description": "Ayuda o, si invalid, el mensaje de error (nunca culpabiliza al usuario)."
+    },
+    "icon": {
+      "type": "slot",
+      "description": "Icono decorativo delante del valor (lupa en búsquedas, calendario en fechas)."
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor del campo",
+      "element": "div"
+    },
+    "label": {
+      "description": "Etiqueta",
+      "element": "label"
+    },
+    "field": {
+      "description": "Caja del campo: borde, fondo y foco",
+      "element": "div"
+    },
+    "icon": {
+      "description": "Icono decorativo (aria-hidden)",
+      "element": "span",
+      "optional": true
+    },
+    "control": {
+      "description": "Campo editable",
+      "element": "input"
+    },
+    "helper": {
+      "description": "Ayuda o error",
+      "element": "p",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "gap": "space.stack.xs",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "width": "full"
+      }
+    },
+    "label": {
+      "typography": "typography.label-2",
+      "color": "color.text.primary"
+    },
+    "field": {
+      "height": "size.interactive.md",
+      "padding-inline": "space.inset.md",
+      "gap": "space.inline.sm",
+      "radius": "radius.interactive",
+      "background": "color.bg.field",
+      "border-color": "color.border.field",
+      "border-width": "border-width.default",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "width": "full",
+        "transition": "colors"
+      }
+    },
+    "icon": {
+      "size": "size.icon.sm",
+      "color": "color.icon.default",
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "control": {
+      "typography": "typography.body-3",
+      "color": "color.text.primary",
+      "layout": {
+        "width": "full",
+        "outline": "none"
+      }
+    },
+    "helper": {
+      "typography": "typography.body-4",
+      "color": "color.text.tertiary"
+    }
+  },
+  "states": {
+    "hover": {
+      "field": {
+        "border-color": "color.border.field-hover"
+      }
+    },
+    "focus-visible": {
+      "field": {
+        "border-color": "color.border.field-focus",
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    },
+    "disabled": {
+      "field": {
+        "background": "color.bg.disabled",
+        "border-color": "color.border.subtle",
+        "layout": {
+          "cursor": "not-allowed"
+        }
+      },
+      "control": {
+        "color": "color.text.disabled",
+        "layout": {
+          "cursor": "not-allowed"
+        }
+      }
+    }
+  },
+  "variants": {
+    "size": {
+      "sm": {
+        "label": {
+          "typography": "typography.label-3"
+        },
+        "field": {
+          "height": "size.interactive.sm",
+          "padding-inline": "space.inset.compact"
+        },
+        "control": {
+          "typography": "typography.body-4"
+        }
+      },
+      "md": {
+        "root": {}
+      }
+    },
+    "invalid": {
+      "true": {
+        "field": {
+          "border-color": "color.border.field-invalid"
+        },
+        "helper": {
+          "color": "color.text.error"
+        },
+        "states": {
+          "hover": {
+            "field": {
+              "border-color": "color.border.field-invalid"
+            }
+          },
+          "focus-visible": {
+            "field": {
+              "border-color": "color.border.field-invalid",
+              "outline-color": "color.border.error",
+              "outline-width": "border-width.focus",
+              "layout": {
+                "outline": "solid"
+              }
+            }
+          }
+        }
+      },
+      "false": {
+        "field": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.tertiary",
+      "bg": "color.bg.canvas"
+    },
+    {
+      "fg": "color.border.field",
+      "bg": "color.bg.field",
+      "min": 3
+    },
+    {
+      "fg": "color.text.tertiary",
+      "bg": "color.bg.field"
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/input.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Email de contacto",
+      "props": {
+        "label": "Correo de trabajo",
+        "name": "email",
+        "type": "email",
+        "helper": "Te escribiremos solo para esta demo."
+      }
+    },
+    {
+      "name": "Error",
+      "props": {
+        "label": "Correo de trabajo",
+        "name": "email",
+        "invalid": true,
+        "helper": "Escribe un correo con el formato nombre@empresa.com"
+      }
+    },
+    {
+      "name": "Búsqueda compacta",
+      "props": {
+        "label": "Buscar",
+        "name": "q",
+        "type": "search",
+        "size": "sm",
+        "placeholder": "Nombre o correo"
+      }
+    },
+    {
+      "name": "Fecha",
+      "props": {
+        "label": "Firma de contrato",
+        "name": "firma",
+        "type": "date",
+        "size": "sm"
+      }
+    },
+    {
+      "name": "Contraseña",
+      "props": {
+        "label": "Contraseña",
+        "name": "password",
+        "type": "password"
+      }
+    }
+  ]
+}

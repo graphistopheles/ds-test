@@ -1,0 +1,15 @@
+---
+// Adaptador Astro sobre specs/components/tabbaritem.spec.json (specs/requirements/tabbar.a11y.md).
+import { tabBarItem, cx, safeHref, type TabBarItemContract } from '@ds/core';
+
+interface Props extends TabBarItemContract {
+  class?: string;
+}
+const { class: extensions, current = false, href } = Astro.props;
+const c = tabBarItem({ current, href });
+---
+
+<a class={cx(c.root, extensions)} href={safeHref(href)} aria-current={current ? 'page' : undefined}>
+  {Astro.slots.has('icon') && <span class={c.icon} aria-hidden="true"><slot name="icon" /></span>}
+  <span class={c.label}><slot /></span>
+</a>

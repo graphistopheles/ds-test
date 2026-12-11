@@ -1,0 +1,29 @@
+---
+// Adaptador Astro sobre specs/components/breadcrumb.spec.json (specs/requirements/breadcrumb.a11y.md).
+import { breadcrumb, cx, safeHref } from '@ds/core';
+
+interface Props {
+  class?: string;
+  items: { label: string; href?: string }[];
+  ariaLabel?: string;
+}
+const { class: extensions, items, ariaLabel = 'Ruta' } = Astro.props;
+const c = breadcrumb();
+---
+
+<nav class={cx(c.root, extensions)} aria-label={ariaLabel}>
+  <ol class={c.list}>
+    {items.map((item, i) => (
+      <li class={c.item}>
+        {i === items.length - 1 ? (
+          <span class={c.current} aria-current="page">{item.label}</span>
+        ) : (
+          <>
+            <a class={c.link} href={safeHref(item.href)}>{item.label}</a>
+            <span class={c.separator} aria-hidden="true">/</span>
+          </>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

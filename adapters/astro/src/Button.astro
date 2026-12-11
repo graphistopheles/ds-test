@@ -1,0 +1,29 @@
+---
+// Adaptador Astro sobre specs/components/button.spec.json. Estilos: @ds/core (clases) + @ds/css.
+// Aquí solo estructura, semántica y a11y (specs/requirements/button.a11y.md). class = capa "extensions".
+import { button, cx, safeHref, type ButtonContract } from '@ds/core';
+
+interface Props extends ButtonContract {
+  class?: string;
+  /** Obligatorio si el botón solo muestra un icono (button.a11y.md). */
+  'aria-label'?: string;
+}
+const { class: extensions, variant, size, brand = false, href, disabled = false, type = 'button', 'aria-label': ariaLabel } = Astro.props;
+const c = button({ variant, size, brand, disabled, href, type });
+const hasIcon = Astro.slots.has('icon');
+// Con href se renderiza <a>: un enlace nunca se deshabilita (button.a11y.md).
+---
+
+{
+  href ? (
+    <a class={cx(c.root, extensions)} href={safeHref(href)} aria-label={ariaLabel}>
+      <span class={c.label}><slot /></span>
+      {hasIcon && <span class={c.icon} aria-hidden="true"><slot name="icon" /></span>}
+    </a>
+  ) : (
+    <button class={cx(c.root, extensions)} type={type} disabled={disabled} aria-label={ariaLabel}>
+      <span class={c.label}><slot /></span>
+      {hasIcon && <span class={c.icon} aria-hidden="true"><slot name="icon" /></span>}
+    </button>
+  )
+}

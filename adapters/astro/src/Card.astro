@@ -1,0 +1,28 @@
+---
+// Adaptador Astro sobre specs/components/card.spec.json (specs/requirements/card.a11y.md).
+// title y description admiten prop (texto) o slot (HTML); eyebrow y footer son slots.
+import { card, cx, safeHref, type CardContract } from '@ds/core';
+
+interface Props extends CardContract {
+  class?: string;
+  title?: string;
+  description?: string;
+  /** Nivel del encabezado según la jerarquía de la página (el estilo no cambia). */
+  headingLevel?: 'h2' | 'h3' | 'h4';
+}
+const { class: extensions, padding, size, width, href, interactive = false, selected = false, headingLevel = 'h3', title, description } = Astro.props;
+// card.a11y: interactiva = un único enlace sin controles dentro (sin footer ni slot por defecto).
+const isLink = Boolean(interactive && href);
+const c = card({ padding, size, width, interactive: isLink, href, selected });
+const Root = isLink ? 'a' : 'article';
+const Heading = headingLevel;
+const hasDescription = Astro.slots.has('description') || !!description;
+---
+
+<Root class={cx(c.root, extensions)} href={isLink ? safeHref(href) : undefined} aria-current={isLink && selected ? 'true' : undefined}>
+  {Astro.slots.has('eyebrow') && <div class={c.eyebrow}><slot name="eyebrow" /></div>}
+  <Heading class={c.title}><slot name="title">{title}</slot></Heading>
+  {hasDescription && <p class={c.description}><slot name="description">{description}</slot></p>}
+  {!isLink && <slot />}
+  {!isLink && Astro.slots.has('footer') && <div class={c.footer}><slot name="footer" /></div>}
+</Root>

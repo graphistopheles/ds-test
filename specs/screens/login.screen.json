@@ -1,0 +1,283 @@
+{
+  "$schema": "../schema/screen.schema.json",
+  "name": "Login",
+  "version": "1.0.0",
+  "status": "stable",
+  "product": "secundario",
+  "title": "Iniciar sesión",
+  "purpose": "Permite entrar a la app con el correo y la contraseña.",
+  "figma": {
+    "page": "Pantallas",
+    "frame": "Login",
+    "nodeId": null
+  },
+  "layout": {
+    "container": "size.container.narrow",
+    "padding-inline": "space.inset.xl",
+    "padding-block": "space.inset.lg",
+    "gap": "space.stack.lg"
+  },
+  "states": {
+    "default": {
+      "main": [
+        {
+          "component": "Logo"
+        },
+        {
+          "app": "Título \"Iniciar sesión\"",
+          "reason": "La app muestra el H1 de la pantalla."
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Correo",
+            "name": "usuario",
+            "placeholder": "nombre@empresa.com",
+            "required": true
+          }
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Contraseña",
+            "name": "clave",
+            "type": "password",
+            "required": true
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "primary",
+            "brand": true,
+            "size": "lg",
+            "type": "submit"
+          },
+          "content": {
+            "label": "Ingresar"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#recuperar-clave"
+          },
+          "content": {
+            "label": "Recuperar clave"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#crear-cuenta"
+          },
+          "content": {
+            "label": "Crear cuenta nueva"
+          }
+        }
+      ]
+    },
+    "empty": {
+      "main": [
+        {
+          "component": "Logo"
+        },
+        {
+          "app": "Título \"Iniciar sesión\"",
+          "reason": "La app muestra el H1 de la pantalla."
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Correo",
+            "name": "usuario",
+            "placeholder": "nombre@empresa.com",
+            "required": true,
+            "invalid": true,
+            "helper": "Escribe tu correo."
+          }
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Contraseña",
+            "name": "clave",
+            "type": "password",
+            "required": true,
+            "invalid": true,
+            "helper": "Escribe tu contraseña."
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "primary",
+            "brand": true,
+            "size": "lg",
+            "type": "submit"
+          },
+          "content": {
+            "label": "Ingresar"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#recuperar-clave"
+          },
+          "content": {
+            "label": "Recuperar clave"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#crear-cuenta"
+          },
+          "content": {
+            "label": "Crear cuenta nueva"
+          }
+        }
+      ]
+    },
+    "loading": {
+      "main": [
+        {
+          "component": "Logo"
+        },
+        {
+          "app": "Título \"Iniciar sesión\"",
+          "reason": "La app muestra el H1 de la pantalla."
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Correo",
+            "name": "usuario",
+            "placeholder": "nombre@empresa.com",
+            "required": true,
+            "disabled": true
+          }
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Contraseña",
+            "name": "clave",
+            "type": "password",
+            "required": true,
+            "disabled": true
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "primary",
+            "brand": true,
+            "size": "lg",
+            "type": "submit"
+          },
+          "content": {
+            "label": "Ingresando…"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#recuperar-clave"
+          },
+          "content": {
+            "label": "Recuperar clave"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#crear-cuenta"
+          },
+          "content": {
+            "label": "Crear cuenta nueva"
+          }
+        }
+      ]
+    },
+    "error": {
+      "main": [
+        {
+          "component": "Logo"
+        },
+        {
+          "app": "Título \"Iniciar sesión\"",
+          "reason": "La app muestra el H1 de la pantalla."
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Correo",
+            "name": "usuario",
+            "placeholder": "nombre@empresa.com",
+            "required": true,
+            "invalid": true
+          }
+        },
+        {
+          "component": "Input",
+          "props": {
+            "label": "Contraseña",
+            "name": "clave",
+            "type": "password",
+            "required": true,
+            "invalid": true,
+            "helper": "Los datos no coinciden. Revisa tu correo y tu contraseña, y vuelve a intentarlo."
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "primary",
+            "brand": true,
+            "size": "lg",
+            "type": "submit"
+          },
+          "content": {
+            "label": "Ingresar"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#recuperar-clave"
+          },
+          "content": {
+            "label": "Recuperar clave"
+          }
+        },
+        {
+          "component": "Button",
+          "props": {
+            "variant": "ghost",
+            "href": "#crear-cuenta"
+          },
+          "content": {
+            "label": "Crear cuenta nueva"
+          }
+        }
+      ]
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/login.screen.md"
+  ],
+  "differences": [
+    "El título \"Iniciar sesión\" es un espacio marcado: lo muestra la app como H1.",
+    "Usa el producto de ejemplo \"secundario\" (ADR-0015) para mostrar Button brand."
+  ]
+}

@@ -1,0 +1,34 @@
+// Adaptador Astro del design system. Componentes de servidor (cero JS en el cliente).
+// Requiere importar una vez @ds/css/ds.css (layout o página). Ver docs/frameworks/astro.md.
+export { default as Badge } from './Badge.astro';
+export { default as Breadcrumb } from './Breadcrumb.astro';
+export { default as Button } from './Button.astro';
+export { default as Card } from './Card.astro';
+export { default as Checkbox } from './Checkbox.astro';
+export { default as Input } from './Input.astro';
+export { default as Note } from './Note.astro';
+export { default as Select } from './Select.astro';
+export { default as SideNav } from './SideNav.astro';
+export { default as SideNavItem } from './SideNavItem.astro';
+export { default as Stat } from './Stat.astro';
+export { default as Tab } from './Tab.astro';
+export { default as Table } from './Table.astro';
+export { default as TableHeaderCell } from './TableHeaderCell.astro';
+export { default as TableCell } from './TableCell.astro';
+export { default as Tabs } from './Tabs.astro';
+export { default as SectionTitle } from './SectionTitle.astro';
+export { default as SegmentOption } from './SegmentOption.astro';
+export { default as SegmentedControl } from './SegmentedControl.astro';
+export { default as TabBar } from './TabBar.astro';
+export { default as TabBarItem } from './TabBarItem.astro';
+export { default as ProgressBar } from './ProgressBar.astro';
+export { default as ProgressRing } from './ProgressRing.astro';
+export { default as Icon } from './Icon.astro';
+export { default as Logo } from './Logo.astro';
+export { default as Avatar } from './Avatar.astro';
+export { default as ListRow } from './ListRow.astro';
+export { default as ScreenHeader } from './ScreenHeader.astro';
+export { default as Textarea } from './Textarea.astro';
+export { default as Notice } from './Notice.astro';
+export { default as Step } from './Step.astro';
+export { default as Stepper } from './Stepper.astro';

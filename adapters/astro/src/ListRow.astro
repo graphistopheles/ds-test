@@ -1,0 +1,19 @@
+---
+// Adaptador Astro sobre specs/components/listrow.spec.json (specs/requirements/listrow.a11y.md).
+import { listRow, cx, safeHref, icons, type ListRowContract } from '@ds/core';
+
+interface Props extends ListRowContract {
+  class?: string;
+  label: string;
+  value?: string;
+}
+const { class: extensions, href, label, value } = Astro.props;
+const c = listRow({ href });
+const Root = href ? 'a' : 'div';
+---
+
+<Root class={cx(c.root, extensions)} href={safeHref(href)}>
+  <span class={c.label}>{label}</span>
+  {Astro.slots.has('trailing') ? <span class={c.trailing}><slot name="trailing" /></span> : value && <span class={c.value}>{value}</span>}
+  {href && <span class={c.arrow} aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" focusable="false"><path d={icons.forward} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>}
+</Root>

@@ -1,0 +1,24 @@
+name: Nuevo componente
+description: Propuesta de un patrón que aún no existe en specs/components.
+labels: [component]
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre (por estructura, no por contenido)
+      placeholder: Card, no ProductCard
+    validations:
+      required: true
+  - type: textarea
+    id: proposito
+    attributes:
+      label: Propósito en una frase
+    validations:
+      required: true
+  - type: textarea
+    id: contextos
+    attributes:
+      label: Dónde se usa (3+ contextos)
+      description: Criterio de aceptación de la skill ds-new-component.
+    validations:
+      required: true

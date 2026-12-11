@@ -1,0 +1,297 @@
+{
+  "color": {
+    "$description": "Semánticos de color · tema Dark. Solo sobrescribe alias del tema Light (mismos nombres).",
+    "bg": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{neutral.950}"
+      },
+      "surface-subtle": {
+        "$value": "{neutral.900}"
+      },
+      "surface-secondary": {
+        "$value": "{neutral.900}"
+      },
+      "surface-strong": {
+        "$value": "{neutral.800}"
+      },
+      "surface-dark": {
+        "$value": "{neutral.100}"
+      },
+      "brand": {
+        "$value": "{brand.300}"
+      },
+      "brand-subtle": {
+        "$value": "{brand.950}"
+      },
+      "fill-primary": {
+        "$value": "{brand.300}"
+      },
+      "fill-primary-hover": {
+        "$value": "{brand.200}"
+      },
+      "fill-primary-active": {
+        "$value": "{brand.150}"
+      },
+      "fill-brand": {
+        "$value": "{brand.300}"
+      },
+      "fill-brand-hover": {
+        "$value": "{brand.200}"
+      },
+      "fill-brand-active": {
+        "$value": "{brand.150}"
+      },
+      "fill-secondary": {
+        "$value": "{neutral.100}"
+      },
+      "fill-secondary-hover": {
+        "$value": "{neutral.200}"
+      },
+      "fill-secondary-active": {
+        "$value": "{neutral.300}"
+      },
+      "fill-muted": {
+        "$value": "{neutral.900}"
+      },
+      "fill-muted-hover": {
+        "$value": "{neutral.800}"
+      },
+      "disabled": {
+        "$value": "{neutral.800}"
+      },
+      "field": {
+        "$value": "{neutral.900}"
+      },
+      "success": {
+        "$value": "{success.950}"
+      },
+      "success-solid": {
+        "$value": "{success.400}"
+      },
+      "error": {
+        "$value": "{error.950}"
+      },
+      "error-solid": {
+        "$value": "{error.300}"
+      },
+      "error-solid-hover": {
+        "$value": "{error.200}"
+      },
+      "warning": {
+        "$value": "{amber.950}"
+      },
+      "info": {
+        "$value": "{info.950}",
+        "$description": "Feedback informativo o proceso en curso (sutil)"
+      },
+      "category-orange": {
+        "$value": "{orange.900}"
+      },
+      "category-orange-solid": {
+        "$value": "{orange.300}"
+      },
+      "category-cyan": {
+        "$value": "{cyan.900}"
+      },
+      "category-cyan-solid": {
+        "$value": "{cyan.300}"
+      },
+      "category-yellow": {
+        "$value": "{yellow.900}"
+      },
+      "category-yellow-solid": {
+        "$value": "{yellow.300}"
+      },
+      "category-blue": {
+        "$value": "{blue.900}"
+      },
+      "category-blue-solid": {
+        "$value": "{blue.300}"
+      },
+      "category-teal": {
+        "$value": "{teal.900}"
+      },
+      "category-teal-solid": {
+        "$value": "{teal.300}"
+      },
+      "category-amber": {
+        "$value": "{amber.900}"
+      },
+      "category-amber-solid": {
+        "$value": "{amber.300}"
+      },
+      "category-pink": {
+        "$value": "{pink.900}"
+      },
+      "category-pink-solid": {
+        "$value": "{pink.300}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "primary": {
+        "$value": "{neutral.50}"
+      },
+      "secondary": {
+        "$value": "{neutral.300}"
+      },
+      "tertiary": {
+        "$value": "{neutral.400}"
+      },
+      "disabled": {
+        "$value": "{neutral.600}"
+      },
+      "brand": {
+        "$value": "{brand.200}"
+      },
+      "on-brand": {
+        "$value": "{neutral.950}"
+      },
+      "on-primary": {
+        "$value": "{neutral.950}"
+      },
+      "on-fill-brand": {
+        "$value": "{neutral.950}"
+      },
+      "on-dark": {
+        "$value": "{neutral.950}"
+      },
+      "on-dark-secondary": {
+        "$value": "{neutral.700}"
+      },
+      "link": {
+        "$value": "{brand.300}"
+      },
+      "link-hover": {
+        "$value": "{brand.200}"
+      },
+      "success": {
+        "$value": "{success.300}"
+      },
+      "error": {
+        "$value": "{error.200}"
+      },
+      "warning": {
+        "$value": "{amber.300}"
+      },
+      "info": {
+        "$value": "{info.300}",
+        "$description": "Mensaje informativo o de proceso en curso"
+      },
+      "category-orange": {
+        "$value": "{orange.200}"
+      },
+      "category-cyan": {
+        "$value": "{cyan.200}"
+      },
+      "category-yellow": {
+        "$value": "{yellow.200}"
+      },
+      "category-blue": {
+        "$value": "{blue.200}"
+      },
+      "category-teal": {
+        "$value": "{teal.200}"
+      },
+      "category-amber": {
+        "$value": "{amber.200}"
+      },
+      "category-pink": {
+        "$value": "{pink.200}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "subtle": {
+        "$value": "{neutral.800}"
+      },
+      "default": {
+        "$value": "{neutral.700}"
+      },
+      "strong": {
+        "$value": "{neutral.500}"
+      },
+      "brand": {
+        "$value": "{brand.300}",
+        "$description": "Borde de acento: tarjeta destacada (ADR-0011) e indicador de selección (ADR-0012)"
+      },
+      "focus": {
+        "$value": "{brand.300}"
+      },
+      "success": {
+        "$value": "{success.400}"
+      },
+      "error": {
+        "$value": "{error.400}"
+      },
+      "warning": {
+        "$value": "{amber.400}"
+      },
+      "info": {
+        "$value": "{info.400}",
+        "$description": "Informativo o en curso (≥ 3:1)"
+      },
+      "field": {
+        "$value": "{neutral.500}"
+      },
+      "field-hover": {
+        "$value": "{neutral.400}"
+      },
+      "field-focus": {
+        "$value": "{brand.300}"
+      },
+      "field-invalid": {
+        "$value": "{error.400}"
+      },
+      "on-dark": {
+        "$value": "{neutral.300}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "default": {
+        "$value": "{neutral.200}"
+      },
+      "on-brand": {
+        "$value": "{neutral.950}"
+      },
+      "on-primary": {
+        "$value": "{neutral.950}"
+      },
+      "brand": {
+        "$value": "{brand.300}"
+      },
+      "success": {
+        "$value": "{success.400}",
+        "$description": "Icono o indicador de estado correcto (≥ 3:1, ADR-0009)"
+      },
+      "error": {
+        "$value": "{error.400}",
+        "$description": "Icono o indicador de estado incorrecto (≥ 3:1, ADR-0009)"
+      },
+      "warning": {
+        "$value": "{amber.400}"
+      },
+      "info": {
+        "$value": "{info.400}",
+        "$description": "Icono informativo o de proceso en curso"
+      }
+    },
+    "data": {
+      "$description": "Dibujos de datos (ADR-0016). Solo en partes con drawing: true; el dato va siempre también en texto visible.",
+      "accent": {
+        "$value": "{brand.300}",
+        "$description": "Relleno, arco, línea y barra activa"
+      },
+      "accent-subtle": {
+        "$value": "{brand.800}",
+        "$description": "Área bajo la línea y otras barras. Decorativo"
+      },
+      "track": {
+        "$value": "{neutral.800}",
+        "$description": "Pista. Decorativa"
+      }
+    }
+  }
+}

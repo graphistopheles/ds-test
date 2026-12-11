@@ -1,0 +1,12 @@
+---
+// Adaptador Astro sobre specs/components/segmentoption.spec.json (specs/requirements/segmentedcontrol.a11y.md).
+import { segmentOption, cx, type SegmentOptionContract } from '@ds/core';
+
+interface Props extends SegmentOptionContract {
+  class?: string;
+  value?: string;
+}
+const { class: extensions, selected = false, value } = Astro.props;
+---
+
+<button type="button" class={cx(segmentOption({ selected }).root, extensions)} aria-pressed={selected ? 'true' : 'false'} value={value}><slot /></button>

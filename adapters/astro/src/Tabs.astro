@@ -1,0 +1,19 @@
+---
+// Adaptador Astro sobre specs/components/tabs.spec.json (specs/requirements/tabs.a11y.md).
+import { tabs, cx } from '@ds/core';
+import Tab from './Tab.astro';
+
+interface Props {
+  class?: string;
+  ariaLabel: string;
+  items: { label: string; href: string; current?: boolean }[];
+}
+const { class: extensions, ariaLabel, items } = Astro.props;
+const c = tabs();
+---
+
+<nav class={cx(c.root, extensions)} aria-label={ariaLabel}>
+  <div class={c.list}>
+    {items.map((item) => <Tab href={item.href} current={item.current}>{item.label}</Tab>)}
+  </div>
+</nav>

@@ -1,0 +1,26 @@
+{
+  "name": "@ds/native",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Estilos de componentes para React Native resueltos desde los tokens (temas light/dark). GENERADO desde /specs/components.",
+  "license": "UNLICENSED",
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "dependencies": {
+    "@ds/core": "^0.1.0",
+    "@ds/tokens": "^0.1.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

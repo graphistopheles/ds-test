@@ -1,0 +1,43 @@
+---
+// Adaptador Astro sobre specs/components/input.spec.json (specs/requirements/input.a11y.md).
+import { input, cx, type InputContract } from '@ds/core';
+
+interface Props extends InputContract {
+  class?: string;
+  id?: string;
+  value?: string;
+  autocomplete?: string;
+}
+const { class: extensions, label, name, type = 'text', size, placeholder, helper, invalid = false, required = false, disabled = false, value, autocomplete } = Astro.props;
+// input.a11y: type y autocomplete correctos; si no se indica, se deduce del type cuando hay un valor estándar.
+const autocompleteByType: Record<string, string> = { email: 'email', url: 'url', password: 'current-password' };
+// Sin id explícito se numera por petición (Astro.locals): único en la página y estable entre builds.
+const locals = Astro.locals as Record<string, number>;
+locals.__dsFieldIds = (locals.__dsFieldIds ?? 0) + 1;
+const id = Astro.props.id ?? `field-${name}-${locals.__dsFieldIds}`;
+const helperId = helper ? `${id}-helper` : undefined;
+const hasIcon = Astro.slots.has('icon');
+const c = input({ label, name, type, size, placeholder, helper, invalid, required, disabled });
+---
+
+<div class={cx(c.root, extensions)}>
+  <label class={c.label} for={id}>{label}</label>
+  <div class={c.field}>
+  {hasIcon && <span class={c.icon} aria-hidden="true"><slot name="icon" /></span>}
+  <input
+    class={c.control}
+    id={id}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    value={value}
+    required={required}
+    disabled={disabled}
+    autocomplete={autocomplete ?? autocompleteByType[type]}
+    inputmode={type === 'number' ? 'decimal' : undefined}
+    aria-invalid={invalid ? 'true' : undefined}
+    aria-describedby={helperId}
+  />
+  </div>
+  {helper && <p class={c.helper} id={helperId}>{helper}</p>}
+</div>

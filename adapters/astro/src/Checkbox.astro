@@ -1,0 +1,20 @@
+---
+// Adaptador Astro sobre specs/components/checkbox.spec.json (specs/requirements/checkbox.a11y.md).
+// indeterminate necesita JS en el cliente: se marca con data-indeterminate.
+import { checkbox, cx, icons, type CheckboxContract } from '@ds/core';
+
+interface Props extends CheckboxContract {
+  class?: string;
+  id?: string;
+}
+const { class: extensions, checked = false, indeterminate = false, hideLabel = false, disabled = false, name, value, id } = Astro.props;
+const c = checkbox({ indeterminate, hideLabel, disabled });
+---
+
+<label class={cx(c.root, extensions)}>
+  <span class={c.box}>
+    <input class={c.control} type="checkbox" id={id} name={name} value={value} checked={checked} disabled={disabled} data-indeterminate={indeterminate ? 'true' : undefined} />
+    <span class={c.mark} aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" focusable="false"><path d={indeterminate ? icons.partial : icons.check} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+  </span>
+  <span class={c.text}><slot /></span>
+</label>

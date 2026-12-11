@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Note",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "atom",
+  "purpose": "Explica en una frase el estado o la regla de la vista que el usuario tiene delante, sin pedirle una acción.",
+  "figma": {
+    "component": "Note",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "text": "text:Facturas generadas automáticamente el lunes 19/10 a las 10:43 hrs"
+      }
+    }
+  },
+  "props": {
+    "text": {
+      "type": "slot",
+      "required": true,
+      "description": "Una frase en sentence case. Si pide una acción o avisa de un error, no es una Note."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor de la nota",
+      "element": "p"
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-secondary",
+      "border-color": "color.border.subtle",
+      "border-width": "border-width.default",
+      "radius": "radius.tag",
+      "padding-inline": "space.inset.sm",
+      "padding-block": "space.inset.xs",
+      "typography": "typography.body-5",
+      "color": "color.text.secondary",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "width": "fit"
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/note.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Estado de la vista",
+      "props": {},
+      "content": {
+        "text": "Facturas generadas automáticamente el lunes 19/10 a las 10:43"
+      }
+    },
+    {
+      "name": "Regla",
+      "props": {},
+      "content": {
+        "text": "Crear requiere aprobación · pausar no"
+      }
+    }
+  ]
+}

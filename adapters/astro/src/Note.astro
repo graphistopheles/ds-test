@@ -1,0 +1,13 @@
+---
+// Adaptador Astro sobre specs/components/note.spec.json (specs/requirements/note.a11y.md).
+import { note, cx } from '@ds/core';
+
+interface Props {
+  class?: string;
+  live?: boolean;
+}
+const { class: extensions, live = false } = Astro.props;
+const c = note();
+---
+
+<p class={cx(c.root, extensions)} role={live ? 'status' : undefined}><slot /></p>

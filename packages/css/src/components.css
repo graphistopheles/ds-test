@@ -1,0 +1,2590 @@
+/* GENERADO desde specs/components por scripts/generate.mjs. No editar a mano. */
+/* Clases: .ds-<componente> (raíz), .ds-<componente>--<prop>-<valor> (variante), .ds-<componente>__<parte>.
+   Requiere las variables de @ds/tokens/tokens.css. Todo vive en @layer components.ds (subcapa de components).
+   Cascada: el CSS de la app SIN capa gana siempre (es la capa "extensions"; cuidado con selectores globales como a { … }).
+   Con o sin Tailwind v4, en cualquier orden de import: utilidades > componentes > preflight. */
+@layer theme, base, components, utilities;
+@layer components.ds {
+/* ── Avatar 1.0.0 · specs/components/avatar.spec.json ── */
+  /* reset */
+  :where(.ds-avatar, .ds-avatar__initials) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-avatar {
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg-brand-subtle);
+    border-color: var(--color-border-subtle);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* base */
+  .ds-avatar__initials {
+    color: var(--color-text-brand);
+  }
+  /* size=sm */
+  .ds-avatar:where(.ds-avatar--size-sm) {
+    width: var(--size-avatar-sm);
+    height: var(--size-avatar-sm);
+  }
+  /* size=sm */
+  :where(.ds-avatar--size-sm) .ds-avatar__initials {
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* size=md */
+  .ds-avatar:where(.ds-avatar--size-md) {
+    width: var(--size-avatar-md);
+    height: var(--size-avatar-md);
+  }
+  /* size=md */
+  :where(.ds-avatar--size-md) .ds-avatar__initials {
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* size=lg */
+  .ds-avatar:where(.ds-avatar--size-lg) {
+    width: var(--size-avatar-lg);
+    height: var(--size-avatar-lg);
+  }
+  /* size=lg */
+  :where(.ds-avatar--size-lg) .ds-avatar__initials {
+    font-family: var(--typography-heading-h6-font-family);
+    font-size: var(--typography-heading-h6-font-size);
+    font-weight: var(--typography-heading-h6-font-weight);
+    line-height: var(--typography-heading-h6-line-height);
+    letter-spacing: var(--typography-heading-h6-letter-spacing);
+  }
+
+/* ── Badge 1.2.0 · specs/components/badge.spec.json ── */
+  /* reset */
+  :where(.ds-badge, .ds-badge__indicator) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-badge {
+    padding-inline: var(--space-inset-sm);
+    padding-block: var(--space-inset-xs);
+    border-radius: var(--radius-tag);
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: var(--space-inline-xs);
+  }
+  /* base */
+  .ds-badge__indicator {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon-default);
+    display: inline-flex;
+  }
+  /* tone=neutral */
+  .ds-badge:where(.ds-badge--tone-neutral) {
+    background-color: var(--color-bg-fill-muted);
+    color: var(--color-text-secondary);
+  }
+  /* tone=success + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-success.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-success);
+    color: var(--color-text-success);
+  }
+  /* tone=success + emphasis=subtle */
+  :where(.ds-badge--tone-success.ds-badge--emphasis-subtle) .ds-badge__indicator {
+    color: var(--color-icon-success);
+  }
+  /* tone=success + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-success.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-success-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=success + emphasis=solid */
+  :where(.ds-badge--tone-success.ds-badge--emphasis-solid) .ds-badge__indicator {
+    color: var(--color-text-on-brand);
+  }
+  /* tone=warning + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-warning.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-warning);
+    color: var(--color-text-warning);
+  }
+  /* tone=warning + emphasis=subtle */
+  :where(.ds-badge--tone-warning.ds-badge--emphasis-subtle) .ds-badge__indicator {
+    color: var(--color-icon-warning);
+  }
+  /* tone=warning + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-warning.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-warning);
+    color: var(--color-text-warning);
+  }
+  /* tone=warning + emphasis=solid */
+  :where(.ds-badge--tone-warning.ds-badge--emphasis-solid) .ds-badge__indicator {
+    color: var(--color-icon-warning);
+  }
+  /* tone=info + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-info.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-info);
+    color: var(--color-text-info);
+  }
+  /* tone=info + emphasis=subtle */
+  :where(.ds-badge--tone-info.ds-badge--emphasis-subtle) .ds-badge__indicator {
+    color: var(--color-icon-info);
+  }
+  /* tone=info + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-info.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-info);
+    color: var(--color-text-info);
+  }
+  /* tone=info + emphasis=solid */
+  :where(.ds-badge--tone-info.ds-badge--emphasis-solid) .ds-badge__indicator {
+    color: var(--color-icon-info);
+  }
+  /* tone=error + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-error.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-error);
+    color: var(--color-text-error);
+  }
+  /* tone=error + emphasis=subtle */
+  :where(.ds-badge--tone-error.ds-badge--emphasis-subtle) .ds-badge__indicator {
+    color: var(--color-icon-error);
+  }
+  /* tone=error + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-error.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-error-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=error + emphasis=solid */
+  :where(.ds-badge--tone-error.ds-badge--emphasis-solid) .ds-badge__indicator {
+    color: var(--color-text-on-brand);
+  }
+  /* tone=brand + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-brand.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
+  }
+  /* tone=brand + emphasis=subtle */
+  :where(.ds-badge--tone-brand.ds-badge--emphasis-subtle) .ds-badge__indicator {
+    color: var(--color-icon-brand);
+  }
+  /* tone=brand + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-brand.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=brand + emphasis=solid */
+  :where(.ds-badge--tone-brand.ds-badge--emphasis-solid) .ds-badge__indicator {
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=orange + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-orange.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-orange);
+    color: var(--color-text-category-orange);
+  }
+  /* tone=category + category=orange + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-orange.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-orange-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=cyan + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-cyan.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-cyan);
+    color: var(--color-text-category-cyan);
+  }
+  /* tone=category + category=cyan + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-cyan.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-cyan-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=yellow + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-yellow.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-yellow);
+    color: var(--color-text-category-yellow);
+  }
+  /* tone=category + category=yellow + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-yellow.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-yellow-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=blue + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-blue.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-blue);
+    color: var(--color-text-category-blue);
+  }
+  /* tone=category + category=blue + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-blue.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-blue-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=teal + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-teal.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-teal);
+    color: var(--color-text-category-teal);
+  }
+  /* tone=category + category=teal + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-teal.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-teal-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=amber + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-amber.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-amber);
+    color: var(--color-text-category-amber);
+  }
+  /* tone=category + category=amber + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-amber.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-amber-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* tone=category + category=pink + emphasis=subtle */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-pink.ds-badge--emphasis-subtle) {
+    background-color: var(--color-bg-category-pink);
+    color: var(--color-text-category-pink);
+  }
+  /* tone=category + category=pink + emphasis=solid */
+  .ds-badge:where(.ds-badge--tone-category.ds-badge--category-pink.ds-badge--emphasis-solid) {
+    background-color: var(--color-bg-category-pink-solid);
+    color: var(--color-text-on-brand);
+  }
+
+/* ── Breadcrumb 0.1.0 · specs/components/breadcrumb.spec.json ── */
+  /* reset */
+  :where(.ds-breadcrumb, .ds-breadcrumb__list, .ds-breadcrumb__item, .ds-breadcrumb__link, .ds-breadcrumb__separator, .ds-breadcrumb__current) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-breadcrumb__list {
+    gap: var(--space-inline-xs);
+    font-family: var(--typography-overline-1-font-family);
+    font-size: var(--typography-overline-1-font-size);
+    font-weight: var(--typography-overline-1-font-weight);
+    line-height: var(--typography-overline-1-line-height);
+    letter-spacing: var(--typography-overline-1-letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  /* base */
+  .ds-breadcrumb__item {
+    gap: var(--space-inline-xs);
+    display: inline-flex;
+    align-items: center;
+  }
+  /* base */
+  .ds-breadcrumb__link {
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-tag);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+    cursor: pointer;
+  }
+  /* base */
+  .ds-breadcrumb__separator {
+    color: var(--color-text-tertiary);
+  }
+  /* base */
+  .ds-breadcrumb__current {
+    color: var(--color-text-secondary);
+  }
+  /* base · hover */
+  .ds-breadcrumb__link:hover {
+    color: var(--color-text-primary);
+  }
+  /* base · focus-visible */
+  .ds-breadcrumb__link:focus-visible,
+  .ds-breadcrumb__link:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Button 1.1.0 · specs/components/button.spec.json ── */
+  /* reset */
+  :where(.ds-button, .ds-button__label, .ds-button__icon) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-button {
+    gap: var(--space-inline-sm);
+    border-radius: var(--radius-interactive);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+    white-space: nowrap;
+    user-select: none;
+  }
+  /* base */
+  .ds-button__icon {
+    display: inline-flex;
+  }
+  /* variant=primary */
+  .ds-button:where(.ds-button--variant-primary) {
+    background-color: var(--color-bg-fill-primary);
+    color: var(--color-text-on-primary);
+  }
+  /* variant=secondary */
+  .ds-button:where(.ds-button--variant-secondary) {
+    background-color: var(--color-bg-fill-secondary);
+    color: var(--color-text-on-dark);
+  }
+  /* variant=outline */
+  .ds-button:where(.ds-button--variant-outline) {
+    border-color: var(--color-border-strong);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    color: var(--color-text-primary);
+  }
+  /* variant=ghost */
+  .ds-button:where(.ds-button--variant-ghost) {
+    color: var(--color-text-primary);
+  }
+  /* variant=destructive */
+  .ds-button:where(.ds-button--variant-destructive) {
+    background-color: var(--color-bg-error-solid);
+    color: var(--color-text-on-brand);
+  }
+  /* brand=true */
+  .ds-button:where(.ds-button--brand-true) {
+    background-color: var(--color-bg-fill-brand);
+    color: var(--color-text-on-fill-brand);
+  }
+  /* size=sm */
+  .ds-button:where(.ds-button--size-sm) {
+    height: var(--size-interactive-sm);
+    padding-inline: var(--space-inset-md);
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+  }
+  /* size=sm */
+  :where(.ds-button--size-sm) .ds-button__icon {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+  /* size=md */
+  .ds-button:where(.ds-button--size-md) {
+    height: var(--size-interactive-md);
+    padding-inline: var(--space-inset-md);
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+  }
+  /* size=md */
+  :where(.ds-button--size-md) .ds-button__icon {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+  /* size=lg */
+  .ds-button:where(.ds-button--size-lg) {
+    height: var(--size-interactive-lg);
+    padding-inline: var(--space-inset-lg);
+    font-family: var(--typography-label-1-font-family);
+    font-size: var(--typography-label-1-font-size);
+    font-weight: var(--typography-label-1-font-weight);
+    line-height: var(--typography-label-1-line-height);
+    letter-spacing: var(--typography-label-1-letter-spacing);
+  }
+  /* size=lg */
+  :where(.ds-button--size-lg) .ds-button__icon {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  /* variant=primary · hover */
+  .ds-button:where(.ds-button--variant-primary):hover {
+    background-color: var(--color-bg-fill-primary-hover);
+  }
+  /* variant=secondary · hover */
+  .ds-button:where(.ds-button--variant-secondary):hover {
+    background-color: var(--color-bg-fill-secondary-hover);
+  }
+  /* variant=outline · hover */
+  .ds-button:where(.ds-button--variant-outline):hover {
+    background-color: var(--color-bg-fill-muted);
+  }
+  /* variant=ghost · hover */
+  .ds-button:where(.ds-button--variant-ghost):hover {
+    background-color: var(--color-bg-fill-muted);
+  }
+  /* variant=destructive · hover */
+  .ds-button:where(.ds-button--variant-destructive):hover {
+    background-color: var(--color-bg-error-solid-hover);
+  }
+  /* brand=true · hover */
+  .ds-button:where(.ds-button--brand-true):hover {
+    background-color: var(--color-bg-fill-brand-hover);
+  }
+  /* variant=primary · active */
+  .ds-button:where(.ds-button--variant-primary):active {
+    background-color: var(--color-bg-fill-primary-active);
+  }
+  /* variant=secondary · active */
+  .ds-button:where(.ds-button--variant-secondary):active {
+    background-color: var(--color-bg-fill-secondary-active);
+  }
+  /* variant=outline · active */
+  .ds-button:where(.ds-button--variant-outline):active {
+    background-color: var(--color-bg-fill-muted-hover);
+  }
+  /* variant=ghost · active */
+  .ds-button:where(.ds-button--variant-ghost):active {
+    background-color: var(--color-bg-fill-muted-hover);
+  }
+  /* brand=true · active */
+  .ds-button:where(.ds-button--brand-true):active {
+    background-color: var(--color-bg-fill-brand-active);
+  }
+  /* base · focus-visible */
+  .ds-button:focus-visible,
+  .ds-button:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+  /* base · disabled */
+  .ds-button:disabled,
+  .ds-button[aria-disabled="true"],
+  .ds-button:has(> :disabled) {
+    background-color: var(--color-bg-disabled);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+/* ── Card 1.3.0 · specs/components/card.spec.json ── */
+  /* reset */
+  :where(.ds-card, .ds-card__eyebrow, .ds-card__title, .ds-card__description, .ds-card__footer) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-card {
+    background-color: var(--color-bg-surface-subtle);
+    border-radius: var(--radius-surface);
+    gap: var(--space-stack-sm);
+    display: flex;
+    flex-direction: column;
+    transition-property: box-shadow;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base */
+  .ds-card__title {
+    color: var(--color-text-primary);
+  }
+  /* base */
+  .ds-card__footer {
+    gap: var(--space-inline-sm);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  /* padding=md */
+  .ds-card:where(.ds-card--padding-md) {
+    padding: var(--space-inset-md);
+  }
+  /* padding=comfortable */
+  .ds-card:where(.ds-card--padding-comfortable) {
+    padding: var(--space-inset-comfortable);
+  }
+  /* padding=lg */
+  .ds-card:where(.ds-card--padding-lg) {
+    padding: var(--space-inset-lg);
+  }
+  /* size=sm */
+  :where(.ds-card--size-sm) .ds-card__title {
+    font-family: var(--typography-label-1-font-family);
+    font-size: var(--typography-label-1-font-size);
+    font-weight: var(--typography-label-1-font-weight);
+    line-height: var(--typography-label-1-line-height);
+    letter-spacing: var(--typography-label-1-letter-spacing);
+  }
+  /* size=md */
+  :where(.ds-card--size-md) .ds-card__title {
+    font-family: var(--typography-heading-h5-font-family);
+    font-size: var(--typography-heading-h5-font-size);
+    font-weight: var(--typography-heading-h5-font-weight);
+    line-height: var(--typography-heading-h5-line-height);
+    letter-spacing: var(--typography-heading-h5-letter-spacing);
+  }
+  /* width=auto */
+  .ds-card:where(.ds-card--width-auto) {
+    width: auto;
+  }
+  /* width=full */
+  .ds-card:where(.ds-card--width-full) {
+    width: 100%;
+  }
+  /* interactive=true */
+  .ds-card:where(.ds-card--interactive-true) {
+    cursor: pointer;
+  }
+  /* selected=true */
+  .ds-card:where(.ds-card--selected-true) {
+    border-color: var(--color-border-brand);
+    border-width: var(--border-width-indicator);
+    border-style: solid;
+  }
+  /* selected=false */
+  .ds-card:where(.ds-card--selected-false) {
+    border-color: var(--color-border-subtle);
+    border-width: var(--border-width-default);
+    border-style: solid;
+  }
+  /* interactive=true · hover */
+  .ds-card:where(.ds-card--interactive-true):hover {
+    box-shadow: var(--shadow-floating);
+    border-color: var(--color-border-default);
+  }
+  /* selected=true · hover */
+  .ds-card:where(.ds-card--selected-true):hover {
+    border-color: var(--color-border-brand);
+  }
+  /* interactive=true · focus-visible */
+  .ds-card:where(.ds-card--interactive-true):focus-visible,
+  .ds-card:where(.ds-card--interactive-true):has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Checkbox 0.1.1 · specs/components/checkbox.spec.json ── */
+  /* reset */
+  :where(.ds-checkbox, .ds-checkbox__box, .ds-checkbox__control, .ds-checkbox__mark, .ds-checkbox__text) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-checkbox {
+    gap: var(--space-inline-sm);
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  /* base */
+  .ds-checkbox__box {
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
+    border-radius: var(--radius-tag);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base */
+  .ds-checkbox__control {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* base */
+  .ds-checkbox__mark {
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
+    color: var(--color-icon-on-primary);
+    display: inline-flex;
+  }
+  /* indeterminate=true */
+  :where(.ds-checkbox--indeterminate-true) .ds-checkbox__box {
+    background-color: var(--color-bg-fill-primary);
+    border-color: var(--color-border-brand);
+  }
+  /* indeterminate=true */
+  :where(.ds-checkbox--indeterminate-true) .ds-checkbox__mark {
+    opacity: var(--opacity-visible);
+  }
+  /* indeterminate=false */
+  :where(.ds-checkbox--indeterminate-false) .ds-checkbox__box {
+    background-color: var(--color-bg-field);
+    border-color: var(--color-border-field);
+  }
+  /* indeterminate=false */
+  :where(.ds-checkbox--indeterminate-false) .ds-checkbox__mark {
+    opacity: var(--opacity-hidden);
+  }
+  /* hideLabel=true */
+  :where(.ds-checkbox--hideLabel-true) .ds-checkbox__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* base · hover */
+  .ds-checkbox__box:hover {
+    border-color: var(--color-border-field-hover);
+  }
+  /* base · checked */
+  .ds-checkbox__box:checked,
+  .ds-checkbox__box:has(> :checked),
+  :has(> :checked) > .ds-checkbox__box {
+    background-color: var(--color-bg-fill-primary);
+    border-color: var(--color-border-brand);
+  }
+  /* base · checked */
+  .ds-checkbox__mark:checked,
+  .ds-checkbox__mark:has(> :checked),
+  :has(> :checked) > .ds-checkbox__mark {
+    opacity: var(--opacity-visible);
+  }
+  /* base · focus-visible */
+  .ds-checkbox__box:focus-visible,
+  .ds-checkbox__box:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+  /* base · disabled */
+  .ds-checkbox__box:disabled,
+  .ds-checkbox__box[aria-disabled="true"],
+  .ds-checkbox__box:has(> :disabled) {
+    background-color: var(--color-bg-disabled);
+    border-color: var(--color-border-subtle);
+    cursor: not-allowed;
+  }
+
+/* ── Icon 1.0.0 · specs/components/icon.spec.json ── */
+  /* reset */
+  :where(.ds-icon, .ds-icon__glyph) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-icon {
+    display: inline-flex;
+  }
+  /* base */
+  .ds-icon__glyph {
+    display: block;
+    width: 100%;
+  }
+  /* size=sm */
+  .ds-icon:where(.ds-icon--size-sm) {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+  /* size=md */
+  .ds-icon:where(.ds-icon--size-md) {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+  /* size=lg */
+  .ds-icon:where(.ds-icon--size-lg) {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+  }
+
+/* ── Input 1.2.1 · specs/components/input.spec.json ── */
+  /* reset */
+  :where(.ds-input, .ds-input__label, .ds-input__field, .ds-input__icon, .ds-input__control, .ds-input__helper) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-input {
+    gap: var(--space-stack-xs);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* base */
+  .ds-input__label {
+    color: var(--color-text-primary);
+  }
+  /* base */
+  .ds-input__field {
+    gap: var(--space-inline-sm);
+    border-radius: var(--radius-interactive);
+    background-color: var(--color-bg-field);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base */
+  .ds-input__icon {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon-default);
+    display: inline-flex;
+  }
+  /* base */
+  .ds-input__control {
+    color: var(--color-text-primary);
+    width: 100%;
+    outline-style: none;
+  }
+  /* base */
+  .ds-input__helper {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+  /* size=sm */
+  :where(.ds-input--size-sm) .ds-input__label {
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* size=sm */
+  :where(.ds-input--size-sm) .ds-input__field {
+    height: var(--size-interactive-sm);
+    padding-inline: var(--space-inset-compact);
+  }
+  /* size=sm */
+  :where(.ds-input--size-sm) .ds-input__control {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+  /* size=md */
+  :where(.ds-input--size-md) .ds-input__label {
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+  }
+  /* size=md */
+  :where(.ds-input--size-md) .ds-input__field {
+    height: var(--size-interactive-md);
+    padding-inline: var(--space-inset-md);
+  }
+  /* size=md */
+  :where(.ds-input--size-md) .ds-input__control {
+    font-family: var(--typography-body-3-font-family);
+    font-size: var(--typography-body-3-font-size);
+    font-weight: var(--typography-body-3-font-weight);
+    line-height: var(--typography-body-3-line-height);
+    letter-spacing: var(--typography-body-3-letter-spacing);
+  }
+  /* invalid=true */
+  :where(.ds-input--invalid-true) .ds-input__field {
+    border-color: var(--color-border-field-invalid);
+  }
+  /* invalid=true */
+  :where(.ds-input--invalid-true) .ds-input__helper {
+    color: var(--color-text-error);
+  }
+  /* invalid=false */
+  :where(.ds-input--invalid-false) .ds-input__field {
+    border-color: var(--color-border-field);
+  }
+  /* invalid=false */
+  :where(.ds-input--invalid-false) .ds-input__helper {
+    color: var(--color-text-tertiary);
+  }
+  /* invalid=true · hover */
+  :where(.ds-input--invalid-true) .ds-input__field:hover {
+    border-color: var(--color-border-field-invalid);
+  }
+  /* invalid=false · hover */
+  :where(.ds-input--invalid-false) .ds-input__field:hover {
+    border-color: var(--color-border-field-hover);
+  }
+  /* base · focus-visible */
+  .ds-input__field:focus-visible,
+  .ds-input__field:has(> :focus-visible) {
+    outline-style: solid;
+  }
+  /* invalid=true · focus-visible */
+  :where(.ds-input--invalid-true) .ds-input__field:focus-visible,
+  :where(.ds-input--invalid-true) .ds-input__field:has(> :focus-visible) {
+    border-color: var(--color-border-field-invalid);
+    outline-color: var(--color-border-error);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+  /* invalid=false · focus-visible */
+  :where(.ds-input--invalid-false) .ds-input__field:focus-visible,
+  :where(.ds-input--invalid-false) .ds-input__field:has(> :focus-visible) {
+    border-color: var(--color-border-field-focus);
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+  }
+  /* base · disabled */
+  .ds-input__field:disabled,
+  .ds-input__field[aria-disabled="true"],
+  .ds-input__field:has(> :disabled) {
+    background-color: var(--color-bg-disabled);
+    border-color: var(--color-border-subtle);
+    cursor: not-allowed;
+  }
+  /* base · disabled */
+  .ds-input__control:disabled,
+  .ds-input__control[aria-disabled="true"],
+  .ds-input__control:has(> :disabled) {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+/* ── ListRow 1.0.0 · specs/components/listrow.spec.json ── */
+  /* reset */
+  :where(.ds-list-row, .ds-list-row__label, .ds-list-row__value, .ds-list-row__trailing, .ds-list-row__arrow) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-list-row {
+    min-height: var(--size-interactive-md);
+    padding-block: var(--space-inset-compact);
+    gap: var(--space-inline-sm);
+    border-radius: var(--radius-tag);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  /* base */
+  .ds-list-row__label {
+    color: var(--color-text-primary);
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+    width: 100%;
+  }
+  /* base */
+  .ds-list-row__value {
+    color: var(--color-text-primary);
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+    white-space: nowrap;
+  }
+  /* base */
+  .ds-list-row__trailing {
+    display: inline-flex;
+  }
+  /* base */
+  .ds-list-row__arrow {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+    color: var(--color-icon-default);
+    display: inline-flex;
+  }
+  /* base · focus-visible */
+  .ds-list-row:focus-visible,
+  .ds-list-row:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Logo 1.0.0 · specs/components/logo.spec.json ── */
+  /* reset */
+  :where(.ds-logo, .ds-logo__image) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-logo {
+    display: flex;
+    width: 100%;
+  }
+  /* base */
+  .ds-logo__image {
+    display: block;
+    width: 100%;
+  }
+  /* size=sm */
+  :where(.ds-logo--size-sm) .ds-logo__image {
+    height: var(--size-icon-sm);
+  }
+  /* size=md */
+  :where(.ds-logo--size-md) .ds-logo__image {
+    height: var(--size-icon-md);
+  }
+
+/* ── Note 0.1.0 · specs/components/note.spec.json ── */
+  /* reset */
+  :where(.ds-note) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-note {
+    background-color: var(--color-bg-surface-secondary);
+    border-color: var(--color-border-subtle);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    border-radius: var(--radius-tag);
+    padding-inline: var(--space-inset-sm);
+    padding-block: var(--space-inset-xs);
+    font-family: var(--typography-body-5-font-family);
+    font-size: var(--typography-body-5-font-size);
+    font-weight: var(--typography-body-5-font-weight);
+    line-height: var(--typography-body-5-line-height);
+    letter-spacing: var(--typography-body-5-letter-spacing);
+    color: var(--color-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+  }
+
+/* ── Notice 1.0.0 · specs/components/notice.spec.json ── */
+  /* reset */
+  :where(.ds-notice, .ds-notice__title, .ds-notice__body) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-notice {
+    background-color: var(--color-bg-brand-subtle);
+    border-radius: var(--radius-surface);
+    padding-block: var(--space-inset-md);
+    padding-inline: var(--space-inset-lg);
+    gap: var(--space-stack-xs);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* base */
+  .ds-notice__title {
+    color: var(--color-text-primary);
+    font-family: var(--typography-heading-h6-font-family);
+    font-size: var(--typography-heading-h6-font-size);
+    font-weight: var(--typography-heading-h6-font-weight);
+    line-height: var(--typography-heading-h6-line-height);
+    letter-spacing: var(--typography-heading-h6-letter-spacing);
+  }
+  /* base */
+  .ds-notice__body {
+    color: var(--color-text-secondary);
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+
+/* ── ProgressBar 1.0.0 · specs/components/progressbar.spec.json ── */
+  /* reset */
+  :where(.ds-progress-bar, .ds-progress-bar__track, .ds-progress-bar__fill, .ds-progress-bar__labels, .ds-progress-bar__startText, .ds-progress-bar__endText) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-progress-bar {
+    gap: var(--space-stack-xs);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* base */
+  .ds-progress-bar__track {
+    background-color: var(--color-data-track);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    width: 100%;
+  }
+  /* base */
+  .ds-progress-bar__fill {
+    background-color: var(--color-data-accent);
+    border-radius: var(--radius-pill);
+    padding-block: var(--space-inset-xs);
+  }
+  /* base */
+  .ds-progress-bar__labels {
+    gap: var(--space-inline-sm);
+    display: flex;
+    justify-content: space-between;
+  }
+  /* base */
+  .ds-progress-bar__startText {
+    color: var(--color-text-primary);
+    font-family: var(--typography-caption-1-font-family);
+    font-size: var(--typography-caption-1-font-size);
+    font-weight: var(--typography-caption-1-font-weight);
+    line-height: var(--typography-caption-1-line-height);
+    letter-spacing: var(--typography-caption-1-letter-spacing);
+  }
+  /* base */
+  .ds-progress-bar__endText {
+    color: var(--color-text-secondary);
+    font-family: var(--typography-caption-1-font-family);
+    font-size: var(--typography-caption-1-font-size);
+    font-weight: var(--typography-caption-1-font-weight);
+    line-height: var(--typography-caption-1-line-height);
+    letter-spacing: var(--typography-caption-1-letter-spacing);
+    text-align: end;
+  }
+
+/* ── ProgressRing 1.0.0 · specs/components/progressring.spec.json ── */
+  /* reset */
+  :where(.ds-progress-ring, .ds-progress-ring__drawing, .ds-progress-ring__track, .ds-progress-ring__fill, .ds-progress-ring__valueText) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-progress-ring {
+    width: var(--size-data-ring);
+    height: var(--size-data-ring);
+    display: flex;
+    position: relative;
+  }
+  /* base */
+  .ds-progress-ring__drawing {
+    width: var(--size-data-ring);
+    height: var(--size-data-ring);
+    display: block;
+  }
+  /* base */
+  .ds-progress-ring__track {
+    color: var(--color-data-track);
+  }
+  /* base */
+  .ds-progress-ring__fill {
+    color: var(--color-data-accent);
+  }
+  /* base */
+  .ds-progress-ring__valueText {
+    color: var(--color-text-primary);
+    font-family: var(--typography-heading-h4-font-family);
+    font-size: var(--typography-heading-h4-font-size);
+    font-weight: var(--typography-heading-h4-font-weight);
+    line-height: var(--typography-heading-h4-line-height);
+    letter-spacing: var(--typography-heading-h4-letter-spacing);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset: 0;
+  }
+
+/* ── ScreenHeader 1.0.0 · specs/components/screenheader.spec.json ── */
+  /* reset */
+  :where(.ds-screen-header, .ds-screen-header__back, .ds-screen-header__backIcon, .ds-screen-header__title, .ds-screen-header__action) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-screen-header {
+    background-color: var(--color-bg-surface-subtle);
+    padding-block: var(--space-inset-xs);
+    padding-inline: var(--space-inset-xs);
+    gap: var(--space-inline-xs);
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  /* base */
+  .ds-screen-header__back {
+    min-height: var(--size-interactive-lg);
+    padding-inline: var(--space-inset-compact);
+    border-radius: var(--radius-interactive);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  /* base */
+  .ds-screen-header__backIcon {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+    display: inline-flex;
+  }
+  /* base */
+  .ds-screen-header__title {
+    color: var(--color-text-primary);
+    font-family: var(--typography-heading-h6-font-family);
+    font-size: var(--typography-heading-h6-font-size);
+    font-weight: var(--typography-heading-h6-font-weight);
+    line-height: var(--typography-heading-h6-line-height);
+    letter-spacing: var(--typography-heading-h6-letter-spacing);
+    padding-inline: var(--space-inset-compact);
+    padding-block: var(--space-inset-compact);
+    width: 100%;
+  }
+  /* base */
+  .ds-screen-header__action {
+    display: inline-flex;
+  }
+  /* base · focus-visible */
+  .ds-screen-header__back:focus-visible,
+  .ds-screen-header__back:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── SectionTitle 1.0.0 · specs/components/sectiontitle.spec.json ── */
+  /* reset */
+  :where(.ds-section-title, .ds-section-title__title, .ds-section-title__action) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-section-title {
+    gap: var(--space-inline-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  /* base */
+  .ds-section-title__title {
+    font-family: var(--typography-heading-h6-font-family);
+    font-size: var(--typography-heading-h6-font-size);
+    font-weight: var(--typography-heading-h6-font-weight);
+    line-height: var(--typography-heading-h6-line-height);
+    letter-spacing: var(--typography-heading-h6-letter-spacing);
+    color: var(--color-text-primary);
+  }
+  /* base */
+  .ds-section-title__action {
+    min-height: var(--size-interactive-md);
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+    color: var(--color-text-link);
+    border-radius: var(--radius-tag);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base · hover */
+  .ds-section-title__action:hover {
+    color: var(--color-text-link-hover);
+  }
+  /* base · focus-visible */
+  .ds-section-title__action:focus-visible,
+  .ds-section-title__action:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── SegmentedControl 1.0.0 · specs/components/segmentedcontrol.spec.json ── */
+  /* reset */
+  :where(.ds-segmented-control) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-segmented-control {
+    background-color: var(--color-bg-fill-muted);
+    border-radius: var(--radius-surface);
+    padding: var(--space-inset-xs);
+    gap: var(--space-inline-xs);
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+
+/* ── SegmentOption 1.0.0 · specs/components/segmentoption.spec.json ── */
+  /* reset */
+  :where(.ds-segment-option) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-segment-option {
+    min-height: var(--size-interactive-md);
+    padding-inline: var(--space-inset-sm);
+    border-radius: var(--radius-interactive);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+    white-space: nowrap;
+  }
+  /* selected=true */
+  .ds-segment-option:where(.ds-segment-option--selected-true) {
+    background-color: var(--color-bg-surface-strong);
+    color: var(--color-text-primary);
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* selected=false */
+  .ds-segment-option:where(.ds-segment-option--selected-false) {
+    color: var(--color-text-secondary);
+    font-family: var(--typography-body-5-font-family);
+    font-size: var(--typography-body-5-font-size);
+    font-weight: var(--typography-body-5-font-weight);
+    line-height: var(--typography-body-5-line-height);
+    letter-spacing: var(--typography-body-5-letter-spacing);
+  }
+  /* base · hover */
+  .ds-segment-option:hover {
+    color: var(--color-text-primary);
+  }
+  /* base · focus-visible */
+  .ds-segment-option:focus-visible,
+  .ds-segment-option:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Select 0.1.0 · specs/components/select.spec.json ── */
+  /* reset */
+  :where(.ds-select, .ds-select__label, .ds-select__field, .ds-select__control, .ds-select__chevron, .ds-select__helper) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-select {
+    gap: var(--space-stack-xs);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* base */
+  .ds-select__label {
+    color: var(--color-text-primary);
+  }
+  /* base */
+  .ds-select__field {
+    gap: var(--space-inline-sm);
+    border-radius: var(--radius-interactive);
+    background-color: var(--color-bg-field);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base */
+  .ds-select__control {
+    color: var(--color-text-primary);
+    width: 100%;
+    outline-style: none;
+    cursor: pointer;
+  }
+  /* base */
+  .ds-select__chevron {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon-default);
+    display: inline-flex;
+  }
+  /* base */
+  .ds-select__helper {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+  /* size=sm */
+  :where(.ds-select--size-sm) .ds-select__label {
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* size=sm */
+  :where(.ds-select--size-sm) .ds-select__field {
+    height: var(--size-interactive-sm);
+    padding-inline: var(--space-inset-compact);
+  }
+  /* size=sm */
+  :where(.ds-select--size-sm) .ds-select__control {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+  /* size=md */
+  :where(.ds-select--size-md) .ds-select__label {
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+  }
+  /* size=md */
+  :where(.ds-select--size-md) .ds-select__field {
+    height: var(--size-interactive-md);
+    padding-inline: var(--space-inset-md);
+  }
+  /* size=md */
+  :where(.ds-select--size-md) .ds-select__control {
+    font-family: var(--typography-body-3-font-family);
+    font-size: var(--typography-body-3-font-size);
+    font-weight: var(--typography-body-3-font-weight);
+    line-height: var(--typography-body-3-line-height);
+    letter-spacing: var(--typography-body-3-letter-spacing);
+  }
+  /* invalid=true */
+  :where(.ds-select--invalid-true) .ds-select__field {
+    border-color: var(--color-border-field-invalid);
+  }
+  /* invalid=true */
+  :where(.ds-select--invalid-true) .ds-select__helper {
+    color: var(--color-text-error);
+  }
+  /* invalid=false */
+  :where(.ds-select--invalid-false) .ds-select__field {
+    border-color: var(--color-border-field);
+  }
+  /* invalid=false */
+  :where(.ds-select--invalid-false) .ds-select__helper {
+    color: var(--color-text-tertiary);
+  }
+  /* invalid=true · hover */
+  :where(.ds-select--invalid-true) .ds-select__field:hover {
+    border-color: var(--color-border-field-invalid);
+  }
+  /* invalid=false · hover */
+  :where(.ds-select--invalid-false) .ds-select__field:hover {
+    border-color: var(--color-border-field-hover);
+  }
+  /* base · focus-visible */
+  .ds-select__field:focus-visible,
+  .ds-select__field:has(> :focus-visible) {
+    outline-style: solid;
+  }
+  /* invalid=true · focus-visible */
+  :where(.ds-select--invalid-true) .ds-select__field:focus-visible,
+  :where(.ds-select--invalid-true) .ds-select__field:has(> :focus-visible) {
+    border-color: var(--color-border-field-invalid);
+    outline-color: var(--color-border-error);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+  /* invalid=false · focus-visible */
+  :where(.ds-select--invalid-false) .ds-select__field:focus-visible,
+  :where(.ds-select--invalid-false) .ds-select__field:has(> :focus-visible) {
+    border-color: var(--color-border-field-focus);
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+  }
+  /* base · disabled */
+  .ds-select__field:disabled,
+  .ds-select__field[aria-disabled="true"],
+  .ds-select__field:has(> :disabled) {
+    background-color: var(--color-bg-disabled);
+    border-color: var(--color-border-subtle);
+    cursor: not-allowed;
+  }
+  /* base · disabled */
+  .ds-select__control:disabled,
+  .ds-select__control[aria-disabled="true"],
+  .ds-select__control:has(> :disabled) {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+/* ── SideNav 0.1.0 · specs/components/sidenav.spec.json ── */
+  /* reset */
+  :where(.ds-side-nav, .ds-side-nav__brand, .ds-side-nav__list) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-side-nav {
+    background-color: var(--color-bg-surface-subtle);
+    border-color: var(--color-border-subtle);
+    border-right-width: var(--border-width-default);
+    border-right-style: solid;
+    padding-inline: var(--space-inset-md);
+    padding-block: var(--space-inset-lg);
+    gap: var(--space-stack-md);
+    display: flex;
+    flex-direction: column;
+  }
+  /* base */
+  .ds-side-nav__brand {
+    padding-inline: var(--space-inset-sm);
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+    color: var(--color-text-primary);
+  }
+  /* base */
+  .ds-side-nav__list {
+    gap: var(--space-stack-xs);
+    display: flex;
+    flex-direction: column;
+  }
+
+/* ── SideNavItem 0.1.0 · specs/components/sidenavitem.spec.json ── */
+  /* reset */
+  :where(.ds-side-nav-item) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-side-nav-item {
+    height: var(--size-interactive-sm);
+    padding-inline: var(--space-inset-sm);
+    border-radius: var(--radius-interactive);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    white-space: nowrap;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* current=true */
+  .ds-side-nav-item:where(.ds-side-nav-item--current-true) {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+  }
+  /* current=false */
+  .ds-side-nav-item:where(.ds-side-nav-item--current-false) {
+    color: var(--color-text-secondary);
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+  /* current=true · hover */
+  .ds-side-nav-item:where(.ds-side-nav-item--current-true):hover {
+    background-color: var(--color-bg-brand-subtle);
+    color: var(--color-text-brand);
+  }
+  /* current=false · hover */
+  .ds-side-nav-item:where(.ds-side-nav-item--current-false):hover {
+    background-color: var(--color-bg-surface-secondary);
+    color: var(--color-text-primary);
+  }
+  /* base · focus-visible */
+  .ds-side-nav-item:focus-visible,
+  .ds-side-nav-item:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Stat 0.1.0 · specs/components/stat.spec.json ── */
+  /* reset */
+  :where(.ds-stat, .ds-stat__label, .ds-stat__value, .ds-stat__total, .ds-stat__caption) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-stat {
+    background-color: var(--color-bg-surface-subtle);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    border-radius: var(--radius-surface);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* base */
+  .ds-stat__label {
+    font-family: var(--typography-overline-1-font-family);
+    font-size: var(--typography-overline-1-font-size);
+    font-weight: var(--typography-overline-1-font-weight);
+    line-height: var(--typography-overline-1-line-height);
+    letter-spacing: var(--typography-overline-1-letter-spacing);
+    text-transform: uppercase;
+  }
+  /* base */
+  .ds-stat__value {
+    gap: var(--space-inline-xs);
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  /* base */
+  .ds-stat__total {
+    font-family: var(--typography-body-5-font-family);
+    font-size: var(--typography-body-5-font-size);
+    font-weight: var(--typography-body-5-font-weight);
+    line-height: var(--typography-body-5-line-height);
+    letter-spacing: var(--typography-body-5-letter-spacing);
+    color: var(--color-text-secondary);
+  }
+  /* base */
+  .ds-stat__caption {
+    font-family: var(--typography-body-5-font-family);
+    font-size: var(--typography-body-5-font-size);
+    font-weight: var(--typography-body-5-font-weight);
+    line-height: var(--typography-body-5-line-height);
+    letter-spacing: var(--typography-body-5-letter-spacing);
+    color: var(--color-text-secondary);
+  }
+  /* size=md */
+  .ds-stat:where(.ds-stat--size-md) {
+    padding: var(--space-inset-md);
+    gap: var(--space-stack-xs);
+  }
+  /* size=md */
+  :where(.ds-stat--size-md) .ds-stat__value {
+    font-family: var(--typography-heading-h5-font-family);
+    font-size: var(--typography-heading-h5-font-size);
+    font-weight: var(--typography-heading-h5-font-weight);
+    line-height: var(--typography-heading-h5-line-height);
+    letter-spacing: var(--typography-heading-h5-letter-spacing);
+  }
+  /* size=lg */
+  .ds-stat:where(.ds-stat--size-lg) {
+    padding: var(--space-inset-comfortable);
+    gap: var(--space-stack-sm);
+  }
+  /* size=lg */
+  :where(.ds-stat--size-lg) .ds-stat__value {
+    font-family: var(--typography-heading-h4-font-family);
+    font-size: var(--typography-heading-h4-font-size);
+    font-weight: var(--typography-heading-h4-font-weight);
+    line-height: var(--typography-heading-h4-line-height);
+    letter-spacing: var(--typography-heading-h4-letter-spacing);
+  }
+  /* highlight=none */
+  .ds-stat:where(.ds-stat--highlight-none) {
+    border-color: var(--color-border-subtle);
+  }
+  /* highlight=none */
+  :where(.ds-stat--highlight-none) .ds-stat__label {
+    color: var(--color-text-secondary);
+  }
+  /* highlight=brand */
+  .ds-stat:where(.ds-stat--highlight-brand) {
+    border-color: var(--color-border-brand);
+  }
+  /* highlight=brand */
+  :where(.ds-stat--highlight-brand) .ds-stat__label {
+    color: var(--color-text-brand);
+  }
+  /* highlight=warning */
+  .ds-stat:where(.ds-stat--highlight-warning) {
+    border-color: var(--color-border-warning);
+  }
+  /* highlight=warning */
+  :where(.ds-stat--highlight-warning) .ds-stat__label {
+    color: var(--color-text-warning);
+  }
+  /* trend=neutral */
+  :where(.ds-stat--trend-neutral) .ds-stat__value {
+    color: var(--color-text-primary);
+  }
+  /* trend=positive */
+  :where(.ds-stat--trend-positive) .ds-stat__value {
+    color: var(--color-text-success);
+  }
+  /* trend=negative */
+  :where(.ds-stat--trend-negative) .ds-stat__value {
+    color: var(--color-text-error);
+  }
+
+/* ── Step 1.0.0 · specs/components/step.spec.json ── */
+  /* reset */
+  :where(.ds-step, .ds-step__track, .ds-step__lineStart, .ds-step__marker, .ds-step__icon, .ds-step__lineEnd, .ds-step__label, .ds-step__status) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-step {
+    gap: var(--space-stack-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+  }
+  /* base */
+  .ds-step__track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  /* base */
+  .ds-step__lineStart {
+    border-top-width: var(--border-width-indicator);
+    border-top-style: solid;
+    display: block;
+    width: 100%;
+  }
+  /* base */
+  .ds-step__marker {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+    padding: var(--space-inset-xs);
+    border-radius: var(--radius-pill);
+    border-width: var(--border-width-indicator);
+    border-style: solid;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* base */
+  .ds-step__icon {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon-on-brand);
+    display: inline-flex;
+  }
+  /* base */
+  .ds-step__lineEnd {
+    border-top-width: var(--border-width-indicator);
+    border-top-style: solid;
+    display: block;
+    width: 100%;
+  }
+  /* base */
+  .ds-step__label {
+    color: var(--color-text-primary);
+    text-align: center;
+  }
+  /* base */
+  .ds-step__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* state=done */
+  :where(.ds-step--state-done) .ds-step__lineStart {
+    border-color: var(--color-border-brand);
+  }
+  /* state=done */
+  :where(.ds-step--state-done) .ds-step__lineEnd {
+    border-color: var(--color-border-brand);
+  }
+  /* state=done */
+  :where(.ds-step--state-done) .ds-step__marker {
+    background-color: var(--color-bg-brand);
+    border-color: var(--color-border-brand);
+  }
+  /* state=done */
+  :where(.ds-step--state-done) .ds-step__icon {
+    opacity: var(--opacity-visible);
+  }
+  /* state=done */
+  :where(.ds-step--state-done) .ds-step__label {
+    font-family: var(--typography-body-5-font-family);
+    font-size: var(--typography-body-5-font-size);
+    font-weight: var(--typography-body-5-font-weight);
+    line-height: var(--typography-body-5-line-height);
+    letter-spacing: var(--typography-body-5-letter-spacing);
+  }
+  /* state=current */
+  :where(.ds-step--state-current) .ds-step__lineStart {
+    border-color: var(--color-border-brand);
+  }
+  /* state=current */
+  :where(.ds-step--state-current) .ds-step__marker {
+    background-color: var(--color-bg-surface-subtle);
+    border-color: var(--color-border-brand);
+  }
+  /* state=current */
+  :where(.ds-step--state-current) .ds-step__label {
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* state=current */
+  :where(.ds-step--state-current) .ds-step__lineEnd {
+    border-color: var(--color-border-subtle);
+  }
+  /* state=current */
+  :where(.ds-step--state-current) .ds-step__icon {
+    opacity: var(--opacity-hidden);
+  }
+  /* state=todo */
+  :where(.ds-step--state-todo) .ds-step__lineStart {
+    border-color: var(--color-border-subtle);
+  }
+  /* state=todo */
+  :where(.ds-step--state-todo) .ds-step__lineEnd {
+    border-color: var(--color-border-subtle);
+  }
+  /* state=todo */
+  :where(.ds-step--state-todo) .ds-step__marker {
+    background-color: var(--color-bg-fill-muted);
+    border-color: var(--color-border-field);
+  }
+  /* state=todo */
+  :where(.ds-step--state-todo) .ds-step__icon {
+    opacity: var(--opacity-hidden);
+  }
+  /* state=todo */
+  :where(.ds-step--state-todo) .ds-step__label {
+    font-family: var(--typography-body-5-font-family);
+    font-size: var(--typography-body-5-font-size);
+    font-weight: var(--typography-body-5-font-weight);
+    line-height: var(--typography-body-5-line-height);
+    letter-spacing: var(--typography-body-5-letter-spacing);
+  }
+  /* first=true */
+  :where(.ds-step--first-true) .ds-step__lineStart {
+    opacity: var(--opacity-hidden);
+  }
+  /* last=true */
+  :where(.ds-step--last-true) .ds-step__lineEnd {
+    opacity: var(--opacity-hidden);
+  }
+
+/* ── Stepper 1.0.0 · specs/components/stepper.spec.json ── */
+  /* reset */
+  :where(.ds-stepper) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-stepper {
+    display: flex;
+    width: 100%;
+  }
+
+/* ── Tab 0.1.0 · specs/components/tab.spec.json ── */
+  /* reset */
+  :where(.ds-tab) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-tab {
+    height: var(--size-interactive-md);
+    padding-inline: var(--space-inset-xs);
+    border-radius: var(--radius-tag);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* current=true */
+  .ds-tab:where(.ds-tab--current-true) {
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+    color: var(--color-text-primary);
+    border-bottom-width: var(--border-width-indicator);
+    border-bottom-style: solid;
+    border-color: var(--color-border-brand);
+  }
+  /* current=false */
+  .ds-tab:where(.ds-tab--current-false) {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+    color: var(--color-text-secondary);
+  }
+  /* base · hover */
+  .ds-tab:hover {
+    color: var(--color-text-primary);
+  }
+  /* base · focus-visible */
+  .ds-tab:focus-visible,
+  .ds-tab:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── TabBar 1.0.0 · specs/components/tabbar.spec.json ── */
+  /* reset */
+  :where(.ds-tab-bar) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-tab-bar {
+    background-color: var(--color-bg-surface-subtle);
+    border-top-width: var(--border-width-default);
+    border-top-style: solid;
+    border-color: var(--color-border-subtle);
+    padding-inline: var(--space-inset-md);
+    padding-block: var(--space-inset-xs);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+/* ── TabBarItem 1.0.0 · specs/components/tabbaritem.spec.json ── */
+  /* reset */
+  :where(.ds-tab-bar-item, .ds-tab-bar-item__icon, .ds-tab-bar-item__label) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-tab-bar-item {
+    min-height: var(--size-interactive-lg);
+    padding-inline: var(--space-inset-xs);
+    padding-block: var(--space-inset-sm);
+    gap: var(--space-stack-xs);
+    border-radius: var(--radius-interactive);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base */
+  .ds-tab-bar-item__icon {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+    display: inline-flex;
+  }
+  /* base */
+  .ds-tab-bar-item__label {
+    white-space: nowrap;
+  }
+  /* current=true */
+  .ds-tab-bar-item:where(.ds-tab-bar-item--current-true) {
+    color: var(--color-text-brand);
+  }
+  /* current=true */
+  :where(.ds-tab-bar-item--current-true) .ds-tab-bar-item__label {
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+  }
+  /* current=false */
+  .ds-tab-bar-item:where(.ds-tab-bar-item--current-false) {
+    color: var(--color-text-secondary);
+  }
+  /* current=false */
+  :where(.ds-tab-bar-item--current-false) .ds-tab-bar-item__label {
+    font-family: var(--typography-caption-1-font-family);
+    font-size: var(--typography-caption-1-font-size);
+    font-weight: var(--typography-caption-1-font-weight);
+    line-height: var(--typography-caption-1-line-height);
+    letter-spacing: var(--typography-caption-1-letter-spacing);
+  }
+  /* current=true · hover */
+  .ds-tab-bar-item:where(.ds-tab-bar-item--current-true):hover {
+    color: var(--color-text-brand);
+  }
+  /* current=false · hover */
+  .ds-tab-bar-item:where(.ds-tab-bar-item--current-false):hover {
+    color: var(--color-text-primary);
+  }
+  /* base · focus-visible */
+  .ds-tab-bar-item:focus-visible,
+  .ds-tab-bar-item:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Table 0.1.0 · specs/components/table.spec.json ── */
+  /* reset */
+  :where(.ds-table, .ds-table__table, .ds-table__head, .ds-table__body, .ds-table__row) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-table {
+    background-color: var(--color-bg-surface-subtle);
+    border-color: var(--color-border-subtle);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    border-radius: var(--radius-surface);
+    width: 100%;
+    overflow: auto;
+  }
+  /* base */
+  .ds-table__table {
+    width: 100%;
+    flex-direction: column;
+  }
+  /* base */
+  .ds-table__head {
+    flex-direction: column;
+  }
+  /* base */
+  .ds-table__body {
+    flex-direction: column;
+  }
+  /* base */
+  .ds-table__row {
+    flex-direction: row;
+  }
+
+/* ── TableCell 0.1.0 · specs/components/tablecell.spec.json ── */
+  /* reset */
+  :where(.ds-table-cell, .ds-table-cell__content) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-table-cell {
+    padding: var(--space-inset-compact);
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-subtle);
+    border-bottom-width: var(--border-width-default);
+    border-bottom-style: solid;
+    text-align: start;
+  }
+  /* align=end */
+  .ds-table-cell:where(.ds-table-cell--align-end) {
+    text-align: end;
+  }
+
+/* ── TableHeaderCell 0.1.0 · specs/components/tableheadercell.spec.json ── */
+  /* reset */
+  :where(.ds-table-header-cell, .ds-table-header-cell__button, .ds-table-header-cell__label, .ds-table-header-cell__indicator) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-table-header-cell {
+    padding-inline: var(--space-inset-compact);
+    padding-block: var(--space-inset-compact);
+    font-family: var(--typography-label-3-font-family);
+    font-size: var(--typography-label-3-font-size);
+    font-weight: var(--typography-label-3-font-weight);
+    line-height: var(--typography-label-3-line-height);
+    letter-spacing: var(--typography-label-3-letter-spacing);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border-subtle);
+    border-bottom-width: var(--border-width-default);
+    border-bottom-style: solid;
+    text-align: start;
+    white-space: nowrap;
+  }
+  /* base */
+  .ds-table-header-cell__button {
+    gap: var(--space-inline-xs);
+    border-radius: var(--radius-tag);
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+  }
+  /* base */
+  .ds-table-header-cell__indicator {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    display: inline-flex;
+  }
+  /* align=end */
+  .ds-table-header-cell:where(.ds-table-header-cell--align-end) {
+    text-align: end;
+  }
+  /* sort=off */
+  :where(.ds-table-header-cell--sort-off) .ds-table-header-cell__button {
+    color: var(--color-text-secondary);
+  }
+  /* sort=off */
+  :where(.ds-table-header-cell--sort-off) .ds-table-header-cell__indicator {
+    color: var(--color-icon-default);
+  }
+  /* sort=none */
+  :where(.ds-table-header-cell--sort-none) .ds-table-header-cell__button {
+    color: var(--color-text-secondary);
+  }
+  /* sort=none */
+  :where(.ds-table-header-cell--sort-none) .ds-table-header-cell__indicator {
+    color: var(--color-icon-default);
+  }
+  /* sort=ascending */
+  :where(.ds-table-header-cell--sort-ascending) .ds-table-header-cell__button {
+    color: var(--color-text-primary);
+  }
+  /* sort=ascending */
+  :where(.ds-table-header-cell--sort-ascending) .ds-table-header-cell__indicator {
+    color: var(--color-icon-brand);
+  }
+  /* sort=descending */
+  :where(.ds-table-header-cell--sort-descending) .ds-table-header-cell__button {
+    color: var(--color-text-primary);
+  }
+  /* sort=descending */
+  :where(.ds-table-header-cell--sort-descending) .ds-table-header-cell__indicator {
+    color: var(--color-icon-brand);
+  }
+  /* base · hover */
+  .ds-table-header-cell__button:hover {
+    color: var(--color-text-primary);
+  }
+  /* base · focus-visible */
+  .ds-table-header-cell__button:focus-visible,
+  .ds-table-header-cell__button:has(> :focus-visible) {
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+
+/* ── Tabs 0.1.0 · specs/components/tabs.spec.json ── */
+  /* reset */
+  :where(.ds-tabs, .ds-tabs__list) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-tabs {
+    border-bottom-width: var(--border-width-default);
+    border-bottom-style: solid;
+    border-color: var(--color-border-subtle);
+    width: 100%;
+  }
+  /* base */
+  .ds-tabs__list {
+    gap: var(--space-inline-md);
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+/* ── Textarea 1.0.1 · specs/components/textarea.spec.json ── */
+  /* reset */
+  :where(.ds-textarea, .ds-textarea__label, .ds-textarea__field, .ds-textarea__control, .ds-textarea__footer, .ds-textarea__helper, .ds-textarea__counter) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    appearance: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  /* base */
+  .ds-textarea {
+    gap: var(--space-stack-xs);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  /* base */
+  .ds-textarea__label {
+    font-family: var(--typography-label-2-font-family);
+    font-size: var(--typography-label-2-font-size);
+    font-weight: var(--typography-label-2-font-weight);
+    line-height: var(--typography-label-2-line-height);
+    letter-spacing: var(--typography-label-2-letter-spacing);
+    color: var(--color-text-primary);
+  }
+  /* base */
+  .ds-textarea__field {
+    padding-inline: var(--space-inset-md);
+    gap: var(--space-inline-sm);
+    border-radius: var(--radius-interactive);
+    background-color: var(--color-bg-field);
+    border-width: var(--border-width-default);
+    border-style: solid;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: var(--motion-duration-interactive);
+    transition-timing-function: var(--motion-easing-default);
+    padding-block: var(--space-inset-compact);
+  }
+  /* base */
+  .ds-textarea__control {
+    font-family: var(--typography-body-3-font-family);
+    font-size: var(--typography-body-3-font-size);
+    font-weight: var(--typography-body-3-font-weight);
+    line-height: var(--typography-body-3-line-height);
+    letter-spacing: var(--typography-body-3-letter-spacing);
+    color: var(--color-text-primary);
+    width: 100%;
+    outline-style: none;
+  }
+  /* base */
+  .ds-textarea__footer {
+    gap: var(--space-inline-sm);
+    display: flex;
+    justify-content: space-between;
+  }
+  /* base */
+  .ds-textarea__helper {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+  }
+  /* base */
+  .ds-textarea__counter {
+    font-family: var(--typography-body-4-font-family);
+    font-size: var(--typography-body-4-font-size);
+    font-weight: var(--typography-body-4-font-weight);
+    line-height: var(--typography-body-4-line-height);
+    letter-spacing: var(--typography-body-4-letter-spacing);
+    color: var(--color-text-tertiary);
+    white-space: nowrap;
+  }
+  /* invalid=true */
+  :where(.ds-textarea--invalid-true) .ds-textarea__field {
+    border-color: var(--color-border-field-invalid);
+  }
+  /* invalid=true */
+  :where(.ds-textarea--invalid-true) .ds-textarea__helper {
+    color: var(--color-text-error);
+  }
+  /* invalid=false */
+  :where(.ds-textarea--invalid-false) .ds-textarea__field {
+    border-color: var(--color-border-field);
+  }
+  /* invalid=false */
+  :where(.ds-textarea--invalid-false) .ds-textarea__helper {
+    color: var(--color-text-tertiary);
+  }
+  /* invalid=true · hover */
+  :where(.ds-textarea--invalid-true) .ds-textarea__field:hover {
+    border-color: var(--color-border-field-invalid);
+  }
+  /* invalid=false · hover */
+  :where(.ds-textarea--invalid-false) .ds-textarea__field:hover {
+    border-color: var(--color-border-field-hover);
+  }
+  /* base · focus-visible */
+  .ds-textarea__field:focus-visible,
+  .ds-textarea__field:has(> :focus-visible) {
+    outline-style: solid;
+  }
+  /* invalid=true · focus-visible */
+  :where(.ds-textarea--invalid-true) .ds-textarea__field:focus-visible,
+  :where(.ds-textarea--invalid-true) .ds-textarea__field:has(> :focus-visible) {
+    border-color: var(--color-border-field-invalid);
+    outline-color: var(--color-border-error);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+    outline-style: solid;
+  }
+  /* invalid=false · focus-visible */
+  :where(.ds-textarea--invalid-false) .ds-textarea__field:focus-visible,
+  :where(.ds-textarea--invalid-false) .ds-textarea__field:has(> :focus-visible) {
+    border-color: var(--color-border-field-focus);
+    outline-color: var(--color-border-focus);
+    outline-width: var(--border-width-focus);
+    outline-offset: var(--border-width-focus);
+  }
+  /* base · disabled */
+  .ds-textarea__field:disabled,
+  .ds-textarea__field[aria-disabled="true"],
+  .ds-textarea__field:has(> :disabled) {
+    background-color: var(--color-bg-disabled);
+    border-color: var(--color-border-subtle);
+    cursor: not-allowed;
+  }
+  /* base · disabled */
+  .ds-textarea__control:disabled,
+  .ds-textarea__control[aria-disabled="true"],
+  .ds-textarea__control:has(> :disabled) {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+}

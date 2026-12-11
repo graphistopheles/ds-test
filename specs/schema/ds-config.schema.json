@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuración del design system (ds.config.json)",
+  "description": "Lo único que cambia entre clientes. `npm run init` lo escribe; los scripts lo leen.",
+  "type": "object",
+  "required": ["name", "scope", "prefix"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 2, "description": "Nombre visible del sistema (playground, Figma, README)." },
+    "scope": { "type": "string", "pattern": "^@[a-z0-9][a-z0-9-]*$", "description": "Scope npm de los paquetes. En GitHub Packages debe ser el dueño del repo en minúsculas." },
+    "prefix": { "type": "string", "pattern": "^[a-z][a-z0-9]{0,9}$", "description": "Prefijo de las clases CSS y selectores (ds-button, <ds-button>)." },
+    "language": { "type": "string" },
+    "brand": {
+      "type": "object",
+      "properties": { "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } }
+    },
+    "products": {
+      "type": "object",
+      "description": "Productos (ADR-0015): reasignan rampas de primitivos y sobrescriben semánticos bajo <html data-product=\"…\">.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "selector"],
+        "properties": {
+          "file": { "type": "string", "description": "Sobrescrituras del tema base (claro), relativo a specs/tokens." },
+          "selector": { "type": "string", "pattern": "^\\[data-product=\"[a-z0-9-]+\"\\]$" },
+          "palette": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Rampa origen → rampa destino, p. ej. { \"brand\": \"brand-secundario\" }." },
+          "themes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Sobrescrituras por tema (nombre de un modo theme → archivo)." },
+          "brand": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        }
+      }
+    },
+    "modes": {
+      "type": "object",
+      "description": "Modos: archivos de specs/tokens que sobrescriben valores del modo base.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "kind"],
+        "properties": {
+          "file": { "type": "string" },
+          "kind": { "enum": ["breakpoint", "theme"] },
+          "media": { "type": "string" },
+          "selector": { "type": "string" },
+          "followSystem": { "type": "boolean" },
+          "figma": {
+            "type": "object",
+            "properties": { "collection": { "type": "string" }, "base": { "type": "string" }, "mode": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "figma": {
+      "type": "object",
+      "properties": {
+        "fileUrl": { "type": "string" },
+        "componentsPage": { "type": "string" },
+        "font": { "type": "string", "description": "Familia instalada en Figma para textos y text styles." },
+        "rootWidth": { "type": "number" }
+      }
+    },
+    "github": {
+      "type": "object",
+      "properties": {
+        "owner": { "type": "string" },
+        "repo": { "type": "string" },
+        "pagesApp": { "type": "string", "description": "App de apps/ que publica GitHub Pages." }
+      }
+    }
+  }
+}

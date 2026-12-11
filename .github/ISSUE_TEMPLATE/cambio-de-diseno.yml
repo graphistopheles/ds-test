@@ -1,0 +1,23 @@
+name: Cambio de diseño
+description: Un ajuste nacido en Figma (token, variante, estado) que debe llegar al contrato.
+labels: [figma]
+body:
+  - type: input
+    id: nodo
+    attributes:
+      label: Enlace al nodo de Figma
+      placeholder: https://www.figma.com/design/…?node-id=…
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué cambia y por qué
+      description: Token, componente, variante o estado afectado. El agente ds-figma-to-specs lo convierte en PR.
+    validations:
+      required: true
+  - type: dropdown
+    id: alcance
+    attributes:
+      label: Alcance esperado
+      options: [patch (valor o token asignado), minor (nueva variante/prop/parte), major (quita o renombra algo), no lo sé]

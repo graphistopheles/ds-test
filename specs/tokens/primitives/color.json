@@ -1,0 +1,522 @@
+{
+  "neutral": {
+    "50": {
+      "$value": "#FFFFFF"
+    },
+    "100": {
+      "$value": "#FAFAFB"
+    },
+    "150": {
+      "$value": "#F5F6F8"
+    },
+    "200": {
+      "$value": "#E6E8EC"
+    },
+    "300": {
+      "$value": "#D3D7DE"
+    },
+    "400": {
+      "$value": "#B4BAC4"
+    },
+    "500": {
+      "$value": "#9CA3AF"
+    },
+    "600": {
+      "$value": "#7D8593"
+    },
+    "700": {
+      "$value": "#6B7280"
+    },
+    "800": {
+      "$value": "#5B6472"
+    },
+    "900": {
+      "$value": "#374151"
+    },
+    "950": {
+      "$value": "#111827"
+    },
+    "$type": "color",
+    "$description": "Base del sistema: el 90% de la UI (fondos, textos, bordes)"
+  },
+  "brand": {
+    "50": {
+      "$value": "#ECF2FE"
+    },
+    "100": {
+      "$value": "#D9E5FE"
+    },
+    "150": {
+      "$value": "#C5D6FB"
+    },
+    "200": {
+      "$value": "#AEC6FA"
+    },
+    "300": {
+      "$value": "#89A8EF"
+    },
+    "400": {
+      "$value": "#6187E2"
+    },
+    "500": {
+      "$value": "#2952CC"
+    },
+    "600": {
+      "$value": "#2043B1"
+    },
+    "700": {
+      "$value": "#163596"
+    },
+    "800": {
+      "$value": "#0D267B"
+    },
+    "900": {
+      "$value": "#051760"
+    },
+    "950": {
+      "$value": "#030E4F"
+    },
+    "$type": "color",
+    "$description": "Acción de marca: uso deliberadamente escaso (CTA, links, foco)"
+  },
+  "brand-secundario": {
+    "50": {
+      "$value": "#FFF5EA"
+    },
+    "100": {
+      "$value": "#FFEEDB"
+    },
+    "150": {
+      "$value": "#FDE6CD"
+    },
+    "200": {
+      "$value": "#FDDDB9"
+    },
+    "300": {
+      "$value": "#FECC93"
+    },
+    "400": {
+      "$value": "#FBBA6C"
+    },
+    "500": {
+      "$value": "#F59E0B"
+    },
+    "600": {
+      "$value": "#C7821A"
+    },
+    "700": {
+      "$value": "#9D6618"
+    },
+    "800": {
+      "$value": "#734A0D"
+    },
+    "900": {
+      "$value": "#492E08"
+    },
+    "950": {
+      "$value": "#321C01"
+    },
+    "$type": "color",
+    "$description": "Marca del producto de ejemplo \"secundario\" (#F59E0B en 500). Solo la consume el modo de producto (ADR-0015). Cámbiala o bórrala junto con ds.config.json → products."
+  },
+  "success": {
+    "50": {
+      "$value": "#D1F3DE"
+    },
+    "100": {
+      "$value": "#BDEACD"
+    },
+    "150": {
+      "$value": "#A8E1BD"
+    },
+    "200": {
+      "$value": "#93D8AC"
+    },
+    "300": {
+      "$value": "#6AC78C"
+    },
+    "400": {
+      "$value": "#40B56B"
+    },
+    "500": {
+      "$value": "#17A34A"
+    },
+    "600": {
+      "$value": "#12823B"
+    },
+    "700": {
+      "$value": "#0E622C"
+    },
+    "800": {
+      "$value": "#09411E"
+    },
+    "900": {
+      "$value": "#05210F"
+    },
+    "950": {
+      "$value": "#021007"
+    },
+    "$type": "color",
+    "$description": "Feedback funcional: validación correcta"
+  },
+  "error": {
+    "50": {
+      "$value": "#FCE9E9"
+    },
+    "100": {
+      "$value": "#F8D4D3"
+    },
+    "150": {
+      "$value": "#F5BEBE"
+    },
+    "200": {
+      "$value": "#F1A8A8"
+    },
+    "300": {
+      "$value": "#EA7D7C"
+    },
+    "400": {
+      "$value": "#E35151"
+    },
+    "500": {
+      "$value": "#DC2625"
+    },
+    "600": {
+      "$value": "#B01E1E"
+    },
+    "700": {
+      "$value": "#841716"
+    },
+    "800": {
+      "$value": "#580F0F"
+    },
+    "900": {
+      "$value": "#2C0807"
+    },
+    "950": {
+      "$value": "#160404"
+    },
+    "$type": "color",
+    "$description": "Feedback funcional: validación incorrecta y acciones destructivas"
+  },
+  "info": {
+    "50": {
+      "$value": "#EEF5FE"
+    },
+    "100": {
+      "$value": "#DFEBFE"
+    },
+    "150": {
+      "$value": "#CFE1FD"
+    },
+    "200": {
+      "$value": "#BDD5FD"
+    },
+    "300": {
+      "$value": "#9BC0FC"
+    },
+    "400": {
+      "$value": "#73A8FF"
+    },
+    "500": {
+      "$value": "#3B82F6"
+    },
+    "600": {
+      "$value": "#2B6AD2"
+    },
+    "700": {
+      "$value": "#1B54AF"
+    },
+    "800": {
+      "$value": "#093C8B"
+    },
+    "900": {
+      "$value": "#022762"
+    },
+    "950": {
+      "$value": "#011A48"
+    },
+    "$type": "color",
+    "$description": "Feedback informativo y estados en curso (ADR-0008). Generada en OKLCH desde #3B82F6"
+  },
+  "orange": {
+    "50": {
+      "$value": "#FAEFEB"
+    },
+    "100": {
+      "$value": "#F4DFD7"
+    },
+    "150": {
+      "$value": "#EFCEC3"
+    },
+    "200": {
+      "$value": "#EABEAF"
+    },
+    "300": {
+      "$value": "#DF9E88"
+    },
+    "400": {
+      "$value": "#D57D60"
+    },
+    "500": {
+      "$value": "#CA5D38"
+    },
+    "600": {
+      "$value": "#A24A2D"
+    },
+    "700": {
+      "$value": "#793822"
+    },
+    "800": {
+      "$value": "#512516"
+    },
+    "900": {
+      "$value": "#28130B"
+    },
+    "950": {
+      "$value": "#140906"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges"
+  },
+  "cyan": {
+    "50": {
+      "$value": "#EBF8FA"
+    },
+    "100": {
+      "$value": "#D7F1F4"
+    },
+    "150": {
+      "$value": "#C3EAEF"
+    },
+    "200": {
+      "$value": "#AFE3EA"
+    },
+    "300": {
+      "$value": "#88D4DF"
+    },
+    "400": {
+      "$value": "#60C6D5"
+    },
+    "500": {
+      "$value": "#38B8CA"
+    },
+    "600": {
+      "$value": "#2D93A2"
+    },
+    "700": {
+      "$value": "#226E79"
+    },
+    "800": {
+      "$value": "#164A51"
+    },
+    "900": {
+      "$value": "#0B2528"
+    },
+    "950": {
+      "$value": "#061214"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges"
+  },
+  "yellow": {
+    "50": {
+      "$value": "#FAF8EB"
+    },
+    "100": {
+      "$value": "#F4F1D8"
+    },
+    "150": {
+      "$value": "#EFEAC4"
+    },
+    "200": {
+      "$value": "#E9E3B0"
+    },
+    "300": {
+      "$value": "#DFD489"
+    },
+    "400": {
+      "$value": "#D4C661"
+    },
+    "500": {
+      "$value": "#C9B83A"
+    },
+    "600": {
+      "$value": "#A1932E"
+    },
+    "700": {
+      "$value": "#796E23"
+    },
+    "800": {
+      "$value": "#504A17"
+    },
+    "900": {
+      "$value": "#28250C"
+    },
+    "950": {
+      "$value": "#141206"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges"
+  },
+  "blue": {
+    "50": {
+      "$value": "#D7EEF9"
+    },
+    "100": {
+      "$value": "#BFE2F4"
+    },
+    "150": {
+      "$value": "#A7D7EE"
+    },
+    "200": {
+      "$value": "#8FCBE8"
+    },
+    "300": {
+      "$value": "#60B3DD"
+    },
+    "400": {
+      "$value": "#309CD1"
+    },
+    "500": {
+      "$value": "#0084C6"
+    },
+    "600": {
+      "$value": "#006A9E"
+    },
+    "700": {
+      "$value": "#004F77"
+    },
+    "800": {
+      "$value": "#00354F"
+    },
+    "900": {
+      "$value": "#001A28"
+    },
+    "950": {
+      "$value": "#000D14"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges"
+  },
+  "teal": {
+    "50": {
+      "$value": "#BBF1EC"
+    },
+    "100": {
+      "$value": "#A7E6E1"
+    },
+    "150": {
+      "$value": "#94DCD6"
+    },
+    "200": {
+      "$value": "#81D2CB"
+    },
+    "300": {
+      "$value": "#5ABDB4"
+    },
+    "400": {
+      "$value": "#34A99E"
+    },
+    "500": {
+      "$value": "#0D9488"
+    },
+    "600": {
+      "$value": "#0A766D"
+    },
+    "700": {
+      "$value": "#085952"
+    },
+    "800": {
+      "$value": "#053B36"
+    },
+    "900": {
+      "$value": "#031E1B"
+    },
+    "950": {
+      "$value": "#010F0E"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges"
+  },
+  "amber": {
+    "50": {
+      "$value": "#FDF3E7"
+    },
+    "100": {
+      "$value": "#FBE8CE"
+    },
+    "150": {
+      "$value": "#F9DCB6"
+    },
+    "200": {
+      "$value": "#F7D09D"
+    },
+    "300": {
+      "$value": "#F2B96D"
+    },
+    "400": {
+      "$value": "#EEA13C"
+    },
+    "500": {
+      "$value": "#EA8A0B"
+    },
+    "600": {
+      "$value": "#BB6E09"
+    },
+    "700": {
+      "$value": "#8C5307"
+    },
+    "800": {
+      "$value": "#5E3704"
+    },
+    "900": {
+      "$value": "#2F1C02"
+    },
+    "950": {
+      "$value": "#170E01"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges�n"
+  },
+  "pink": {
+    "50": {
+      "$value": "#FCEAF5"
+    },
+    "100": {
+      "$value": "#F8D5EA"
+    },
+    "150": {
+      "$value": "#F5C0E0"
+    },
+    "200": {
+      "$value": "#F1ABD5"
+    },
+    "300": {
+      "$value": "#EA82C0"
+    },
+    "400": {
+      "$value": "#E358AB"
+    },
+    "500": {
+      "$value": "#DC2E96"
+    },
+    "600": {
+      "$value": "#B02578"
+    },
+    "700": {
+      "$value": "#841C5A"
+    },
+    "800": {
+      "$value": "#58123C"
+    },
+    "900": {
+      "$value": "#2C091E"
+    },
+    "950": {
+      "$value": "#16050F"
+    },
+    "$type": "color",
+    "$description": "Categórico: tags y badges"
+  }
+}

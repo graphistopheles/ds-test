@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Logo",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Muestra el logo de la marca con su dibujo y color fijos (specs/logo/logo.svg).",
+  "figma": {
+    "component": "Logo",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "image": "shape"
+      }
+    }
+  },
+  "props": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "Alto del dibujo. Si no cabe a lo ancho, se achica sin deformarse."
+    },
+    "label": {
+      "type": "string",
+      "default": "Marca",
+      "description": "Nombre para lectores de pantalla."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor",
+      "element": "span"
+    },
+    "image": {
+      "description": "Dibujo de specs/logo/logo.svg",
+      "element": "img"
+    }
+  },
+  "base": {
+    "root": {
+      "layout": {
+        "display": "flex",
+        "width": "full"
+      }
+    },
+    "image": {
+      "layout": {
+        "display": "block",
+        "width": "full"
+      }
+    }
+  },
+  "variants": {
+    "size": {
+      "sm": {
+        "image": {
+          "height": "size.icon.sm"
+        }
+      },
+      "md": {
+        "image": {
+          "height": "size.icon.md"
+        }
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/logo.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Acceso",
+      "props": {}
+    },
+    {
+      "name": "Pequeño",
+      "props": {
+        "size": "sm"
+      }
+    }
+  ]
+}

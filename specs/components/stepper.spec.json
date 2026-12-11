@@ -1,0 +1,63 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Stepper",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Muestra en qué paso de un proceso está la persona.",
+  "figma": {
+    "component": "Stepper",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "step": "instance:Step"
+      }
+    },
+    "render": {
+      "slotLayers": {
+        "items": "root"
+      }
+    }
+  },
+  "props": {
+    "current": {
+      "type": "string",
+      "required": true,
+      "description": "Número del paso en curso, desde 1. Los anteriores están hechos. Un número mayor que el total marca todos como hechos."
+    },
+    "items": {
+      "type": "slot",
+      "required": true,
+      "description": "Nombres de los pasos, entre tres y cinco."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Lista ordenada",
+      "element": "ol"
+    }
+  },
+  "base": {
+    "root": {
+      "layout": {
+        "display": "flex",
+        "width": "full"
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/stepper.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Solicitud",
+      "props": {
+        "current": "3"
+      },
+      "content": {
+        "items": "Solicitado, En revisión, Aprobado, Pagado"
+      }
+    }
+  ]
+}

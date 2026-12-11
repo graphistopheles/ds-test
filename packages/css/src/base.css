@@ -1,0 +1,67 @@
+/* GENERADO desde ds.config.json por scripts/generate.mjs. No editar a mano. */
+/* Estilos base mínimos sobre tokens semánticos. Opcional: impórtalo si la app no tiene su propio reset. */
+@layer theme, base, components, utilities;
+@layer base.ds {
+  :root {
+    color-scheme: light dark;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--typography-family-ui);
+    font-size: var(--typography-body-3-font-size);
+    line-height: var(--typography-body-3-line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  ::placeholder {
+    color: var(--color-text-tertiary);
+    opacity: 1;
+  }
+  a {
+    color: var(--color-text-link);
+  }
+  a:hover {
+    color: var(--color-text-link-hover);
+  }
+  :focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-width-focus);
+  }
+  .ds-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

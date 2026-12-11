@@ -1,0 +1,98 @@
+# Gates del contrato en cada PR y en main. El job se llama "verify": es el check que exige la protección de main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # npm ci ejecuta "prepare" (tokens + generate): si lo versionado no coincide con lo que generan los specs, hay diff.
+      - name: Código generado versionado = código que generan los specs
+        run: |
+          changes="$(git status --porcelain -- packages/core/src packages/css/src packages/native/src)"
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            echo "::error::El código generado no coincide con los specs: ejecuta npm run generate y haz commit (o se editó un archivo generado a mano)."
+            exit 1
+          fi
+
+      - name: Tokens (DTCG → CSS, Sass, Tailwind, JS, React Native, Figma) · regla de capas
+        run: npm run tokens
+
+      - name: Contratos (esquema, tokens semánticos, contraste WCAG AA en cada tema)
+        run: npm run validate
+
+      - name: Lint de consumo (sin primitivos, hex, px ni valores arbitrarios)
+        run: npm run lint:consumption
+
+      - name: Pruebas (axe, requisitos MUST, core ↔ css, React Native, round trip de Figma simulado)
+        run: node --test --test-reporter=spec "tests/*.test.mjs"
+
+      - name: Build de todas las apps (playground y las creadas con add:app)
+        run: npm run build --workspaces --if-present
+
+      - name: Clasificación semver
+        if: github.event_name == 'pull_request'
+        run: node scripts/spec-diff.mjs origin/${{ github.base_ref }}
+
+      - name: Comentar el diff en el PR
+        if: github.event_name == 'pull_request' && always() && hashFiles('spec-diff.md') != ''
+        continue-on-error: true
+        uses: marocchino/sticky-pull-request-comment@773744901bac0e8cbb5a0dc842800d45e9b2b405 # v2.9.4
+        with:
+          header: spec-diff
+          path: spec-diff.md
+
+  # Cada adaptador se compila de verdad: app generada con add:app, build con el chequeo de tipos del framework,
+  # astro check, tsc + bundle de Metro en React Native y axe sobre el HTML estático (Astro, Next.js).
+  adapters:
+    needs: verify
+    runs-on: ubuntu-latest
+    # Ejecuta generadores de terceros (create-vite, Angular CLI…): solo lectura.
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [vanilla, react, next, astro, vue, angular, react-native]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Adaptador ${{ matrix.framework }}
+        run: node scripts/verify-adapters.mjs ${{ matrix.framework }}
+
+  # Check único y estable para la protección de main (los nombres de la matriz cambian si cambia la lista).
+  adapters-ok:
+    if: always()
+    needs: adapters
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Todos los adaptadores compilan
+        run: '[ "${{ needs.adapters.result }}" = "success" ] || { echo "::error::Algún adaptador falló (job adapters)"; exit 1; }'

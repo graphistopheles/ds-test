@@ -1,0 +1,364 @@
+{
+  "color": {
+    "$description": "Semánticos de color · modo Light",
+    "bg": {
+      "$type": "color",
+      "canvas": {
+        "$value": "{neutral.100}",
+        "$description": "Fondo de página completa"
+      },
+      "surface-subtle": {
+        "$value": "{neutral.50}",
+        "$description": "Card, modal, panel"
+      },
+      "surface-secondary": {
+        "$value": "{neutral.150}",
+        "$description": "Zonas secundarias: sidebar, bandas de sección"
+      },
+      "surface-strong": {
+        "$value": "{neutral.50}",
+        "$description": "Dropdown, popover (acompaña elevation)"
+      },
+      "surface-dark": {
+        "$value": "{neutral.950}",
+        "$description": "Superficies oscuras: tooltip, footer, bandas de alto contraste"
+      },
+      "brand": {
+        "$value": "{brand.500}",
+        "$description": "Fondo sólido de marca no interactivo"
+      },
+      "brand-subtle": {
+        "$value": "{brand.50}",
+        "$description": "Fondo sutil de marca: destacados"
+      },
+      "fill-primary": {
+        "$value": "{brand.500}",
+        "$description": "Interactivo grande (CTA)"
+      },
+      "fill-primary-hover": {
+        "$value": "{brand.600}"
+      },
+      "fill-primary-active": {
+        "$value": "{brand.700}"
+      },
+      "fill-brand": {
+        "$value": "{brand.500}",
+        "$description": "Botón de marca (Button brand). Igual a fill-primary salvo que un producto lo cambie (ADR-0015)"
+      },
+      "fill-brand-hover": {
+        "$value": "{brand.600}"
+      },
+      "fill-brand-active": {
+        "$value": "{brand.700}"
+      },
+      "fill-secondary": {
+        "$value": "{neutral.900}",
+        "$description": "Interactivo sólido secundario"
+      },
+      "fill-secondary-hover": {
+        "$value": "{neutral.900}"
+      },
+      "fill-secondary-active": {
+        "$value": "{neutral.950}"
+      },
+      "fill-muted": {
+        "$value": "{neutral.200}",
+        "$description": "Interactivo pequeño neutro, hover de ghost, badge default"
+      },
+      "fill-muted-hover": {
+        "$value": "{neutral.300}"
+      },
+      "disabled": {
+        "$value": "{neutral.200}",
+        "$description": "Fondo de control deshabilitado"
+      },
+      "field": {
+        "$value": "{neutral.50}",
+        "$description": "Fondo de input/select/textarea"
+      },
+      "success": {
+        "$value": "{success.50}",
+        "$description": "Feedback correcto (sutil)"
+      },
+      "success-solid": {
+        "$value": "{success.600}",
+        "$description": "Feedback correcto (sólido)"
+      },
+      "error": {
+        "$value": "{error.50}",
+        "$description": "Feedback incorrecto (sutil)"
+      },
+      "error-solid": {
+        "$value": "{error.500}",
+        "$description": "Acción destructiva / feedback incorrecto (sólido)"
+      },
+      "error-solid-hover": {
+        "$value": "{error.600}"
+      },
+      "warning": {
+        "$value": "{amber.50}",
+        "$description": "Feedback de advertencia (sutil)"
+      },
+      "info": {
+        "$value": "{info.50}",
+        "$description": "Feedback informativo o proceso en curso (sutil)"
+      },
+      "category-orange": {
+        "$value": "{orange.100}",
+        "$description": "Tag/badge categórico orange (sutil)"
+      },
+      "category-orange-solid": {
+        "$value": "{orange.700}",
+        "$description": "Tag/badge categórico orange (sólido)"
+      },
+      "category-cyan": {
+        "$value": "{cyan.100}",
+        "$description": "Tag/badge categórico cyan (sutil)"
+      },
+      "category-cyan-solid": {
+        "$value": "{cyan.700}",
+        "$description": "Tag/badge categórico cyan (sólido)"
+      },
+      "category-yellow": {
+        "$value": "{yellow.100}",
+        "$description": "Tag/badge categórico yellow (sutil)"
+      },
+      "category-yellow-solid": {
+        "$value": "{yellow.700}",
+        "$description": "Tag/badge categórico yellow (sólido)"
+      },
+      "category-blue": {
+        "$value": "{blue.100}",
+        "$description": "Tag/badge categórico blue (sutil)"
+      },
+      "category-blue-solid": {
+        "$value": "{blue.700}",
+        "$description": "Tag/badge categórico blue (sólido)"
+      },
+      "category-teal": {
+        "$value": "{teal.100}",
+        "$description": "Tag/badge categórico teal (sutil)"
+      },
+      "category-teal-solid": {
+        "$value": "{teal.700}",
+        "$description": "Tag/badge categórico teal (sólido)"
+      },
+      "category-amber": {
+        "$value": "{amber.100}",
+        "$description": "Tag/badge categórico amber (sutil)"
+      },
+      "category-amber-solid": {
+        "$value": "{amber.700}",
+        "$description": "Tag/badge categórico amber (sólido)"
+      },
+      "category-pink": {
+        "$value": "{pink.100}",
+        "$description": "Tag/badge categórico pink (sutil)"
+      },
+      "category-pink-solid": {
+        "$value": "{pink.700}",
+        "$description": "Tag/badge categórico pink (sólido)"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "primary": {
+        "$value": "{neutral.950}",
+        "$description": "Texto principal"
+      },
+      "secondary": {
+        "$value": "{neutral.800}",
+        "$description": "Texto secundario"
+      },
+      "tertiary": {
+        "$value": "{neutral.700}",
+        "$description": "Metadata, placeholders"
+      },
+      "disabled": {
+        "$value": "{neutral.500}",
+        "$description": "Texto deshabilitado (exento de contraste AA)"
+      },
+      "brand": {
+        "$value": "{brand.500}",
+        "$description": "Texto de acento de marca (eyebrows)"
+      },
+      "on-brand": {
+        "$value": "{neutral.50}",
+        "$description": "Texto sobre fondo sólido saturado (marca, error, categórico sólido)"
+      },
+      "on-primary": {
+        "$value": "{neutral.50}",
+        "$description": "Texto sobre el relleno primario (CTA). Igual a on-brand salvo que un producto lo cambie (ADR-0015)"
+      },
+      "on-fill-brand": {
+        "$value": "{neutral.50}",
+        "$description": "Texto sobre fill-brand"
+      },
+      "on-dark": {
+        "$value": "{neutral.50}",
+        "$description": "Texto sobre superficie oscura"
+      },
+      "on-dark-secondary": {
+        "$value": "{neutral.400}",
+        "$description": "Texto secundario sobre superficie oscura"
+      },
+      "link": {
+        "$value": "{brand.500}",
+        "$description": "Enlaces"
+      },
+      "link-hover": {
+        "$value": "{brand.700}"
+      },
+      "success": {
+        "$value": "{success.700}",
+        "$description": "Mensaje de validación correcta"
+      },
+      "error": {
+        "$value": "{error.600}",
+        "$description": "Mensaje de validación incorrecta"
+      },
+      "warning": {
+        "$value": "{amber.700}",
+        "$description": "Mensaje de advertencia"
+      },
+      "info": {
+        "$value": "{info.700}",
+        "$description": "Mensaje informativo o de proceso en curso"
+      },
+      "category-orange": {
+        "$value": "{orange.800}",
+        "$description": "Texto de tag categórico orange"
+      },
+      "category-cyan": {
+        "$value": "{cyan.800}",
+        "$description": "Texto de tag categórico cyan"
+      },
+      "category-yellow": {
+        "$value": "{yellow.800}",
+        "$description": "Texto de tag categórico yellow"
+      },
+      "category-blue": {
+        "$value": "{blue.800}",
+        "$description": "Texto de tag categórico blue"
+      },
+      "category-teal": {
+        "$value": "{teal.800}",
+        "$description": "Texto de tag categórico teal"
+      },
+      "category-amber": {
+        "$value": "{amber.800}",
+        "$description": "Texto de tag categórico amber"
+      },
+      "category-pink": {
+        "$value": "{pink.800}",
+        "$description": "Texto de tag categórico pink"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "subtle": {
+        "$value": "{neutral.200}",
+        "$description": "Separador"
+      },
+      "default": {
+        "$value": "{neutral.300}",
+        "$description": "Borde estándar decorativo"
+      },
+      "strong": {
+        "$value": "{neutral.600}",
+        "$description": "Borde con contraste no-textual ≥ 3:1 (controles)"
+      },
+      "brand": {
+        "$value": "{brand.500}",
+        "$description": "Borde de acento: tarjeta destacada (ADR-0011) e indicador de selección (ADR-0012)"
+      },
+      "focus": {
+        "$value": "{brand.500}",
+        "$description": "Foco: siempre brand"
+      },
+      "success": {
+        "$value": "{success.600}",
+        "$description": "Validación correcta"
+      },
+      "error": {
+        "$value": "{error.500}",
+        "$description": "Validación incorrecta"
+      },
+      "warning": {
+        "$value": "{amber.600}",
+        "$description": "Advertencia (≥ 3:1)"
+      },
+      "info": {
+        "$value": "{info.600}",
+        "$description": "Informativo o en curso (≥ 3:1)"
+      },
+      "field": {
+        "$value": "{neutral.600}",
+        "$description": "Borde de campo en reposo (≥ 3:1, WCAG 1.4.11)"
+      },
+      "field-hover": {
+        "$value": "{neutral.700}"
+      },
+      "field-focus": {
+        "$value": "{brand.500}"
+      },
+      "field-invalid": {
+        "$value": "{error.500}"
+      },
+      "on-dark": {
+        "$value": "{neutral.800}",
+        "$description": "Separador sobre superficie oscura"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "default": {
+        "$value": "{neutral.800}",
+        "$description": "Icono estándar"
+      },
+      "on-brand": {
+        "$value": "{neutral.50}",
+        "$description": "Icono sobre fondo de marca"
+      },
+      "on-primary": {
+        "$value": "{neutral.50}",
+        "$description": "Icono sobre el relleno primario (checkbox marcado)"
+      },
+      "brand": {
+        "$value": "{brand.500}",
+        "$description": "Icono de acento"
+      },
+      "success": {
+        "$value": "{success.600}",
+        "$description": "Icono o indicador de estado correcto (≥ 3:1, ADR-0009)"
+      },
+      "error": {
+        "$value": "{error.500}",
+        "$description": "Icono o indicador de estado incorrecto (≥ 3:1, ADR-0009)"
+      },
+      "warning": {
+        "$value": "{amber.600}",
+        "$description": "Icono de advertencia"
+      },
+      "info": {
+        "$value": "{info.600}",
+        "$description": "Icono informativo o de proceso en curso"
+      }
+    },
+    "data": {
+      "$description": "Dibujos de datos (ADR-0016). Solo en partes con drawing: true; el dato va siempre también en texto visible.",
+      "accent": {
+        "$value": "{brand.500}",
+        "$description": "Relleno, arco, línea y barra activa"
+      },
+      "accent-subtle": {
+        "$value": "{brand.200}",
+        "$description": "Área bajo la línea y otras barras. Decorativo"
+      },
+      "track": {
+        "$value": "{neutral.200}",
+        "$description": "Pista. Decorativa"
+      }
+    }
+  }
+}

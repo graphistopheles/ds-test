@@ -1,0 +1,156 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "TabBarItem",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Enlace a una sección principal de la app móvil que marca la sección actual.",
+  "figma": {
+    "component": "TabBarItem",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "icon": "icon",
+        "label": "text:Inicio"
+      }
+    }
+  },
+  "props": {
+    "current": {
+      "type": "boolean",
+      "default": false,
+      "description": "Es la sección actual (aria-current=\"page\")."
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "icon": {
+      "type": "slot",
+      "description": "Icono decorativo de 24px que usa currentColor. Lo entrega la app."
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "Una palabra, sentence case."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Enlace",
+      "element": "a"
+    },
+    "icon": {
+      "description": "Icono decorativo",
+      "element": "span",
+      "optional": true
+    },
+    "label": {
+      "description": "Nombre de la sección",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {
+      "min-height": "size.interactive.lg",
+      "padding-inline": "space.inset.xs",
+      "padding-block": "space.inset.sm",
+      "gap": "space.stack.xs",
+      "radius": "radius.interactive",
+      "color": "color.text.secondary",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "align": "center",
+        "justify": "center",
+        "cursor": "pointer",
+        "transition": "colors"
+      }
+    },
+    "icon": {
+      "size": "size.icon.lg",
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "label": {
+      "typography": "typography.caption-1",
+      "layout": {
+        "whitespace": "nowrap"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "root": {
+        "color": "color.text.primary"
+      }
+    },
+    "focus-visible": {
+      "root": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "variants": {
+    "current": {
+      "true": {
+        "root": {
+          "color": "color.text.brand"
+        },
+        "label": {
+          "typography": "typography.label-3"
+        },
+        "states": {
+          "hover": {
+            "root": {
+              "color": "color.text.brand"
+            }
+          }
+        }
+      },
+      "false": {
+        "root": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.brand",
+      "bg": "color.bg.surface-subtle"
+    },
+    {
+      "fg": "color.text.secondary",
+      "bg": "color.bg.surface-subtle"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Actual",
+      "props": {
+        "current": true,
+        "href": "#inicio"
+      },
+      "content": {
+        "label": "Inicio"
+      }
+    },
+    {
+      "name": "Otra sección",
+      "props": {
+        "href": "#plan"
+      },
+      "content": {
+        "label": "Plan"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/tabbar.a11y.md"
+  ]
+}

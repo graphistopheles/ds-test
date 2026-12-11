@@ -1,0 +1,138 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "ScreenHeader",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "molecule",
+  "purpose": "Titula una pantalla de la app móvil y permite volver a la anterior.",
+  "figma": {
+    "component": "ScreenHeader",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "title": "text:Notificaciones"
+      }
+    }
+  },
+  "props": {
+    "backHref": {
+      "type": "string",
+      "description": "Destino de volver. Sin él no hay botón."
+    },
+    "backLabel": {
+      "type": "string",
+      "default": "Volver",
+      "description": "Nombre accesible de volver."
+    },
+    "title": {
+      "type": "slot",
+      "required": true,
+      "description": "Título de la pantalla, sentence case."
+    },
+    "action": {
+      "type": "slot",
+      "description": "Un solo botón de icono con nombre accesible."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Barra",
+      "element": "header"
+    },
+    "back": {
+      "description": "Enlace para volver",
+      "element": "a",
+      "optional": true
+    },
+    "backIcon": {
+      "description": "Flecha decorativa (aria-hidden)",
+      "element": "span"
+    },
+    "title": {
+      "description": "Encabezado único de la pantalla",
+      "element": "h1"
+    },
+    "action": {
+      "description": "Acción",
+      "element": "div",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-subtle",
+      "padding-block": "space.inset.xs",
+      "padding-inline": "space.inset.xs",
+      "gap": "space.inline.xs",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "width": "full"
+      }
+    },
+    "back": {
+      "min-height": "size.interactive.lg",
+      "padding-inline": "space.inset.compact",
+      "radius": "radius.interactive",
+      "color": "color.text.primary",
+      "layout": {
+        "display": "inline-flex",
+        "align": "center",
+        "cursor": "pointer"
+      }
+    },
+    "backIcon": {
+      "size": "size.icon.lg",
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "title": {
+      "color": "color.text.primary",
+      "typography": "typography.heading-h6",
+      "padding-inline": "space.inset.compact",
+      "padding-block": "space.inset.compact",
+      "layout": {
+        "width": "full"
+      }
+    },
+    "action": {
+      "layout": {
+        "display": "inline-flex"
+      }
+    }
+  },
+  "states": {
+    "focus-visible": {
+      "back": {
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "Con volver",
+      "props": {
+        "backHref": "#inicio"
+      },
+      "content": {
+        "title": "Notificaciones"
+      }
+    },
+    {
+      "name": "Solo título",
+      "props": {},
+      "content": {
+        "title": "Perfil"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/screenheader.a11y.md"
+  ]
+}

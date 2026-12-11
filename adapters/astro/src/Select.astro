@@ -1,0 +1,30 @@
+---
+// Adaptador Astro sobre specs/components/select.spec.json (specs/requirements/select.a11y.md).
+// Las opciones van en el slot por defecto (<option>).
+import { select, cx, icons, type SelectContract } from '@ds/core';
+
+interface Props extends Omit<SelectContract, 'options'> {
+  class?: string;
+  id?: string;
+}
+const { class: extensions, label, name, size, helper, invalid = false, required = false, disabled = false } = Astro.props;
+// Sin id explícito se numera por petición (Astro.locals): único en la página y estable entre builds.
+const locals = Astro.locals as Record<string, number>;
+locals.__dsFieldIds = (locals.__dsFieldIds ?? 0) + 1;
+const id = Astro.props.id ?? `field-${name}-${locals.__dsFieldIds}`;
+const helperId = helper ? `${id}-helper` : undefined;
+const c = select({ label, name, size, helper, invalid, required, disabled });
+---
+
+<div class={cx(c.root, extensions)}>
+  <label class={c.label} for={id}>{label}</label>
+  <div class={c.field}>
+    <select class={c.control} id={id} name={name} required={required} disabled={disabled} aria-invalid={invalid ? 'true' : undefined} aria-describedby={helperId}>
+      <slot />
+    </select>
+    <span class={c.chevron} aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" focusable="false"><path d={icons.expand} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  </div>
+  {helper && <p class={c.helper} id={helperId}>{helper}</p>}
+</div>

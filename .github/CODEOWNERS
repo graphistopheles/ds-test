@@ -1,0 +1,13 @@
+# Responsables por superficie. Descomenta y reemplaza @tu-org/… por equipos o usuarios reales; luego activa
+# "Require review from Code Owners" en la protección de main (o: npm run github:setup -- --code-owners).
+# Contrato: lo aprueban diseño y desarrollo.
+# /specs/                 @tu-org/diseno @tu-org/desarrollo
+# /specs/tokens/          @tu-org/diseno
+# /specs/requirements/    @tu-org/diseno @tu-org/accesibilidad
+# /specs/adr/             @tu-org/diseno @tu-org/desarrollo
+# Código y automatización
+# /scripts/               @tu-org/desarrollo
+# /packages/              @tu-org/desarrollo
+# /adapters/              @tu-org/desarrollo
+# /.github/               @tu-org/desarrollo
+# /.claude/               @tu-org/desarrollo @tu-org/diseno

@@ -1,0 +1,227 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Stat",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "molecule",
+  "purpose": "Muestra una cifra clave con su etiqueta para leerla de un vistazo y compararla con otras.",
+  "figma": {
+    "component": "Stat",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Facturas",
+        "value": {
+          "figure": "text:00",
+          "total": "text:/ 00"
+        },
+        "caption": "text:Lo que paga Uber a MoveCollect"
+      }
+    },
+    "render": {
+      "rootWidth": 260
+    }
+  },
+  "props": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "md: cifra de 20px (resúmenes en fila). lg: cifra de 24px (el resultado principal de la vista)."
+    },
+    "highlight": {
+      "type": "enum",
+      "values": [
+        "none",
+        "brand",
+        "warning"
+      ],
+      "default": "none",
+      "description": "brand: el resultado al que conduce la vista (un solo destacado por grupo). warning: una cifra que requiere atención."
+    },
+    "trend": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "positive",
+        "negative"
+      ],
+      "default": "neutral",
+      "description": "Sentido de la cifra (superávit, déficit). Siempre acompañado del signo o la palabra: el color no es la única señal (ADR-0011)."
+    },
+    "label": {
+      "type": "slot",
+      "required": true,
+      "description": "Qué mide, en 1 a 4 palabras. Se muestra en mayúsculas por estilo, se escribe en sentence case."
+    },
+    "value": {
+      "type": "slot",
+      "required": true,
+      "description": "La cifra con su unidad o signo (\"$ 1.240.000\", \"+ $ 32.000\")."
+    },
+    "total": {
+      "type": "slot",
+      "description": "Referencia de la cifra (\"/ 12\")."
+    },
+    "caption": {
+      "type": "slot",
+      "description": "De dónde sale la cifra, en una línea."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Superficie",
+      "element": "div"
+    },
+    "label": {
+      "description": "Etiqueta",
+      "element": "p"
+    },
+    "value": {
+      "description": "Cifra",
+      "element": "p"
+    },
+    "total": {
+      "description": "Referencia de la cifra",
+      "element": "span",
+      "optional": true
+    },
+    "caption": {
+      "description": "Nota de origen",
+      "element": "p",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "background": "color.bg.surface-subtle",
+      "border-color": "color.border.subtle",
+      "border-width": "border-width.default",
+      "radius": "radius.surface",
+      "padding": "space.inset.md",
+      "gap": "space.stack.xs",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "width": "full"
+      }
+    },
+    "label": {
+      "typography": "typography.overline-1",
+      "color": "color.text.secondary"
+    },
+    "value": {
+      "typography": "typography.heading-h5",
+      "color": "color.text.primary",
+      "gap": "space.inline.xs",
+      "layout": {
+        "display": "flex",
+        "align": "baseline",
+        "wrap": true
+      }
+    },
+    "total": {
+      "typography": "typography.body-5",
+      "color": "color.text.secondary"
+    },
+    "caption": {
+      "typography": "typography.body-5",
+      "color": "color.text.secondary"
+    }
+  },
+  "variants": {
+    "size": {
+      "md": {
+        "root": {}
+      },
+      "lg": {
+        "root": {
+          "padding": "space.inset.comfortable",
+          "gap": "space.stack.sm"
+        },
+        "value": {
+          "typography": "typography.heading-h4"
+        }
+      }
+    },
+    "highlight": {
+      "none": {
+        "root": {}
+      },
+      "brand": {
+        "root": {
+          "border-color": "color.border.brand"
+        },
+        "label": {
+          "color": "color.text.brand"
+        }
+      },
+      "warning": {
+        "root": {
+          "border-color": "color.border.warning"
+        },
+        "label": {
+          "color": "color.text.warning"
+        }
+      }
+    },
+    "trend": {
+      "neutral": {
+        "value": {}
+      },
+      "positive": {
+        "value": {
+          "color": "color.text.success"
+        }
+      },
+      "negative": {
+        "value": {
+          "color": "color.text.error"
+        }
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/stat.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Resumen",
+      "props": {
+        "size": "md"
+      },
+      "content": {
+        "label": "Aprobadas",
+        "value": "12",
+        "total": "/ 18"
+      }
+    },
+    {
+      "name": "Resultado principal",
+      "props": {
+        "size": "lg",
+        "highlight": "brand",
+        "trend": "positive"
+      },
+      "content": {
+        "label": "= Líquido a pagar",
+        "value": "+ $ 1.240.000",
+        "caption": "A transferir a los Movers"
+      }
+    },
+    {
+      "name": "Requiere atención",
+      "props": {
+        "highlight": "warning"
+      },
+      "content": {
+        "label": "Aprobadas sin factura",
+        "value": "3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "TableCell",
+  "version": "0.1.0",
+  "status": "proposed",
+  "level": "atom",
+  "purpose": "Muestra el valor de un registro en una columna, alineado según su tipo.",
+  "figma": {
+    "component": "TableCell",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "content": "text:$ 000.000"
+      }
+    },
+    "render": {
+      "rootWidth": 160
+    }
+  },
+  "props": {
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "description": "end para montos y cifras."
+    },
+    "content": {
+      "type": "slot",
+      "required": true,
+      "description": "Texto, Badge, Button o Checkbox."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Celda",
+      "element": "td"
+    },
+    "content": {
+      "description": "Contenido",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {
+      "padding": "space.inset.compact",
+      "typography": "typography.body-4",
+      "color": "color.text.primary",
+      "border-color": "color.border.subtle",
+      "border-bottom-width": "border-width.default",
+      "layout": {
+        "textAlign": "start"
+      }
+    },
+    "content": {}
+  },
+  "variants": {
+    "align": {
+      "start": {
+        "root": {}
+      },
+      "end": {
+        "root": {
+          "layout": {
+            "textAlign": "end"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/table.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Monto",
+      "props": {
+        "align": "end"
+      },
+      "content": {
+        "content": "$ 1.240.000"
+      }
+    }
+  ]
+}

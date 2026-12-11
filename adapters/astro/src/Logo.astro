@@ -1,0 +1,12 @@
+---
+// Adaptador Astro sobre specs/components/logo.spec.json (specs/requirements/logo.a11y.md). Dibujo: ADR-0018.
+import { logo, logoSrc, cx, type LogoContract } from '@ds/core';
+
+interface Props extends LogoContract {
+  class?: string;
+}
+const { class: extensions, size, label = 'Marca' } = Astro.props;
+const c = logo({ size });
+---
+
+<span class={cx(c.root, extensions)}><img class={c.image} src={logoSrc} alt={label} /></span>

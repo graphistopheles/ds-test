@@ -1,0 +1,256 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Textarea",
+  "version": "1.0.1",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Permite escribir un texto de varias líneas.",
+  "figma": {
+    "component": "Textarea",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "label": "text:Comentarios",
+        "field": {
+          "control": "text:Escribe tus comentarios aquí"
+        },
+        "footer": {
+          "helper": "text:Ayuda",
+          "counter": "text:0/200"
+        }
+      }
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Siempre visible. El placeholder no reemplaza al label."
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "helper": {
+      "type": "string",
+      "description": "Ayuda o, si invalid, el mensaje de error (nunca culpabiliza al usuario)."
+    },
+    "maxlength": {
+      "type": "string",
+      "description": "Máximo de caracteres, como número en texto."
+    },
+    "counter": {
+      "type": "slot",
+      "description": "Caracteres usados (\"12/200\"). Lo actualiza la app."
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor del campo",
+      "element": "div"
+    },
+    "label": {
+      "description": "Etiqueta",
+      "element": "label"
+    },
+    "field": {
+      "description": "Caja del campo: borde, fondo y foco",
+      "element": "div"
+    },
+    "control": {
+      "description": "Campo editable",
+      "element": "textarea"
+    },
+    "footer": {
+      "description": "Fila de ayuda y contador",
+      "element": "div",
+      "optional": true
+    },
+    "helper": {
+      "description": "Ayuda o error",
+      "element": "p",
+      "optional": true
+    },
+    "counter": {
+      "description": "Caracteres usados",
+      "element": "p",
+      "optional": true
+    }
+  },
+  "base": {
+    "root": {
+      "gap": "space.stack.xs",
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "width": "full"
+      }
+    },
+    "label": {
+      "typography": "typography.label-2",
+      "color": "color.text.primary"
+    },
+    "field": {
+      "padding-inline": "space.inset.md",
+      "gap": "space.inline.sm",
+      "radius": "radius.interactive",
+      "background": "color.bg.field",
+      "border-color": "color.border.field",
+      "border-width": "border-width.default",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "width": "full",
+        "transition": "colors"
+      },
+      "padding-block": "space.inset.compact"
+    },
+    "control": {
+      "typography": "typography.body-3",
+      "color": "color.text.primary",
+      "layout": {
+        "width": "full",
+        "outline": "none"
+      }
+    },
+    "footer": {
+      "gap": "space.inline.sm",
+      "layout": {
+        "display": "flex",
+        "justify": "between"
+      }
+    },
+    "helper": {
+      "typography": "typography.body-4",
+      "color": "color.text.tertiary"
+    },
+    "counter": {
+      "typography": "typography.body-4",
+      "color": "color.text.tertiary",
+      "layout": {
+        "whitespace": "nowrap"
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "field": {
+        "border-color": "color.border.field-hover"
+      }
+    },
+    "focus-visible": {
+      "field": {
+        "border-color": "color.border.field-focus",
+        "outline-color": "color.border.focus",
+        "outline-width": "border-width.focus",
+        "layout": {
+          "outline": "solid"
+        }
+      }
+    },
+    "disabled": {
+      "field": {
+        "background": "color.bg.disabled",
+        "border-color": "color.border.subtle",
+        "layout": {
+          "cursor": "not-allowed"
+        }
+      },
+      "control": {
+        "color": "color.text.disabled",
+        "layout": {
+          "cursor": "not-allowed"
+        }
+      }
+    }
+  },
+  "variants": {
+    "invalid": {
+      "true": {
+        "field": {
+          "border-color": "color.border.field-invalid"
+        },
+        "helper": {
+          "color": "color.text.error"
+        },
+        "states": {
+          "hover": {
+            "field": {
+              "border-color": "color.border.field-invalid"
+            }
+          },
+          "focus-visible": {
+            "field": {
+              "border-color": "color.border.field-invalid",
+              "outline-color": "color.border.error",
+              "outline-width": "border-width.focus",
+              "layout": {
+                "outline": "solid"
+              }
+            }
+          }
+        }
+      },
+      "false": {
+        "field": {}
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.tertiary",
+      "bg": "color.bg.canvas"
+    },
+    {
+      "fg": "color.border.field",
+      "bg": "color.bg.field",
+      "min": 3
+    },
+    {
+      "fg": "color.text.tertiary",
+      "bg": "color.bg.field"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Comentarios",
+      "props": {
+        "label": "Comentarios",
+        "name": "comentarios",
+        "maxlength": "200",
+        "helper": "Cuéntanos qué pasó"
+      },
+      "content": {
+        "counter": "0/200"
+      }
+    },
+    {
+      "name": "Error",
+      "props": {
+        "label": "Comentarios",
+        "name": "comentarios",
+        "invalid": true,
+        "helper": "Escribe al menos una frase"
+      }
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/textarea.a11y.md"
+  ]
+}

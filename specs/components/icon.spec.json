@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "Icon",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Refuerza con un dibujo una acción, una sección o un estado que el texto ya dice.",
+  "figma": {
+    "component": "Icon",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "glyph": "icon:house"
+      }
+    }
+  },
+  "props": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Nombre por función, de specs/icons/icons.json (\"home\", \"back\"). Uno desconocido no dibuja nada."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "label": {
+      "type": "string",
+      "description": "Nombre para lectores de pantalla. Sin él, el icono es decorativo y se oculta."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Caja del icono; toma el color del texto que lo rodea",
+      "element": "span"
+    },
+    "glyph": {
+      "description": "Dibujo (trazo currentColor)",
+      "element": "svg"
+    }
+  },
+  "base": {
+    "root": {
+      "layout": {
+        "display": "inline-flex"
+      }
+    },
+    "glyph": {
+      "layout": {
+        "display": "block",
+        "width": "full"
+      }
+    }
+  },
+  "variants": {
+    "size": {
+      "sm": {
+        "root": {
+          "size": "size.icon.sm"
+        }
+      },
+      "md": {
+        "root": {
+          "size": "size.icon.md"
+        }
+      },
+      "lg": {
+        "root": {
+          "size": "size.icon.lg"
+        }
+      }
+    }
+  },
+  "requirements": [
+    "requirements/general.md",
+    "requirements/icon.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Decorativo",
+      "props": {
+        "name": "home"
+      }
+    },
+    {
+      "name": "Con nombre",
+      "props": {
+        "name": "warning",
+        "size": "lg",
+        "label": "Advertencia"
+      }
+    }
+  ]
+}

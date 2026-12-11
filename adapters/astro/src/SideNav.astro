@@ -1,0 +1,21 @@
+---
+// Adaptador Astro sobre specs/components/sidenav.spec.json (specs/requirements/sidenav.a11y.md).
+import { sideNav, cx } from '@ds/core';
+import SideNavItem from './SideNavItem.astro';
+
+interface Props {
+  class?: string;
+  ariaLabel?: string;
+  brand?: string;
+  items: { label: string; href: string; current?: boolean }[];
+}
+const { class: extensions, ariaLabel = 'Principal', brand, items } = Astro.props;
+const c = sideNav();
+---
+
+<nav class={cx(c.root, extensions)} aria-label={ariaLabel}>
+  <div class={c.brand}><slot name="brand">{brand}</slot></div>
+  <div class={c.list}>
+    {items.map((item) => <SideNavItem href={item.href} current={item.current}>{item.label}</SideNavItem>)}
+  </div>
+</nav>

@@ -1,0 +1,129 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "name": "ProgressRing",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": "atom",
+  "purpose": "Muestra en un anillo cuánto de un total representa un dato, con el valor en el centro.",
+  "figma": {
+    "component": "ProgressRing",
+    "nodeId": null,
+    "tree": {
+      "root": {
+        "drawing": "shape",
+        "valueText": "text:12°"
+      }
+    }
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "required": true,
+      "description": "Dato como número en texto (\"320\")."
+    },
+    "max": {
+      "type": "string",
+      "default": "100",
+      "description": "Valor que llena el dibujo. Debe ser mayor que 0."
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "Nombre accesible del dibujo: dice el valor completo (\"Puesto 12 de 340\")."
+    },
+    "valueText": {
+      "type": "slot",
+      "required": true,
+      "description": "Valor visible en el centro, muy corto (\"12°\")."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "description": "Contenedor",
+      "element": "div"
+    },
+    "drawing": {
+      "description": "Dibujo; es la imagen con nombre",
+      "element": "svg",
+      "drawing": true
+    },
+    "track": {
+      "description": "Círculo completo de fondo (trazo currentColor)",
+      "element": "circle",
+      "drawing": true
+    },
+    "fill": {
+      "description": "Arco; su largo es el dato en porcentaje (trazo currentColor)",
+      "element": "circle",
+      "drawing": true
+    },
+    "valueText": {
+      "description": "Valor visible en el centro",
+      "element": "span"
+    }
+  },
+  "base": {
+    "root": {
+      "size": "size.data.ring",
+      "layout": {
+        "display": "flex",
+        "position": "relative"
+      }
+    },
+    "drawing": {
+      "size": "size.data.ring",
+      "layout": {
+        "display": "block"
+      }
+    },
+    "track": {
+      "color": "color.data.track"
+    },
+    "fill": {
+      "color": "color.data.accent"
+    },
+    "valueText": {
+      "color": "color.text.primary",
+      "typography": "typography.heading-h4",
+      "layout": {
+        "display": "flex",
+        "align": "center",
+        "justify": "center",
+        "overlay": true
+      }
+    }
+  },
+  "contrast": [
+    {
+      "fg": "color.text.primary",
+      "bg": "color.bg.surface-subtle"
+    }
+  ],
+  "requirements": [
+    "requirements/general.md",
+    "requirements/progressring.a11y.md"
+  ],
+  "examples": [
+    {
+      "name": "Puesto",
+      "props": {
+        "value": "328",
+        "max": "340",
+        "label": "Puesto 12 de 340"
+      },
+      "content": {
+        "valueText": "12°"
+      }
+    },
+    {
+      "name": "Porcentaje",
+      "props": {
+        "value": "45",
+        "label": "45 % de la meta"
+      },
+      "content": {
+        "valueText": "45 %"
+      }
+    }
+  ]
+}

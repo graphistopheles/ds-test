@@ -1,0 +1,12 @@
+---
+// Adaptador Astro sobre specs/components/tablecell.spec.json (specs/requirements/table.a11y.md).
+import { tableCell, cx, type TableCellContract } from '@ds/core';
+
+interface Props extends TableCellContract {
+  class?: string;
+}
+const { class: extensions, align } = Astro.props;
+const c = tableCell({ align });
+---
+
+<td class={cx(c.root, extensions)}><span class={c.content}><slot /></span></td>

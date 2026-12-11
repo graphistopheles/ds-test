@@ -1,0 +1,17 @@
+---
+// Adaptador Astro sobre specs/components/avatar.spec.json (specs/requirements/avatar.a11y.md).
+import { avatar, cx, type AvatarContract } from '@ds/core';
+
+interface Props extends AvatarContract {
+  class?: string;
+  initials: string;
+  /** El nombre ya está escrito al lado. */
+  decorative?: boolean;
+}
+const { class: extensions, size, name, initials, decorative = false } = Astro.props;
+const c = avatar({ size, name });
+---
+
+<span class={cx(c.root, extensions)} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : name} aria-hidden={decorative ? 'true' : undefined}>
+  <span class={c.initials} aria-hidden="true">{initials}</span>
+</span>

@@ -1,0 +1,18 @@
+---
+// Adaptador Astro sobre specs/components/tabbar.spec.json (specs/requirements/tabbar.a11y.md).
+// Con iconos: pasa TabBarItem (con slot="icon") como hijos en vez de items.
+import { tabBar, cx } from '@ds/core';
+import TabBarItem from './TabBarItem.astro';
+
+interface Props {
+  class?: string;
+  ariaLabel?: string;
+  items?: { label: string; href: string; current?: boolean }[];
+}
+const { class: extensions, ariaLabel = 'Principal', items = [] } = Astro.props;
+---
+
+<nav class={cx(tabBar().root, extensions)} aria-label={ariaLabel}>
+  {items.map((item) => <TabBarItem href={item.href} current={item.current}>{item.label}</TabBarItem>)}
+  <slot />
+</nav>

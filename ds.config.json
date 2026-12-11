@@ -1,0 +1,57 @@
+{
+  "$schema": "./specs/schema/ds-config.schema.json",
+  "name": "Design System",
+  "scope": "@ds",
+  "prefix": "ds",
+  "language": "es",
+  "brand": {
+    "primary": "#2952CC"
+  },
+  "modes": {
+    "mobile": {
+      "file": "semantic/typography.mobile.json",
+      "kind": "breakpoint",
+      "media": "(max-width: 47.9375rem)",
+      "figma": {
+        "collection": "Typography",
+        "base": "Desktop",
+        "mode": "Mobile"
+      }
+    },
+    "dark": {
+      "file": "semantic/color.dark.json",
+      "kind": "theme",
+      "selector": "[data-theme=\"dark\"]",
+      "followSystem": true,
+      "figma": {
+        "collection": "Semantic",
+        "base": "Light",
+        "mode": "Dark"
+      }
+    }
+  },
+  "products": {
+    "secundario": {
+      "file": "product/secundario.json",
+      "selector": "[data-product=\"secundario\"]",
+      "palette": {
+        "brand": "brand-secundario"
+      },
+      "brand": "#F59E0B",
+      "themes": {
+        "dark": "product/secundario.dark.json"
+      }
+    }
+  },
+  "figma": {
+    "fileUrl": "",
+    "componentsPage": "Componentes",
+    "font": "Inter",
+    "rootWidth": 360
+  },
+  "github": {
+    "owner": "",
+    "repo": "design-system",
+    "pagesApp": "playground"
+  }
+}

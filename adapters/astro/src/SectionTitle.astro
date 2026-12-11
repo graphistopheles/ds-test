@@ -1,0 +1,17 @@
+---
+// Adaptador Astro sobre specs/components/sectiontitle.spec.json (specs/requirements/sectiontitle.a11y.md).
+import { sectionTitle, cx, safeHref, type SectionTitleContract } from '@ds/core';
+
+interface Props extends SectionTitleContract {
+  class?: string;
+  title: string;
+}
+const { class: extensions, level = 'h2', title, actionLabel, actionHref } = Astro.props;
+const c = sectionTitle({ level });
+const Heading = level;
+---
+
+<div class={cx(c.root, extensions)}>
+  <Heading class={c.title}>{title}</Heading>
+  {actionLabel && actionHref && <a class={c.action} href={safeHref(actionHref)} aria-label={`${actionLabel}: ${title}`}>{actionLabel}</a>}
+</div>
