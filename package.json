@@ -34,7 +34,7 @@
     "verify:adapters": "node scripts/verify-adapters.mjs"
   },
   "devDependencies": {
-    "ajv": "^8.17.1",
+    "ajv": "^8.21.0",
     "axe-core": "^4.10.2",
     "jsdom": "^25.0.1",
     "style-dictionary": "^5.7.0"
